@@ -309,8 +309,8 @@
           <span class="box" aria-hidden="true"></span>
           <div>
             <h3>22. API tokens under control <span class="badge badge-info">low</span></h3>
-            <p><strong>Criterion:</strong> API token access is disabled, or every active API token is known and scheduled for migration to OAuth (Zendesk retires API tokens on 30 April 2027; unused ones are deleted after 30 days from 28 July 2026).</p>
-            <p><strong>By hand:</strong> Admin Center → Apps and integrations → APIs → Zendesk API → Settings: token access, and the token list with descriptions. Zendesk deletes tokens unused for 30 days from 28 July 2026 and retires all API tokens on 30 April 2027; migrate integrations to OAuth before then and disable token access.</p>
+            <p><strong>Criterion:</strong> API token access is disabled, or every active API token is known and scheduled for migration to OAuth (Zendesk retires API tokens on 30 April 2027; since 28 July 2026 a token unused for 30 days is deactivated, and can be reactivated within 60 days).</p>
+            <p><strong>By hand:</strong> Admin Center → Apps and integrations → APIs → Zendesk API → Settings: token access, and the token list with descriptions. Since 28 July 2026 Zendesk deactivates tokens unused for 30 days (reactivable within 60 days), and on 30 April 2027 it deactivates every remaining API token for good; migrate integrations to OAuth before then and disable token access. The <a href="../zendesk-api-token-removal/">API token removal checklist</a> has the dates and steps.</p>
             <p><strong>Evidence an auditor accepts:</strong> The API token list with descriptions and creation dates, the migration plan to OAuth, and the date token access was disabled.</p>
             <p class="fix"><strong>Fix:</strong> Delete tokens nobody uses, migrate the rest to OAuth clients before April 2027, then disable token access. <span class="muted">(Admin Center → Apps and integrations → APIs → Zendesk API → Settings)</span></p>
             <p class="muted" style="font-size:0.85rem">SOC 2 CC6.1 · ISO 27001 A.5.16 · PCI DSS 8.6</p>
