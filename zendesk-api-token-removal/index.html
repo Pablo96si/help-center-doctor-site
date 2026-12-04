@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zendesk API token removal on 30 April 2027: the admin checklist | Help Center Doctor</title>
+<meta name="description" content="Zendesk is removing API tokens: no new ones since 27 October 2026, all deactivated on 30 April 2027. How to find every token and what uses it, move scripts to OAuth with refresh tokens, replace backup and export scripts with tools that need no credential, and spot what breaks.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-api-token-removal/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zendesk API token removal on 30 April 2027: the admin checklist">
+<meta property="og:description" content="Find every API token and what uses it, decide per integration, move scripts to OAuth or retire them, and know what breaks after 30 April 2027. Dates linked to Zendesk's own pages.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-api-token-removal/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When do Zendesk API tokens stop working?","acceptedAnswer":{"@type":"Answer","text":"On 30 April 2027 Zendesk permanently deactivates all remaining API tokens and requests that use them fail. Since 27 October 2026 accounts cannot create new API tokens, and since 28 July 2026 a token unused for 30 days is deactivated automatically and can be reactivated within 60 days. Zendesk says there is no opt-out or extension beyond 30 April 2027."}},
+{"@type":"Question","name":"Can I still create a new Zendesk API token?","acceptedAnswer":{"@type":"Answer","text":"No. Since 27 October 2026 accounts can no longer create API tokens in Admin Center or through the API, and accounts created on or after 28 July 2026 cannot create or use them at all. Existing active tokens keep working until 30 April 2027 as long as each one is used at least once every 30 days."}},
+{"@type":"Question","name":"How do I find out which integrations use an API token?","acceptedAnswer":{"@type":"Answer","text":"In Admin Center, go to Apps and integrations → APIs → API tokens. Each token shows its description and its Last used date, and the usage report on the same page lists the previous seven days of requests made with API tokens, with the IP address, user agent and URL that identify the system or script behind each one."}},
+{"@type":"Question","name":"How do I back up Zendesk without an API token?","acceptedAnswer":{"@type":"Answer","text":"Either move the backup script to OAuth, with a confidential OAuth client and the client credentials grant, which returns a short-lived access token the script requests again when it expires, or use an app that runs inside Zendesk Support with the signed-in admin's session and needs no credential at all. Config Guardian, from the developer of this site, is one such app for triggers, automations, macros, views, fields and forms."}},
+{"@type":"Question","name":"What is the difference between the API token removal and the OAuth token expiration?","acceptedAnswer":{"@type":"Answer","text":"They are two separate changes that Zendesk repeated in one e-mail on 4 December 2026. API tokens disappear on 30 April 2027, so integrations must move to OAuth. OAuth access and refresh tokens now expire, so every OAuth integration must refresh expired access tokens; Zendesk's developer documentation gives 1 April 2027 as the deadline to adopt the refresh token flow, and some integrations will ask you to authorize them again."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guide · updated 5 December 2026</span>
+      <h1>Zendesk API token removal on 30 April 2027: the admin checklist</h1>
+      <p class="lead">Zendesk is removing API tokens as a way to authenticate API requests. Since 27 October 2026 no new ones can be created, and on 30 April 2027 every remaining one stops working. Nightly configuration backups, ticket exports, GDPR deletion jobs and spreadsheet reports that use an API token will fail on that date unless someone moves them first. This checklist covers what is changing, how to find every token and what uses it, the three ways to deal with each one, and how to spot what broke.</p>
+      <p class="days-left">API tokens stop working on 30 April 2027.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+      <h2>What is changing and when</h2>
+      <p>Zendesk announced the change on 1 June 2026 in <a href="https://support.zendesk.com/hc/en-us/articles/10851263566234-Announcing-the-removal-of-API-tokens-as-an-authentication-method-for-API-requests" rel="noopener">Announcing the removal of API tokens as an authentication method for API requests</a>, and repeated it in an e-mail to customers and partners on 4 December 2026, together with a second change: global OAuth access and refresh tokens must now expire. The dates, from Zendesk's own pages:</p>
+      <table>
+        <thead><tr><th>Date</th><th>What happens</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>28 July 2026</td><td>Any API token unused for 30 days or more is deactivated, and from then on a token deactivates automatically after 30 days without use. A deactivated token can be reactivated within 60 days; after 60 more days deactivated it is deleted permanently. Accounts created on or after this date cannot create or use API tokens.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/10851263566234-Announcing-the-removal-of-API-tokens-as-an-authentication-method-for-API-requests" rel="noopener">Zendesk announcement</a></td></tr>
+          <tr><td>27 October 2026</td><td>Accounts can no longer create new API tokens, in Admin Center or through the API. Existing active tokens keep working.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/10851263566234-Announcing-the-removal-of-API-tokens-as-an-authentication-method-for-API-requests" rel="noopener">Zendesk announcement</a></td></tr>
+          <tr><td>1 April 2027</td><td>Deadline to adopt the OAuth refresh token flow.</td><td><a href="https://developer.zendesk.com/documentation/authentication/refresh-token/" rel="noopener">Working with OAuth refresh tokens</a></td></tr>
+          <tr><td>30 April 2027</td><td>All remaining API tokens are deactivated permanently. They cannot be reactivated, the API token management pages are removed from Admin Center, and requests that use them fail. Zendesk says there is no opt-out or extension beyond this date.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/10851263566234-Announcing-the-removal-of-API-tokens-as-an-authentication-method-for-API-requests" rel="noopener">Zendesk announcement</a>, <a href="https://developer.zendesk.com/documentation/authentication/oauth-migration/" rel="noopener">migration guide</a></td></tr>
+        </tbody>
+      </table>
+      <p>The change affects the APIs that accept API tokens, including the Ticketing, Help Center and Voice APIs; Zendesk says it does not apply to other Zendesk products. In practice, every script that calls your Zendesk Support or help center API with an API token is in scope.</p>
+
+      <h3>The second change in the same e-mail: OAuth tokens expire</h3>
+      <p>OAuth is the replacement, and it now comes with expiry. Since 2 February 2026, new global OAuth clients (the clients Zendesk approves for integrations used across many customer accounts) and existing global clients with no use in the past three months get access tokens that last 30 minutes and refresh tokens that last 30 days by default, as <a href="https://support.zendesk.com/hc/en-us/articles/10212201463962-Announcing-the-required-expiration-of-global-OAuth-access-and-refresh-tokens" rel="noopener">Zendesk announced</a>. Since 30 April 2026 the same defaults apply to every new local OAuth client, the kind you create in your own account. Access tokens can be set between 5 minutes and 48 hours, refresh tokens between 7 and 90 days. Zendesk's e-mail of 4 December asks that integrations support refreshing expired tokens by April 2027 and says customers will need to re-authenticate; its <a href="https://developer.zendesk.com/documentation/authentication/refresh-token/" rel="noopener">developer documentation</a> gives 1 April 2027 as the deadline to adopt the refresh token flow. In practice, an integration you connected years ago may ask an admin to authorize it again.</p>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. Zendesk's pages linked above are the authority for dates; check them before you plan.</p>
+      </div>
+
+      <h2>Step 1: find every API token and what uses it</h2>
+      <ol>
+        <li><strong>Open the list.</strong> Admin Center → Apps and integrations → APIs → API tokens. Zendesk shows each one with its description, its status and its Last used date; since 28 July 2026 a Deactivates on column shows when it will be switched off, always 30 days after the last use. Every use resets that clock.</li>
+        <li><strong>Open the usage report</strong> on the same page. It covers the previous seven days of requests made with API tokens (or up to 500 MB of data), with the time, the token, its description, the IP address, the user agent, the method, the URL, the status code and the user. The IP address and the user agent tell you which server, script or vendor is behind each one.</li>
+        <li><strong>Write it down.</strong> One row per API token, with its description, last use, the system behind it, what it does (reads, writes, deletes), who owns it, and the decision from Step 2. Do it now: after 30 April 2027 the API token pages disappear from Admin Center, and Zendesk notes that failed authentication requests do not show which token was used.</li>
+        <li><strong>Check your webhooks.</strong> Zendesk says that using API tokens in webhooks that call back into your own Zendesk instance is no longer supported. It suggests action flows as an alternative and plans native OAuth support for webhooks before April 2027, without a date yet.</li>
+        <li><strong>Delete nothing that is still in use.</strong> Since 27 October 2026 you cannot create a replacement. If a rarely run job (a quarterly report, a yearly clean-up) finds its token deactivated after 30 days without use, an admin can reactivate it from the same page within 60 days of deactivation.</li>
+      </ol>
+      <h3>Keeping the list in an app</h3>
+      <p><a href="../security-audit/">Security Audit &amp; Evidence</a>, our app, reads the API token list with the signed-in admin's session. On every plan, including Free, its Integrations screen lists each API token with its description, whether it is active and when it was created, says whether API token access is switched on, and repeats the retirement dates. On the paid plans the control "API tokens under control" turns every active token into a finding with the remedy and the Admin Center page, and the list can be exported as CSV. It does not show the last-used date or the usage report; Zendesk's own page is the place for those.</p>
+
+      <h2>Step 2: decide, one integration at a time</h2>
+      <p>Every row of the list falls into one of three cases. Zendesk notes that you can migrate incrementally: existing tokens keep working until 30 April 2027, as long as they are used.</p>
+      <h3>A vendor's integration or connector</h3>
+      <p>If you pasted an API token into someone else's product (a Marketplace app, a CRM or identity connector, a reporting tool), the vendor has to move to OAuth. Zendesk's policy does not allow any third-party app, integration or bot to authenticate with a customer's API credentials, meaning an API token or the customer's own OAuth client, and apps that do not migrate stop working when the tokens are deactivated. Ask the vendor for the date of its OAuth version and what you will have to do, which is usually to authorize it again in Zendesk. If there is no date, start looking for a replacement now.</p>
+      <h3>Your own scripts: move them to OAuth</h3>
+      <p>For scripts your team wrote, Zendesk's guide <a href="https://developer.zendesk.com/documentation/authentication/oauth-migration/" rel="noopener">Migrating from API tokens to OAuth access tokens</a> has the full procedure. The outline:</p>
+      <ul>
+        <li><strong>Create an OAuth client</strong> in Admin Center → Apps and integrations → APIs → OAuth clients. For a script that runs on a server, choose a confidential client. Zendesk shows the client's credential only once, when you save it: keep it in your organisation's credential vault, never in the script's source code.</li>
+        <li><strong>Unattended jobs use the client credentials grant.</strong> The script posts to <code>https://{subdomain}.zendesk.com/oauth/tokens</code> with the grant type <code>client_credentials</code> and the scopes it needs, for example <code>tickets:read</code>, and receives an access token with its lifetime. This grant returns no refresh token, so when the access token expires the script asks for a new one the same way.</li>
+        <li><strong>The header changes.</strong> Instead of the e-mail address and the API token, each request sends <code>Authorization: Bearer</code> followed by the access token.</li>
+        <li><strong>Mind whose name goes on the changes.</strong> Zendesk attributes actions performed with a client credentials token to the user who created the OAuth client, typically an admin, which affects ticket updates, comment authorship, audit logs and permission checks. Create the client from a dedicated service account if that matters.</li>
+        <li><strong>Ask for the smallest scopes.</strong> Admins can set the allowed scopes on a client as a ceiling; a backup or reporting script needs read access only.</li>
+        <li><strong>Tools that act for a person</strong>, such as a utility each agent connects to their own account, use the authorization code grant and receive a refresh token. A refresh returns a new access token and a new refresh token, and the previous ones stop working at once, so save the new pair before anything else; refresh tokens are single-use. When a refresh token expires (30 days by default), the person has to authorize the tool again. Zendesk's <a href="https://developer.zendesk.com/documentation/authentication/refresh-token/" rel="noopener">refresh token guide</a> shows the requests.</li>
+        <li><strong>Test in your sandbox first.</strong> A sandbox is a separate account, so it needs its own OAuth client.</li>
+        <li><strong>Switch, watch, then deactivate.</strong> Run the migrated script, check its output, then deactivate the old API token. If something you missed breaks, the token can be reactivated within 60 days while you fix it.</li>
+      </ul>
+      <h3>Or retire the script</h3>
+      <p>Many homemade scripts exist because, when they were written, nothing inside Zendesk did the job. If the job only needs to run while someone is at the screen, a tool that works inside Zendesk Support with the signed-in user's session removes the credential instead of migrating it. Step 3 lists the common cases.</p>
+
+      <h2>Step 3: the usual homemade scripts, and alternatives that need no credential</h2>
+      <p>Apps from the Zendesk Marketplace that run inside Support call the API with the session of the person using them, so there is no API token or OAuth client to create, store or renew, and the removal does not affect them. The trade-off is that they run when someone opens them, not on a schedule at night. The four apps below are ours; read the descriptions knowing who wrote them, and compare them with the alternatives listed on each app's page.</p>
+      <table>
+        <thead><tr><th>Script that uses an API token</th><th>Alternative inside Zendesk</th><th>Free plan</th></tr></thead>
+        <tbody>
+          <tr><td>Nightly backup of triggers, automations, macros, views, fields and forms</td><td><a href="../config-guardian/">Config Guardian</a> takes a dated, hashed copy of the Support configuration with the admin's session, compares it with the live account or with another copy, and restores with a simulation first and undo. It does not run on a schedule: copies are taken when an admin opens it.</td><td>Snapshots of the whole configuration, JSON download, comparison with the live account and structural health checks, two copies kept in the browser. Restore is on the paid plans.</td></tr>
+          <tr><td>Ticket and user exports to CSV or spreadsheets; GDPR searches, deletions and redaction</td><td><a href="../data-custodian/">Data Custodian</a> searches tickets, people and organizations with exact counts and exports tickets with their comments to CSV, Excel or JSON. Deletion, redaction and the forget-a-person sequence are admin-only, with typed confirmation and evidence of every action.</td><td>Search with exact counts, 2,000 rows on screen per search and 500 export rows a month. Deletion and redaction start at the Business plan.</td></tr>
+          <tr><td>Printing or exporting tickets for a customer, a dispute or a legal hold</td><td><a href="../ticket-print-pdf/">Ticket Print &amp; PDF</a> prints or exports a ticket with the whole conversation, internal notes and the list of attachments, from the ticket sidebar, or in batches from a view or a search.</td><td>One ticket per document, as Print / Save as PDF or HTML. Batches are on the paid plans.</td></tr>
+          <tr><td>Help center export: articles to PDF, Word or HTML, or an offline copy</td><td><a href="../print-export/">Help Center Print &amp; Export</a> turns articles, sections, categories or the whole help center into one document or a ZIP.</td><td>One article per document in the default language, as Print / Save as PDF or HTML. Whole sections and the other formats are on Pro.</td></tr>
+        </tbody>
+      </table>
+      <p>What these do not replace: a job that must run unattended at night, a sync with another system, or a feed into a data warehouse. Those still need OAuth, or an action flow when the work happens inside Zendesk. More detail in the guides on <a href="../zendesk-configuration-backup/">configuration backup</a>, <a href="../export-zendesk-tickets-with-comments/">exporting tickets with comments</a> and <a href="../zendesk-gdpr-ticket-deletion/">GDPR ticket deletion</a>.</p>
+
+      <h2>Step 4: after 30 April 2027</h2>
+      <p>On that date every request authenticated with an API token fails with an authentication error. What it looks like:</p>
+      <ul>
+        <li>Backup files stop changing, or the job writes empty files and nobody reads its log.</li>
+        <li>Spreadsheet reports and dashboards fed by a script stop updating and keep showing the last day that worked.</li>
+        <li>Retention and GDPR deletion jobs stop deleting, quietly, until an audit asks.</li>
+        <li>Syncs with a CRM, an identity provider or a billing system stop, so new or changed records stop arriving in Zendesk or leaving it.</li>
+        <li>Webhooks that call back into your own Zendesk with an API token fail.</li>
+      </ul>
+      <p>How to catch it before your customers or your auditors do:</p>
+      <ul>
+        <li>Make every script fail loudly: exit with an error and alert someone on an authentication failure, instead of writing an empty file.</li>
+        <li>In April 2027, read the Last used dates on the API tokens page once more. Any token used in the last few days belongs to something that has not been migrated yet; the usage report tells you which system.</li>
+        <li>After 30 April, check the date of the newest backup and export files, and the last update of every report a script feeds.</li>
+        <li>Keep the inventory from Step 1. Once Admin Center no longer shows API tokens, it is the only record of what used to depend on them.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <p><strong>When do Zendesk API tokens stop working?</strong> On 30 April 2027 Zendesk permanently deactivates all remaining API tokens and requests that use them fail. Since 27 October 2026 accounts cannot create new ones, and since 28 July 2026 a token unused for 30 days is deactivated automatically and can be reactivated within 60 days. Zendesk says there is no opt-out or extension beyond 30 April 2027.</p>
+      <p><strong>Can I still create a new API token?</strong> No. Since 27 October 2026 accounts can no longer create API tokens in Admin Center or through the API, and accounts created on or after 28 July 2026 cannot create or use them at all. Existing active tokens keep working until 30 April 2027 as long as each one is used at least once every 30 days.</p>
+      <p><strong>How do I find out which integrations use an API token?</strong> Admin Center → Apps and integrations → APIs → API tokens shows each one with its description and Last used date, and the usage report on that page lists the previous seven days of requests with the IP address, user agent and URL that identify the system or script behind each one.</p>
+      <p><strong>How do I back up Zendesk without an API token?</strong> Either move the backup script to OAuth (a confidential OAuth client and the client credentials grant, which returns a short-lived access token the script requests again when it expires), or use an app that runs inside Zendesk Support with the signed-in admin's session and needs no credential at all. <a href="../config-guardian/">Config Guardian</a>, from the developer of this site, is one such app for triggers, automations, macros, views, fields and forms.</p>
+      <p><strong>What is the difference between the API token removal and the OAuth token expiration?</strong> They are two separate changes that Zendesk repeated in one e-mail on 4 December 2026. API tokens disappear on 30 April 2027, so integrations must move to OAuth. OAuth access and refresh tokens now expire, so every OAuth integration must refresh expired access tokens; Zendesk's developer documentation gives 1 April 2027 as the deadline to adopt the refresh token flow, and some integrations will ask you to authorize them again.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Config Guardian, Data Custodian, Security Audit &amp; Evidence, Ticket Print &amp; PDF and Help Center Print &amp; Export, the apps named on this page. The rest of the checklist applies whatever tools you choose. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Retire the scripts you do not need to migrate</h2>
+      <p>Config Guardian, Data Custodian, Ticket Print &amp; PDF and Help Center Print &amp; Export run inside Zendesk Support with your own session. Each has a free plan; paid plans start with a 14-day trial and are billed by Zendesk.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../apps/">See the apps</a>
+        <a class="btn btn-secondary btn-lg" href="../config-guardian/">Config Guardian</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Help Center Doctor · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
