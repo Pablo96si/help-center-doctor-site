@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Zendesk help center checker: broken links, stale articles, missing translations | Help Center Doctor</title>
+<meta name="description" content="Check any public Zendesk help center for free: links to missing articles, broken anchors, images without alt text, empty and stale articles, duplicate titles, heading problems and missing translations. Runs in your browser. No install, no sign-in.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="checker.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-help-center-checker/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Zendesk help center checker">
+<meta property="og:description" content="Enter a public Zendesk help center and get a health score and a list of problems: links to missing articles, broken anchors, missing alt text, stale and thin articles, duplicate titles, missing translations. Runs in your browser.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-help-center-checker/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Zendesk help center checker","url":"https://helpcenterdoctor.app/zendesk-help-center-checker/","description":"A free check of a public Zendesk help center: links to missing or non-public articles, sections and categories, anchors that do not exist, images without alt text, empty, short and stale articles, duplicate titles, heading structure and missing translations. Runs in the browser with 26 of the 34 rules of Help Center Doctor.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Pablo Simón"},"publisher":{"@type":"Organization","name":"Help Center Doctor","url":"https://helpcenterdoctor.app/"}}</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Free tool</span>
+      <h1>Free Zendesk help center checker</h1>
+      <p class="lead">Enter the address of a public Zendesk help center and get a health score and a list of what to fix: links to articles that are missing or not public, anchors that do not exist, images without alt text, empty, short and stale articles, duplicate titles, heading problems and missing translations. No install, no sign-in. It runs in your browser and reads only what any visitor can see.</p>
+    </div>
+  </section>
+
+  <section class="checker" aria-labelledby="hcc-form-h">
+    <div class="container">
+      <div class="checker-card">
+        <form id="hcc-form" class="checker-form" novalidate>
+          <h2 id="hcc-form-h">Check a help center</h2>
+          <div class="field field-grow">
+            <label for="hcc-address">Help center address</label>
+            <input id="hcc-address" name="address" type="text" inputmode="url" autocomplete="url" autocapitalize="off" spellcheck="false" placeholder="acme.zendesk.com or help.acme.com" aria-describedby="hcc-address-hint" required>
+            <p id="hcc-address-hint" class="hint">The zendesk.com address, your own domain, or any page of the help center.</p>
+          </div>
+          <div class="field">
+            <label for="hcc-max">Articles to read</label>
+            <select id="hcc-max" name="max">
+              <option value="200">Up to 200</option>
+              <option value="500">Up to 500</option>
+              <option value="1000">Up to 1,000</option>
+              <option value="2000" selected>Up to 2,000</option>
+            </select>
+            <p class="hint">Bigger takes longer.</p>
+          </div>
+          <div class="field field-action">
+            <button type="submit" class="btn btn-primary" id="hcc-run">Check help center</button>
+            <button type="button" class="btn btn-secondary" id="hcc-cancel" hidden>Cancel</button>
+          </div>
+          <div id="hcc-error" class="form-error" role="alert" hidden></div>
+        </form>
+        <div id="hcc-status" class="checker-status" role="status" aria-live="polite" hidden>
+          <p id="hcc-status-text"></p>
+          <progress id="hcc-progress" max="100" value="0" aria-label="Progress of the check"></progress>
+        </div>
+        <noscript><p class="callout callout-warning">The checker runs in your browser and needs JavaScript.</p></noscript>
+        <p class="checker-privacy">Runs entirely in your browser: the page asks the help center's public API directly. What you type and what the check finds are not sent to us and not stored.</p>
+      </div>
+      <section id="hcc-report" class="checker-report" hidden aria-labelledby="hcc-report-h"></section>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 24px 0 0;">
+      <h2 id="checks">What it checks</h2>
+      <p>The page runs 26 of the 34 rules of <a href="../">Help Center Doctor</a>, the same code the app uses, on every public article and translation it reads. Each check below links to its entry in the <a href="../zendesk-help-center-audit-checklist/">help center audit checklist</a>, which explains how to do it by hand.</p>
+    </div>
+    <div class="grid grid-3 coverage">
+      <div class="card">
+        <h3>Links</h3>
+        <ul>
+          <li><a href="../zendesk-help-center-audit-checklist/#link-missing-article">Links to articles that are missing or not public</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#link-missing-section">Links to sections and categories that are missing or not public</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#link-broken-anchor">Anchors (#heading) that do not exist in the target article</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#link-insecure">Plain HTTP links and images</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Images and accessibility</h3>
+        <ul>
+          <li><a href="../zendesk-help-center-audit-checklist/#image-missing-alt">Images without alt text</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#image-large">Images wider than 2,000 pixels</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#table-no-header">Tables without a header row</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#heading-structure">Heading levels out of order</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Stale content</h3>
+        <ul>
+          <li><a href="../zendesk-help-center-audit-checklist/#stale-not-edited">Articles not updated in over 12 months</a>, with the count over 24 months</li>
+          <li><a href="../zendesk-help-center-audit-checklist/#stale-promoted">Promoted articles that are stale</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#negative-votes">Articles readers vote down</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Structure</h3>
+        <ul>
+          <li><a href="../zendesk-help-center-audit-checklist/#body-empty">Empty articles</a> and <a href="../zendesk-help-center-audit-checklist/#body-short">very short ones</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#no-headings">Long articles without headings</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#inline-styles">Heavy inline styles</a> and <a href="../zendesk-help-center-audit-checklist/#embedded-script">embedded scripts or forms</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#title-too-long">Very long titles</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Organization</h3>
+        <ul>
+          <li><a href="../zendesk-help-center-audit-checklist/#duplicate-title">Duplicate titles</a> and <a href="../zendesk-help-center-audit-checklist/#near-duplicate-title">near duplicates</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#no-labels">Articles without labels</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#section-empty">Sections with no public articles</a> and <a href="../zendesk-help-center-audit-checklist/#category-single-section">categories with a single section</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#article-no-section">Articles in a section that no longer exists</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Languages</h3>
+        <ul>
+          <li><a href="../zendesk-help-center-audit-checklist/#translation-missing">Articles missing in some enabled languages</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#translation-outdated">Translations marked out of date</a></li>
+          <li><a href="../zendesk-help-center-audit-checklist/#source-locale-mismatch">Source language that is not enabled</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prose" style="padding: 8px 0 0;">
+      <h2 id="limits">What this page cannot see</h2>
+      <p>The public Help Center API answers only with what an anonymous visitor can open. So this page does not see drafts, articles restricted to signed-in users or to a user segment, or anything behind a sign-in. That is why a link to an article outside the public list is reported as <strong>missing or not public</strong>: the target may have been archived or deleted, or it may be a draft or restricted. Help centers that require sign-in for everything cannot be checked here at all.</p>
+      <p>It also does not request external links or images: browsers do not let a page read other websites unless they allow it, so a check from here would report working pages as broken. The eight checks that need the inside view run in the apps:</p>
+      <ul>
+        <li>Broken external links, and external links that could not be verified</li>
+        <li>Broken images</li>
+        <li>Links to drafts and links to articles with narrower visibility</li>
+        <li>Old drafts and unpublished translations</li>
+        <li>Links to an old help center address you list</li>
+      </ul>
+      <p><a href="../">Help Center Doctor</a> and the free <a href="../link-checker/">Help Center Link Checker</a> run inside Zendesk with your own permissions, so they read drafts and restricted articles and check external links and images through Zendesk's request proxy.</p>
+
+      <h2 id="how">How it works</h2>
+      <ol>
+        <li>The page works out the help center from the address and reads its public API at <code>/api/v2/help_center/</code>: the enabled languages, the categories and sections, then the articles with their translations, 100 per request.</li>
+        <li>Requests go one at a time, at most about two per second. If Zendesk answers that there are too many requests, the page waits and tries again later.</li>
+        <li>One check reads up to 2,000 articles in the default language, with every translation. Links to articles outside that list are looked up one by one, up to 100 of them, so a capped check does not report working links as missing.</li>
+        <li>Your browser then runs the rules on what it read and shows the score and the findings. The CSV is built on your computer.</li>
+      </ol>
+
+      <h2 id="privacy">Privacy</h2>
+      <p>There is no server behind this page. Your browser requests the help center's public API directly, without cookies and without a referrer, the same way it would for an anonymous visitor. The address you type and the results stay in this browser tab: they are not sent to us or to anyone else, and nothing is saved when you close the tab. No analytics, no cookies, no tracking. See the <a href="../privacy/#site">privacy policy</a>.</p>
+
+      <h2 id="faq">Questions</h2>
+    </div>
+    <div class="faq prose" style="padding-bottom: 40px;">
+      <details>
+        <summary>Is it really free?</summary>
+        <div><p>Yes. There is nothing to install and no account. The page reads public content, so you can check your own help center or one you are about to take over.</p></div>
+      </details>
+      <details>
+        <summary>Why "missing or not public" instead of "broken"?</summary>
+        <div><p>Because this page sees the help center as an anonymous visitor does. A link to an article that is not in the public list is a dead end for that visitor, but the article may still exist as a draft or for signed-in users. Help Center Doctor sees which case it is and tells you.</p></div>
+      </details>
+      <details>
+        <summary>Is the score the same as in the app?</summary>
+        <div><p>The formula is the same: critical findings weigh most, info findings least, divided by the number of articles. The app runs all 34 rules on every article, draft and restricted article, so its score for the same help center can be different.</p></div>
+      </details>
+      <details>
+        <summary>Does it work with my own domain and with several brands?</summary>
+        <div><p>Yes. Enter the address your readers use, for example help.acme.com. Each brand has its own help center address; check them one at a time.</p></div>
+      </details>
+      <details>
+        <summary>Will it slow down my help center?</summary>
+        <div><p>No. It sends one request at a time, at most two per second: about one per 100 articles, plus one for each linked article it cannot find in the list (up to 100). It backs off when Zendesk asks it to.</p></div>
+      </details>
+      <details>
+        <summary>It says the help center cannot be read. Why?</summary>
+        <div><p>Either the help center needs sign-in, the address does not point to a Zendesk help center, or it moved. Open the address in a private browser window to see which. For a help center that needs sign-in, use <a href="../">Help Center Doctor</a> or <a href="../link-checker/">Help Center Link Checker</a> from inside Zendesk.</p></div>
+      </details>
+    </div>
+  </div>
+
+  <section class="section section-alt" aria-labelledby="next-h">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">After the check</span>
+        <h2 id="next-h">Fix what it found, from inside Zendesk</h2>
+      </div>
+      <div class="grid grid-2">
+        <article class="card">
+          <h3><a href="../">Help Center Doctor</a></h3>
+          <p>All 34 rules on every article and language, drafts and restricted articles included, external links and images checked through Zendesk's request proxy, and fixes from the findings list: replace or remove links, add alt text, publish, mark translations current, one at a time or in bulk, with a preview, a snapshot and undo.</p>
+          <p class="meta">Free: scan up to 200 articles in the default language · Pro $29 per account per month: every article and language, all fixes, 14-day free trial</p>
+        </article>
+        <article class="card">
+          <h3><a href="../link-checker/">Help Center Link Checker</a></h3>
+          <p>The free, read-only report from inside Zendesk, on every article and every language: links to articles, sections and categories that no longer exist, are drafts or are restricted, dead anchors, plain HTTP links, and external links and images checked through Zendesk's request proxy, up to 200 URLs per scan.</p>
+          <p class="meta">Free</p>
+        </article>
+      </div>
+      <p class="more-apps">Fixing the same link in many articles, such as an old address or <code>http://</code> links? <a href="../find-replace/">Help Center Find &amp; Replace</a> changes it in every article and language with a preview and undo. Reviewing stale articles with a colleague? <a href="../print-export/">Help Center Print &amp; Export</a> turns a section or a category into one PDF or Word document.</p>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>See the app on a sample help center</h2>
+      <p>The demo runs Help Center Doctor on generated data with planted broken links, images and anchors. Fix them and watch the score climb.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../demo/index.html?hcd_mock=1">Open the live demo</a>
+        <a class="btn btn-secondary btn-lg" href="../pricing/">See pricing</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+        <p>Keep your help center healthy from inside Zendesk. Nothing leaves your account.</p>
+        <p>Built and supported by Pablo Simón, Ireland.</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Product</h2>
+        <ul>
+          <li><a href="../apps/">Apps</a></li>
+          <li><a href="../features/">Features</a></li>
+          <li><a href="../pricing/">Pricing</a></li>
+          <li><a href="../demo/index.html?hcd_mock=1">Live demo</a></li>
+          <li><a href="../zendesk-help-center-checker/" aria-current="page">Free help center check</a></li>
+          <li><a href="../compare/">Compare</a></li>
+          <li><a href="../changelog/">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Help</h2>
+        <ul>
+          <li><a href="../docs/">Documentation</a></li>
+          <li><a href="../docs/faq/">FAQ</a></li>
+          <li><a href="../docs/troubleshooting/">Troubleshooting</a></li>
+          <li><a href="../support/">Support</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-h">Legal</h2>
+        <ul>
+          <li><a href="../privacy/">Privacy policy</a></li>
+          <li><a href="../terms/">Terms of service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Pablo Simón. Help Center Doctor is an independent app and is not affiliated with or endorsed by Zendesk, Inc. Zendesk is a trademark of Zendesk, Inc.</p>
+      <p>Version 1.1.0 · <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a></p>
+    </div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+<script src="checker.js" defer></script>
+</body>
+</html>
