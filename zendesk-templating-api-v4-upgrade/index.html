@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zendesk Templating API v4 upgrade: dates, what breaks and a post-upgrade check | Help Center Doctor</title>
+<meta name="description" content="Zendesk is removing help center Templating API v1, v2 and v3. Importing old themes is blocked for all accounts on 1 March 2027 and remaining themes are upgraded to v4 automatically on 31 July 2027 (3 August in the developer docs). How to check your version, what changes in v4, and how to check the help center after the switch.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-templating-api-v4-upgrade/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zendesk Templating API v4 upgrade: dates, what breaks and a post-upgrade check">
+<meta property="og:description" content="The dates for the end of help center Templating API v1, v2 and v3, how to see your theme's version, what v4 changes, and a check of the theme and the articles after the switch. Dates linked to Zendesk's own pages.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-templating-api-v4-upgrade/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When will Zendesk force the upgrade to Templating API v4?","acceptedAnswer":{"@type":"Answer","text":"Zendesk's announcement says all remaining legacy themes will be upgraded to v4 on 31 July 2027, when v1, v2 and v3 are removed. Zendesk's developer changelog and its upgrade pages give 3 August 2027 for the same step. Importing v1, v2 and v3 themes has been blocked for new accounts since 14 September 2026 and will be blocked for all accounts on 1 March 2027."}},
+{"@type":"Question","name":"How do I check which Templating API version my Zendesk theme uses?","acceptedAnswer":{"@type":"Answer","text":"In Knowledge admin, click Customize design, click Customize on the theme, then Edit code. The templating version appears under the theme name, for example Templating API v2. It is the api_version field in the theme's manifest.json file."}},
+{"@type":"Question","name":"What happens if I do not upgrade my help center theme?","acceptedAnswer":{"@type":"Answer","text":"Zendesk upgrades it for you. Its developer documentation says the help center will remain available, but custom styling and functionality may be affected. A theme on Zendesk's Marketplace needs a v4-ready version from its developer."}},
+{"@type":"Question","name":"What changes in Templating API v4?","acceptedAnswer":{"@type":"Answer","text":"The main change from v3 is on the New Request page: the request_form and follow_up helpers are removed and the form is built from the new_request_form object. The home page categories object no longer lists articles inside sections and is limited to five sections and five child sections, category pages show at most five child sections with five articles each, and the article object outside the article page has no body or votes but a short snippet. Themes still on v1 or v2 also lose the helpers removed in those versions."}},
+{"@type":"Question","name":"Can a link checker test my help center theme?","acceptedAnswer":{"@type":"Answer","text":"No. Help Center Link Checker and Help Center Doctor read articles through the Help Center API, not the theme's templates, CSS or JavaScript, so the theme itself needs a manual check page by page. What they do is check the links, anchors and images inside every article, which is worth doing before and after the switch so that anything broken along the way shows up as a new finding."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guide · updated 5 December 2026</span>
+      <h1>Zendesk help center themes move to Templating API v4: dates, what breaks and a post-upgrade check</h1>
+      <p class="lead">Every Zendesk help center theme is built on a version of the Templating API: the Curlybars templates, CSS, JavaScript and manifest that render your help center. Zendesk is removing versions 1, 2 and 3. If your custom theme still uses one of them, you can upgrade it yourself or let Zendesk upgrade it automatically, and Zendesk's developer documentation warns that after the automatic upgrade custom styling and functionality may be affected. This guide covers the dates, how to see your version, what v4 changes, and a check of both the theme and the articles after the switch.</p>
+      <p class="days-left">Remaining old themes are upgraded to v4 automatically on 31 July 2027.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+      <h2>What is changing and when</h2>
+      <p>Zendesk announced the change on 14 September 2026 in <a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Announcing the removal of help center templating APIs v1, v2, and v3</a>. The dates, from Zendesk's own pages:</p>
+      <table>
+        <thead><tr><th>Date</th><th>What happens</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>14 September 2026</td><td>New accounts can no longer import v1, v2 or v3 themes.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Zendesk announcement</a></td></tr>
+          <tr><td>25 November 2026 or January 2027</td><td>An upgrade tool in ZCLI, Zendesk's command line interface, for developers. The announcement gives both dates. On 5 December 2026 Zendesk's <a href="https://developer.zendesk.com/api-reference/help_center/help-center-templates/theme-migration/" rel="noopener">ZCLI documentation</a> describes <code>zcli themes:migrate</code> as an early beta that upgrades v1 and v2 themes to v3, with support for v4 still to come; on a v3 or v4 theme it returns an error.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Zendesk announcement</a>, <a href="https://developer.zendesk.com/api-reference/help_center/help-center-templates/theme-migration/" rel="noopener">ZCLI guide</a></td></tr>
+          <tr><td>1 March 2027</td><td>An upgrade tool inside the product, which Zendesk describes as a few clicks plus a manual QA check. From this date importing v1, v2 and v3 themes is blocked for all accounts.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Zendesk announcement</a></td></tr>
+          <tr><td>31 July 2027</td><td>All remaining legacy themes are upgraded to v4 automatically, and v1, v2 and v3 are removed. Zendesk's developer changelog and its upgrade pages give 3 August 2027 for the same step; plan for the earlier date.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Zendesk announcement</a>, <a href="https://developer.zendesk.com/api-reference/changelog/changelog/" rel="noopener">developer changelog</a></td></tr>
+        </tbody>
+      </table>
+      <p>One consequence of the 1 March date: once imports of v1, v2 and v3 themes are blocked, a downloaded ZIP of your old theme can no longer be imported again. If you want the old theme as a fallback while you test the new one, keep it in Customize design rather than deleting it and counting on the ZIP.</p>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. Zendesk's pages linked above are the authority for dates; check them before you plan.</p>
+      </div>
+
+      <h2>Are you affected?</h2>
+      <ol>
+        <li><strong>Check the version.</strong> In Knowledge admin, click <strong>Customize design</strong>, then <strong>Customize</strong> on the theme, then <strong>Edit code</strong>. The version is shown under the theme name, for example "Templating API v2", and matches the <code>api_version</code> field of the theme's <code>manifest.json</code>. Zendesk's article <a href="https://support.zendesk.com/hc/en-us/articles/4408820214554-About-templating-versions-for-help-center-themes" rel="noopener">About templating versions for help center themes</a> has the steps. Version 4 has existed since 2 July 2024; if you see v4, this change does not apply to that theme.</li>
+        <li><strong>Check every theme you might set live.</strong> Each brand's help center has its own live theme, and an older inactive theme you keep as a fallback is affected too.</li>
+        <li><strong>A theme bought on the Marketplace</strong> needs a v4-ready version from its developer; Zendesk asks you to check with them.</li>
+        <li><strong>Plans.</strong> Zendesk lists custom theme code on Suite Growth and above, and on Support with Knowledge Professional or Enterprise.</li>
+      </ol>
+
+      <h2>What changes in v4</h2>
+      <p>Zendesk documents the changes version by version: <a href="https://developer.zendesk.com/api-reference/help_center/help-center-templates/v3/" rel="noopener">from v3</a>, <a href="https://developer.zendesk.com/api-reference/help_center/help-center-templates/v2/" rel="noopener">from v2</a> and <a href="https://developer.zendesk.com/api-reference/help_center/help-center-templates/v1/" rel="noopener">from v1</a>. A theme on v1 has to absorb all three sets. The parts most likely to touch a customised theme:</p>
+      <ul>
+        <li><strong>The New Request page.</strong> The <code>{{request_form}}</code> and <code>{{follow_up}}</code> helpers are removed. The form is built from the <code>{{new_request_form}}</code> object instead; Zendesk's default implementation in the Copenhagen theme uses React and Garden components. Any customisation of the request form has to be redone on the new form. The attachments field is not shown when the setting that requires authentication for the request and uploads APIs is on.</li>
+        <li><strong>The home page.</strong> In the <code>categories</code> object, sections no longer carry <code>articles</code>, <code>articles_count</code> or <code>more_articles</code>, and the object is limited to five sections (when there is more than one category) and five child sections. A home page that listed articles under each section stops doing so.</li>
+        <li><strong>Category pages.</strong> The <code>sections</code> object is limited to five child sections and five articles in each child section.</li>
+        <li><strong>Articles outside the article page.</strong> The <code>article</code> object loses <code>body</code> and the vote properties and gains a <code>snippet</code> with an excerpt.</li>
+        <li><strong>From v1 and v2.</strong> Removed helpers include <code>{{logo_url}}</code> (replaced by <code>{{settings.logo}}</code>), <code>{{category_tree_with_article}}</code>, <code>{{section_tree_with_article}}</code> and the separate search collections <code>{{article_results}}</code> and <code>{{post_results}}</code>, replaced by the unified results collection. Breadcrumbs, voting, subscriptions and the rich text editor changed their markup for accessibility.</li>
+      </ul>
+      <p>Zendesk's developer pages put the automatic upgrade this way: the help center remains available, but custom styling and functionality may be affected. The places above are where to look first.</p>
+
+      <h2>How to prepare</h2>
+      <ol>
+        <li><strong>Download the theme</strong> (Customize design → the theme → Download) and keep the ZIP. If you edit code, put it in version control on a separate branch; Zendesk recommends this for the ZCLI tool, which rewrites theme files in place.</li>
+        <li><strong>Choose the path.</strong> Developers can follow Zendesk's manual steps on the v3 upgrade page (set <code>api_version</code> to 4 in <code>manifest.json</code>, bring in the Copenhagen theme's assets and request form code, remove the article references from <code>home_page.hbs</code>) or use the ZCLI tool once it supports v4. Without developer time, the in-product tool arrives on 1 March 2027. For a Marketplace theme, ask its developer.</li>
+        <li><strong>Preview before uploading.</strong> Zendesk's local preview warns about helpers that are deprecated in the version you are moving to.</li>
+        <li><strong>Import as a new theme.</strong> Importing creates a new theme and leaves the live one in place until you set the new one live, so you can test as long as you need.</li>
+        <li><strong>Mind files stored in the theme.</strong> Zendesk notes that a theme carrying PDFs or other files no longer supported in theme assets cannot be duplicated or re-imported until those files are removed. If articles link to such files, move the files first and update the links, or they break with the move. Help Center Doctor's find and replace can search links only and previews every match before anything is written (every article and language on Pro; up to 200 articles in the default language on Free).</li>
+        <li><strong>Take a baseline of your articles</strong> before you switch: see the next section.</li>
+      </ol>
+
+      <h2>After the switch: check the theme, then the articles</h2>
+      <h3>The theme, by hand</h3>
+      <p>No app of ours reads theme templates, CSS or JavaScript, and Zendesk's own in-product tool expects a manual QA check. Go through every page type in every language your help center offers, on a phone as well as a desktop:</p>
+      <ul>
+        <li>Home page: categories, sections and anything that used to list articles.</li>
+        <li>Category and section pages: long categories now show at most five child sections with five articles each.</li>
+        <li>Article page: breadcrumbs, voting, related and recent articles, comments, attachments.</li>
+        <li>Search results, including filters if you search several help centers or external sources.</li>
+        <li>Submit a request: send a test request with an attachment, as a signed-in user and, if you allow it, anonymously.</li>
+        <li>My requests and a single request page; community pages and custom pages if you use them.</li>
+        <li>Sign in, sign out, the language picker, and keyboard navigation through the menus.</li>
+      </ul>
+      <h3>The articles, with a scan</h3>
+      <p>A theme upgrade changes templates, not the HTML inside your articles. A scan of the articles answers a narrower question: did anything done around the switch break links or images inside them, such as files moved out of the theme, sections or categories deleted while the navigation was reorganised, or a new help center address. Run it once before the switch as a baseline and once after, and anything new on the second run is yours to look at.</p>
+      <p><a href="../link-checker/">Help Center Link Checker</a> is our free app for this. It scans every article and every language with your own permissions and never writes anything. It finds links to articles, sections and categories that no longer exist, are archived, are drafts or are restricted to a user segment; anchors (<code>#section</code>) that point at headings that are not there; links to an old help center address; plain-HTTP links and images; and, through Zendesk's request proxy, external links and images that answer "not found", up to 200 URLs per scan, kept apart from the ones it could not verify. Each finding opens the article in the editor.</p>
+      <p><a href="../">Help Center Doctor</a> runs the same checks among its 34 rules and fixes from the same scan: replace or remove a link or an image, fix an anchor, update an old address, and find and replace across every article and language, each with a preview, a snapshot file before the write and undo. It also lists articles with embedded scripts or forms; those depend on what the theme allows, so open them by hand after the switch. Free scans up to 200 articles in the default language; fixes are on Pro.</p>
+
+      <h2>Questions</h2>
+      <p><strong>When will Zendesk force the upgrade to Templating API v4?</strong> Zendesk's announcement says all remaining legacy themes will be upgraded to v4 on 31 July 2027, when v1, v2 and v3 are removed. Zendesk's developer changelog and its upgrade pages give 3 August 2027 for the same step. Importing v1, v2 and v3 themes has been blocked for new accounts since 14 September 2026 and will be blocked for all accounts on 1 March 2027.</p>
+      <p><strong>How do I check which Templating API version my Zendesk theme uses?</strong> In Knowledge admin, click Customize design, click Customize on the theme, then Edit code. The templating version appears under the theme name, for example Templating API v2. It is the <code>api_version</code> field in the theme's <code>manifest.json</code> file.</p>
+      <p><strong>What happens if I do not upgrade my help center theme?</strong> Zendesk upgrades it for you. Its developer documentation says the help center will remain available, but custom styling and functionality may be affected. A theme on Zendesk's Marketplace needs a v4-ready version from its developer.</p>
+      <p><strong>What changes in Templating API v4?</strong> The main change from v3 is on the New Request page: the <code>request_form</code> and <code>follow_up</code> helpers are removed and the form is built from the <code>new_request_form</code> object. The home page categories object no longer lists articles inside sections and is limited to five sections and five child sections, category pages show at most five child sections with five articles each, and the article object outside the article page has no body or votes but a short snippet. Themes still on v1 or v2 also lose the helpers removed in those versions.</p>
+      <p><strong>Can a link checker test my help center theme?</strong> No. Help Center Link Checker and Help Center Doctor read articles through the Help Center API, not the theme's templates, CSS or JavaScript, so the theme itself needs a manual check page by page. What they do is check the links, anchors and images inside every article, which is worth doing before and after the switch so that anything broken along the way shows up as a new finding.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Help Center Link Checker and Help Center Doctor, the apps named on this page. The rest of the checklist applies whatever tools you choose. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Scan your articles before and after the switch</h2>
+      <p>Help Center Link Checker is free and writes nothing. Help Center Doctor fixes what it finds, with a preview, a snapshot and undo; its paid plan starts with a 14-day trial and is billed by Zendesk.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../link-checker/">Help Center Link Checker</a>
+        <a class="btn btn-secondary btn-lg" href="../">Help Center Doctor</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Help Center Doctor · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

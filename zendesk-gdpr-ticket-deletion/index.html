@@ -70,7 +70,7 @@
       <h2>Doing it with Zendesk alone</h2>
       <ul>
         <li>Views can bulk-delete 100 tickets at a time from the agent interface; no dry run, no evidence beyond the audit log on Enterprise.</li>
-        <li>The Advanced Data Privacy and Protection add-on has deletion schedules (a policy that runs on its own) and redaction inside the ticket; priced per agent. <a href="../zendesk-adpp-alternative/">Compared here.</a></li>
+        <li>Deletion schedules (a policy that runs on its own) are included in every Zendesk plan, with one active schedule of each kind; the Advanced Data Privacy and Protection add-on, priced per agent, allows several active schedules, more conditions and redaction inside the ticket. <a href="../zendesk-storage-limit/">How the schedules work</a> · <a href="../zendesk-adpp-alternative/">the add-on compared</a>.</li>
         <li>The API: <code>DELETE /api/v2/tickets/destroy_many.json?ids=…</code> in batches of 100 as background jobs, then <code>DELETE /api/v2/deleted_tickets/destroy_many.json</code> for permanent deletion, <code>PUT /api/v2/tickets/{t}/comments/{c}/redact.json</code> with the exact string for redaction. Works, needs code, a token, a ledger so a crashed script does not repeat batches, and your own evidence file.</li>
       </ul>
 

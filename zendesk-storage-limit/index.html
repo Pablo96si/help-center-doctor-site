@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zendesk storage limit after the 2026 recount: what counts and how to free up space | Help Center Doctor</title>
+<meta name="description" content="Zendesk recalculated storage usage for every account between 19 October and 18 November 2026. If yours is now higher, you have six months to delete data or buy the More Storage add-on. What counts, where to see it, Zendesk's free deletion schedules, and a clean-up checklist that exports before it deletes.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-storage-limit/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zendesk storage limit after the 2026 recount: what counts and how to free up space">
+<meta property="og:description" content="What counts towards Zendesk's storage limit, how to read your usage, the free deletion schedules Zendesk includes, and a clean-up order that keeps a copy before anything is deleted. Dates linked to Zendesk's own pages.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-storage-limit/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Why did my Zendesk storage usage change?","acceptedAnswer":{"@type":"Answer","text":"Zendesk changed the way it calculates storage usage. The new figures appear in Admin Center from 19 October 2026, cover usage from 19 August 2026, and may be the same, higher or lower than the figures shown before. Zendesk attributes the difference to the new calculation method."}},
+{"@type":"Question","name":"How long do I have if the recount puts me over my storage limit?","acceptedAnswer":{"@type":"Answer","text":"Zendesk says customers whose usage is now calculated higher have six months to adjust, by deleting data or by buying the More Storage add-on. Zendesk has not published the exact end date. It notified customers on 19 October 2026 and says it will send further communication as the six-month timeline gets nearer."}},
+{"@type":"Question","name":"Do deleted tickets count towards Zendesk storage?","acceptedAnswer":{"@type":"Answer","text":"No. Tickets deleted by soft delete or permanent delete are not included in the storage calculation; archived tickets are. Original email messages, organizations and call recordings are not included either. Deletions can take up to 24 hours to show on the storage dashboard."}},
+{"@type":"Question","name":"How do I delete old attachments in Zendesk without deleting the tickets?","acceptedAnswer":{"@type":"Answer","text":"Create an attachment deletion schedule in Admin Center under Account, Security, Deletion schedules. It deletes attachments only on archived tickets, which are tickets closed for more than 120 days, replaces each file with a placeholder and keeps the rest of the conversation. Up to 24,000 attachments per account are deleted per day, deleted attachments cannot be restored, and only one attachment schedule can be active at a time without the Advanced Data Privacy and Protection add-on."}},
+{"@type":"Question","name":"How much storage does my Zendesk plan include?","acceptedAnswer":{"@type":"Answer","text":"Every plan has a base of 10 GB of data storage and 10 GB of file storage. Per agent, Team adds 50 MB of data and 2 GB of files; Growth and Professional add 100 MB and 5 GB; Enterprise and Enterprise Plus add 200 MB and 10 GB. External content has its own allowance of 100 MB on Team, 500 MB on Growth and Professional and 1 GB on Enterprise and Enterprise Plus."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guide · updated 5 December 2026</span>
+      <h1>Zendesk storage limit after the 2026 recount: what counts and how to free up space</h1>
+      <p class="lead">Zendesk changed how it calculates storage usage, and the new figures have been in Admin Center since 19 October 2026. Depending on the account they can be the same as before, higher or lower. If yours went up and you are now over your plan's limit, Zendesk gives you six months to bring it down, either by deleting data or by buying the More Storage add-on. This guide covers what counts towards the limit, how to read your usage, what Zendesk includes for free to remove data, and a clean-up order that keeps a copy of what you need before anything is deleted.</p>
+      <p class="days-left">Six months to adjust if usage went up. Zendesk has not published the end date.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+      <h2>What changed and when</h2>
+      <p>Zendesk announced the change on 15 September 2026 in <a href="https://support.zendesk.com/hc/en-us/articles/11225293764506-Announcing-change-in-storage-usage-reporting" rel="noopener">Announcing change in storage usage reporting</a>. The dates, from Zendesk's own pages:</p>
+      <table>
+        <thead><tr><th>Date</th><th>What happens</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>15 September 2026</td><td>Zendesk announces a new, more accurate calculation of storage usage. Reported usage may be the same, higher or lower than before.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11225293764506-Announcing-change-in-storage-usage-reporting" rel="noopener">Zendesk announcement</a></td></tr>
+          <tr><td>19 October 2026</td><td>Rollout starts. The updated usage appears in Admin Center, covering usage from 19 August 2026, with an informational banner on the Storage usage page until 18 November. Zendesk says customers are notified on this date.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11225293764506-Announcing-change-in-storage-usage-reporting" rel="noopener">Zendesk announcement</a></td></tr>
+          <tr><td>18 November 2026</td><td>Rollout ends.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11225293764506-Announcing-change-in-storage-usage-reporting" rel="noopener">Zendesk announcement</a></td></tr>
+          <tr><td>From 19 November 2026</td><td>Reporting data from before 19 August 2026 is no longer shown, and storage reporting follows your regular annual cycle.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11225293764506-Announcing-change-in-storage-usage-reporting" rel="noopener">Zendesk announcement</a></td></tr>
+          <tr><td>Six months later</td><td>If your usage is now calculated higher than before, you have six months to adjust: delete data or buy the More Storage add-on. Zendesk has not published the exact date the six months end; it says customers will receive further communication as the deadline gets nearer.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11225293764506-Announcing-change-in-storage-usage-reporting" rel="noopener">Zendesk announcement</a></td></tr>
+        </tbody>
+      </table>
+      <p>Zendesk says the change has no impact on day-to-day service or on current storage functionality. Its page on <a href="https://support.zendesk.com/hc/en-us/articles/4408835043994-Managing-data-storage-in-your-Zendesk-account" rel="noopener">managing data storage</a> adds that if you exceed your limit you can remove data, that Zendesk will work with you if you need help deciding what, and that Zendesk "reserves the right to enforce product limits", including charging for additional usage or curtailing usage.</p>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. Zendesk's pages linked above are the authority for dates and limits; check them before you plan.</p>
+      </div>
+
+      <h2>What counts towards the limit</h2>
+      <p>Zendesk splits storage into these parts:</p>
+      <ul>
+        <li><strong>Tickets:</strong> every ticket is made of several storage objects (metadata, events, tags and so on). Archived tickets count. Deleted tickets do not, whether soft deleted or permanently deleted.</li>
+        <li><strong>File storage:</strong> the files attached to tickets in Support.</li>
+        <li><strong>Custom objects:</strong> objects, records, fields, permissions and relationships. Each record is calculated as 2 KB, and ticket multi-lookup field values count too.</li>
+        <li><strong>Users:</strong> the storage needed for the users in the account.</li>
+        <li><strong>External content:</strong> content brought into Zendesk by web crawlers and knowledge connectors.</li>
+      </ul>
+      <p>Not included: original email messages, organizations and call recordings (recordings have their own storage rules).</p>
+      <p>The default limits are a base per account plus an allowance per agent, which depends on the plan:</p>
+      <table>
+        <thead><tr><th>Zendesk plan (Support or Suite)</th><th>Base data</th><th>Base files</th><th>External content</th><th>Data per agent</th><th>Files per agent</th></tr></thead>
+        <tbody>
+          <tr><td>Team</td><td>10 GB</td><td>10 GB</td><td>100 MB</td><td>50 MB</td><td>2 GB</td></tr>
+          <tr><td>Growth</td><td>10 GB</td><td>10 GB</td><td>500 MB</td><td>100 MB</td><td>5 GB</td></tr>
+          <tr><td>Professional</td><td>10 GB</td><td>10 GB</td><td>500 MB</td><td>100 MB</td><td>5 GB</td></tr>
+          <tr><td>Enterprise, Enterprise Plus</td><td>10 GB</td><td>10 GB</td><td>1 GB</td><td>200 MB</td><td>10 GB</td></tr>
+        </tbody>
+      </table>
+      <p>For example, a Team account with 10 agents has 10 GB + 10 × 2 GB = 30 GB of file storage. The <strong>More Storage</strong> add-on is sold in units of 500 MB of data, 25 GB of files and 500 MB of external content; only the account owner or a billing admin can buy it, from Admin Center → Account → Billing → Subscription or with <strong>Add storage</strong> on the storage dashboard, where the cart shows the price before you buy. Figures from <a href="https://support.zendesk.com/hc/en-us/articles/4408835043994-Managing-data-storage-in-your-Zendesk-account" rel="noopener">Managing data storage in your Zendesk account</a>.</p>
+
+      <h2>Step 1: read your usage</h2>
+      <ol>
+        <li><strong>The summary.</strong> Admin Center → Home shows data storage, file storage and external content storage against what you have left, with a warning symbol (!) when you are over the limit.</li>
+        <li><strong>The detail.</strong> Admin Center → Account → Usage → Storage has a chart per type over time. The line is blue below 80% of the limit, orange above it and red over the limit. The dashboard refreshes every 24 hours, but current usage can take up to 72 hours to appear.</li>
+        <li><strong>The notifications.</strong> Above 80% you get an in-product warning; over the limit, an in-product error. Admins without billing permissions see similar notices but have to ask a billing admin to add storage.</li>
+        <li><strong>The exceptions.</strong> The dashboard is not available on legacy Support and Support Suite self-service accounts. Accounts with supplemental agent months may see an inaccurate limit, and accounts on an Enterprise License Agreement see usage but no limits or notifications.</li>
+        <li><strong>Write down data and files separately.</strong> They come down with different tools: attachments move file storage, tickets, users and custom object records move data storage.</li>
+      </ol>
+
+      <h2>Step 2: what Zendesk gives you for free</h2>
+      <p>Deletion schedules are included in every plan, at Admin Center → Account → Security → Deletion schedules, for admins and for agents in custom roles with the permission. Without the Advanced Data Privacy and Protection add-on you can create up to 10 schedules of each kind and keep one of each kind active; the add-on allows several active schedules and more conditions.</p>
+      <ul>
+        <li><strong><a href="https://support.zendesk.com/hc/en-us/articles/9783945525658-Creating-attachment-deletion-schedules" rel="noopener">Attachment deletion schedules</a></strong> delete attachments only on archived tickets, which are tickets closed for more than 120 days, and keep the rest of the ticket. Each deleted file is replaced with a placeholder. Conditions cover ticket age, brand, form, group, type, requester, organization, tags and custom fields; there is no condition on file size. Preview shows an approximate number of tickets, not of attachments. Deletion starts within 72 hours of a ticket meeting the conditions, at up to 24,000 attachments per account per day, and deleted attachments cannot be restored. Since <a href="https://support.zendesk.com/hc/en-us/articles/11475804198554-Announcing-expanded-attachment-deletion-schedules-for-messaging-and-Chat-tickets" rel="noopener">6 November 2026</a> they also cover messaging and Chat tickets (Chat only for accounts using the Agent Workspace). Side conversations and help center content are out of scope, and copies outside Zendesk (a customer's mailbox or messaging app) are not deleted.</li>
+        <li><strong><a href="https://support.zendesk.com/hc/en-us/articles/6388012977306-Creating-ticket-deletion-schedules" rel="noopener">Ticket deletion schedules</a></strong> delete archived tickets that match your conditions, at up to 200,000 tickets per account per day, starting within 72 hours. Deleted archived tickets cannot be restored and do not appear in the Deleted tickets view; the audit log records them under the activity type Deleted. A schedule keeps running until you deactivate it.</li>
+        <li><strong><a href="https://support.zendesk.com/hc/en-us/articles/6062884435866" rel="noopener">End-user deletion schedules</a></strong> delete inactive end users by conditions such as last activity, organization or tags, also one active at a time. Deleted users are soft deleted first and removed permanently after 30 days.</li>
+        <li><strong>Manual deletion</strong> from a ticket, a view or a user profile. Deleted tickets stay in the Deleted tickets view for 30 days and are then deleted permanently.</li>
+        <li><strong>Account data export</strong> at Admin Center → Account → Tools → Reports, on Suite Growth and above and Support Professional and above. It is not enabled by default: the account owner has to ask Zendesk Customer Support to switch it on. The CSV export has no comments; the JSON export includes them, except for tickets with more than 1 MB of data. See <a href="https://support.zendesk.com/hc/en-us/articles/4408886165402-Exporting-ticket-user-or-organization-data-from-your-account" rel="noopener">Zendesk's export article</a>.</li>
+      </ul>
+      <p>Two interactions to plan for. Removing an attachment counts as a ticket update, so a ticket deletion schedule based on <em>Last updated</em> starts its clock again on every ticket an attachment schedule touched; Zendesk suggests basing ticket deletion on <em>Created</em> when you use both. And Zendesk states that it cannot remove unwanted data for you: there is no account-level setting that does it.</p>
+
+      <h2>Step 3: the clean-up checklist</h2>
+      <ol>
+        <li><strong>Agree what you keep and for how long.</strong> Contracts, disputes, warranty, tax and legal holds decide it, not the storage chart. Mark the exceptions with a tag or a group, because both kinds of schedule can exclude tickets by tag or group.</li>
+        <li><strong>Export what you must keep before deleting it.</strong> Zendesk's account export (plans above), your own script with the Incremental Exports API, which Zendesk's storage page suggests for backups and which stays available for a customer's internal use (<a href="../export-zendesk-tickets-with-comments/#incremental-api">what changes for third-party apps on 19 January 2027</a>), or an app. Check whether your export holds the attachment files themselves or only links to them (the two apps below give links), and save the files you are obliged to keep before the attachment schedule runs.</li>
+        <li><strong>Keep readable copies of the conversations that matter.</strong> A PDF or HTML per ticket is easier to hand to a lawyer or an auditor than a JSON file.</li>
+        <li><strong>Start with attachments on archived tickets.</strong> They are usually the bulk of file storage. Create one attachment deletion schedule, check its preview and exclusions, activate it, and allow time: at 24,000 attachments a day a large backlog takes a while.</li>
+        <li><strong>Attachments on tickets that are not closed yet</strong> can be deleted one at a time in the ticket, or redacted through Zendesk's API. Zendesk's <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/ticket-attachments/" rel="noopener">developer documentation</a> notes that once a ticket is closed its attachments can no longer be redacted, so closed tickets wait for the attachment schedule when they are archived.</li>
+        <li><strong>Old tickets.</strong> If data storage is the problem, a ticket deletion schedule removes archived tickets past your retention period. Base it on <em>Created</em> if an attachment schedule also runs.</li>
+        <li><strong>Users and custom objects.</strong> An end-user deletion schedule for inactive end users; delete custom object records you no longer use (2 KB each adds up with large imports).</li>
+        <li><strong>External content.</strong> Remove crawlers, knowledge connectors or federated search sources you no longer need.</li>
+        <li><strong>Do not count on emptying the Deleted tickets view.</strong> Deleted tickets already stop counting when they are deleted, so permanently deleting them early is a privacy decision, not a storage one.</li>
+        <li><strong>Read the dashboard again after a day or two.</strong> Deletions can take up to 24 hours to show and current usage up to 72 hours. If you are still over, buy More Storage units or talk to Zendesk before the deadline they send you.</li>
+      </ol>
+
+      <h2>Where our apps fit, and where they do not</h2>
+      <p>Neither app below measures storage: the Admin Center dashboard is the only place for that, and the deletion schedules above are free and run on their own. The apps help with the steps around them, from inside Zendesk Support with the signed-in admin's session. Both are ours; read the descriptions knowing who wrote them.</p>
+      <table>
+        <thead><tr><th>Step</th><th>Zendesk, included</th><th>Our app</th></tr></thead>
+        <tbody>
+          <tr><td>Count what a retention rule would catch</td><td>Schedule preview, an approximate number of tickets</td><td><a href="../data-custodian/">Data Custodian</a> searches tickets, people and organizations with an exact count for the whole account, on every plan including Free (2,000 rows on screen per search).</td></tr>
+          <tr><td>Export before deleting</td><td>Account export on Growth or Professional and above, once Zendesk enables it</td><td>Data Custodian exports tickets with their comments to CSV, Excel or JSON, one row per comment, with attachments listed by name and link. Free includes 500 export rows a month; the paid plans have no limit.</td></tr>
+          <tr><td>Readable copy of a conversation</td><td>The <a href="https://support.zendesk.com/hc/en-us/articles/4408836523930" rel="noopener">print ticket option</a> in the Agent Workspace, one ticket at a time</td><td><a href="../ticket-print-pdf/">Ticket Print &amp; PDF</a> prints or saves a ticket as PDF or HTML with the whole conversation, internal notes and the list of attachments, free for one ticket at a time. Batches from a view or a search are on the paid plans (up to 500 tickets per document on Pro; up to 5,000 per run with a SHA-256 hash of every file on Business).</td></tr>
+          <tr><td>Remove attachments on tickets not closed yet</td><td>One at a time in the ticket, or the API</td><td>Data Custodian redacts attachments after showing what will be removed and asking for typed confirmation, on the Business plan, admins only. Zendesk does not allow it on closed tickets.</td></tr>
+          <tr><td>Delete old tickets</td><td>Ticket deletion schedule, one active, runs continuously</td><td>Data Custodian retention rules, on the Business plan: criteria, a guard that skips recently updated tickets and a cap per run, a dry run with counts and a sample, then an admin confirms. Nothing runs unattended, and every run leaves evidence.</td></tr>
+        </tbody>
+      </table>
+      <p>One limit to know before archiving with either app: attachments are listed, not embedded. Documents and exports carry each file's name, type, size and a link that works for signed-in agents, and that link stops working once the attachment or the ticket is deleted. Download the files you must keep separately. More on the export side in <a href="../export-zendesk-tickets-with-comments/">exporting tickets with comments</a> and on retention in <a href="../zendesk-gdpr-ticket-deletion/">deleting tickets for GDPR retention</a>.</p>
+
+      <h2>Questions</h2>
+      <p><strong>Why did my Zendesk storage usage change?</strong> Zendesk changed the way it calculates storage usage. The new figures appear in Admin Center from 19 October 2026, cover usage from 19 August 2026, and may be the same, higher or lower than the figures shown before. Zendesk attributes the difference to the new calculation method.</p>
+      <p><strong>How long do I have if the recount puts me over my storage limit?</strong> Zendesk says customers whose usage is now calculated higher have six months to adjust, by deleting data or by buying the More Storage add-on. Zendesk has not published the exact end date. It notified customers on 19 October 2026 and says it will send further communication as the six-month timeline gets nearer.</p>
+      <p><strong>Do deleted tickets count towards Zendesk storage?</strong> No. Tickets deleted by soft delete or permanent delete are not included in the storage calculation; archived tickets are. Original email messages, organizations and call recordings are not included either. Deletions can take up to 24 hours to show on the storage dashboard.</p>
+      <p><strong>How do I delete old attachments in Zendesk without deleting the tickets?</strong> Create an attachment deletion schedule in Admin Center → Account → Security → Deletion schedules. It deletes attachments only on archived tickets, which are tickets closed for more than 120 days, replaces each file with a placeholder and keeps the rest of the conversation. Up to 24,000 attachments per account are deleted per day, deleted attachments cannot be restored, and only one attachment schedule can be active at a time without the Advanced Data Privacy and Protection add-on.</p>
+      <p><strong>How much storage does my Zendesk plan include?</strong> Every plan has a base of 10 GB of data storage and 10 GB of file storage. Per agent, Team adds 50 MB of data and 2 GB of files; Growth and Professional add 100 MB and 5 GB; Enterprise and Enterprise Plus add 200 MB and 10 GB. External content has its own allowance of 100 MB on Team, 500 MB on Growth and Professional and 1 GB on Enterprise and Enterprise Plus.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian and Ticket Print &amp; PDF, the apps named on this page. The rest of the checklist applies whatever tools you choose. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Count, export and archive before you delete</h2>
+      <p>Data Custodian and Ticket Print &amp; PDF run inside Zendesk Support with your own session. Each has a free plan; paid plans start with a 14-day trial and are billed by Zendesk.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../data-custodian/">Data Custodian</a>
+        <a class="btn btn-secondary btn-lg" href="../ticket-print-pdf/">Ticket Print &amp; PDF</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Help Center Doctor · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

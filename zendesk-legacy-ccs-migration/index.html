@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zendesk legacy CCs end on 1 March 2027: review your triggers before and after the migration | Help Center Doctor</title>
+<meta name="description" content="Zendesk accounts still on legacy CCs move to CCs and followers on 1 March 2027. Which accounts are affected, what the migration changes in triggers, automations, macros and settings, what Zendesk gives you to roll back, and how to keep a full copy of your rules before it runs and compare afterwards.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-legacy-ccs-migration/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zendesk legacy CCs end on 1 March 2027: review your triggers before and after the migration">
+<meta property="og:description" content="Who is affected by the forced move to CCs and followers, what changes in triggers, automations and macros, and a before-and-after checklist. Dates linked to Zendesk's own pages.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-legacy-ccs-migration/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When does Zendesk end legacy CCs?","acceptedAnswer":{"@type":"Answer","text":"On 1 March 2027 every Zendesk account still using legacy CCs is migrated to the CCs and followers experience automatically. Zendesk announced the end of life on 30 March 2026. Accounts can run the migration themselves before that date from Admin Center."}},
+{"@type":"Question","name":"How do I know if my Zendesk account still uses legacy CCs?","acceptedAnswer":{"@type":"Answer","text":"Open Admin Center, Objects and rules, Tickets, Settings and expand CCs. If it offers Set up CCs and followers, the account uses legacy CCs. Tickets with a CCs field and no followers field are another sign. If your tickets show a Followers field beneath the Assignee field, the account has already migrated. Zendesk's migration article applies to accounts created before May 2019."}},
+{"@type":"Question","name":"What does the CCs and followers migration change in triggers and automations?","acceptedAnswer":{"@type":"Answer","text":"Every Add CC action becomes Add follower. For each trigger and automation with the action Notify by, User email, Ticket, (requester), Zendesk's wizard changes the action to (requester and CCs), removes the condition Requester is not (current user) if present, and adds the condition Ticket, Comment is Public. The wizard can make these changes automatically or give you a downloadable list of affected rules to change by hand, including macros."}},
+{"@type":"Question","name":"Can I undo the CCs and followers migration?","acceptedAnswer":{"@type":"Answer","text":"Accounts created before May 2019 that migrated can roll back from the ticket settings if Zendesk shows the opt-out option; if it does not appear, rollback is not allowed for that account. After a rollback, triggers, macros and automations have to be changed back by hand, because there is no wizard for that direction. Zendesk suggests using the affected rules list you downloaded during the migration, and trigger revision history, which is available on Enterprise plans only."}},
+{"@type":"Question","name":"How do I back up my triggers before the CCs migration?","acceptedAnswer":{"@type":"Answer","text":"Download the affected rules list from the migration wizard, which names each rule to change with its URL and the instructions. For a full copy of every rule's conditions and actions, export them through the API with your own script, or take a snapshot with an app that reads them with the admin's session. Config Guardian, from the developer of this site, does it on its free plan and can later compare the copy with the live account."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guide · updated 5 December 2026</span>
+      <h1>Zendesk legacy CCs end on 1 March 2027: review triggers, automations and macros before and after the migration</h1>
+      <p class="lead">Zendesk accounts that never moved from legacy CCs to CCs and followers will be migrated on 1 March 2027, whether or not an admin has run the migration. It changes the ticket fields, the CC settings and the business rules that copy people on tickets or e-mail the requester. If you keep a full copy of your rules before it runs, you can see afterwards exactly what changed and put a rule back by hand if a notification stops going out. This guide covers who is affected, what changes, what Zendesk gives you to review and roll back, and a before-and-after checklist.</p>
+      <p class="days-left">Accounts still on legacy CCs are migrated on 1 March 2027.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+      <h2>What is changing and when</h2>
+      <p>Zendesk announced the end of legacy CCs in <a href="https://support.zendesk.com/hc/en-us/articles/10297348315418-Announcing-the-required-migration-of-Support-accounts-to-the-CCs-and-followers-experience" rel="noopener">Announcing the required migration of Support accounts to the CCs and followers experience</a>. CCs and followers was released in 2019 and has been the default for email tickets since then. The dates, from Zendesk's own pages:</p>
+      <table>
+        <thead><tr><th>Date</th><th>What happens</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td>30 March 2026</td><td>Zendesk announces the end of life of the legacy CCs experience in Support.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/10297348315418-Announcing-the-required-migration-of-Support-accounts-to-the-CCs-and-followers-experience" rel="noopener">Zendesk announcement</a></td></tr>
+          <tr><td>Until 1 March 2027</td><td>Admins can run the migration themselves from Admin Center, with the method and options they choose.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/4408839371418-Migrating-to-the-updated-CCs-and-followers-experience" rel="noopener">Migration article</a></td></tr>
+          <tr><td>1 March 2027</td><td>All accounts still using legacy CCs automatically go through the migration and move to CCs and followers.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/10297348315418-Announcing-the-required-migration-of-Support-accounts-to-the-CCs-and-followers-experience" rel="noopener">Zendesk announcement</a></td></tr>
+        </tbody>
+      </table>
+      <p>Zendesk's article on <a href="https://support.zendesk.com/hc/en-us/articles/4408845914138-Manually-updating-business-rules-for-CCs-and-followers" rel="noopener">manually updating business rules</a> still mentions an earlier date, 30 June 2026; the announcement (last edited on 15 October 2026) and the migration article both give 1 March 2027. The announcement does not say which update method or which options the automatic migration will use for your rules, so plan to review them either way.</p>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. Zendesk's pages linked above are the authority for dates and for what the migration does; check them before you plan.</p>
+      </div>
+
+      <h2>Are you affected?</h2>
+      <p>Zendesk's <a href="https://support.zendesk.com/hc/en-us/articles/4408839371418-Migrating-to-the-updated-CCs-and-followers-experience" rel="noopener">migration article</a> is for accounts created before May 2019 that still need to migrate. Two signs that yours is one of them:</p>
+      <ul>
+        <li>Admin Center → Objects and rules → Tickets → Settings, under CCs, offers <strong>Set up CCs and followers</strong>.</li>
+        <li>Tickets have a field for <strong>CCs</strong> and none for <strong>followers</strong>.</li>
+      </ul>
+      <p>If your tickets show a <strong>Followers</strong> field beneath the Assignee field, the account has already migrated and this date does not affect it.</p>
+
+      <h2>What the migration changes</h2>
+      <h3>In business rules</h3>
+      <ul>
+        <li>Every <strong>Add CC</strong> action becomes <strong>Add follower</strong>. Zendesk applies this one automatically.</li>
+        <li>For each trigger and automation with the action <strong>Notify by → User email → Ticket → (requester)</strong>: the action becomes <strong>(requester and CCs)</strong>, the condition <strong>Requester is not (current user)</strong> is removed if it exists, and the condition <strong>Ticket → Comment is Public</strong> is added.</li>
+        <li>The wizard can make these changes for you (<strong>Automatically update business rules</strong>, the method Zendesk recommends in most cases) or leave them to you (<strong>Manually update business rules</strong>), in which case you change triggers, automations and macros yourself from the list of affected rules. With the automatic method, admins receive an e-mail with a link to a file describing the changes.</li>
+      </ul>
+      <h3>On tickets and in settings</h3>
+      <ul>
+        <li>Tickets get a <strong>Followers</strong> field for agents, light agents and admins, and a <strong>CC</strong> field in the public reply. When an existing ticket is next updated, its legacy CCs are split into followers (agents and light agents) and CCs (everyone else).</li>
+        <li>Agents added as CCs have their e-mail address exposed to the customer; followers receive updates without that, and can view and add internal notes.</li>
+        <li>The wizard asks which features to turn on: Allow followers, Allow CCs, Allow light agents to become CCs, and Automatically make an agent CC a follower.</li>
+        <li>The setting <strong>Only agents can add CCs</strong> is replaced by <strong>Allow CCs</strong>; changing the requester becomes its own setting, <strong>Allow agents to change the requester</strong>; and a CCs and followers blocklist becomes available.</li>
+        <li>Zendesk asks you to check that the placeholders in your e-mail templates still work as expected.</li>
+      </ul>
+
+      <h2>What Zendesk gives you to review and roll back</h2>
+      <ul>
+        <li><strong>The affected rules list.</strong> On the wizard's business rules page, before anything is switched on, <strong>Download</strong> gives you <code>affected_rules_list.zip</code>: a file with the name and URL of each trigger or automation to change, and the instructions for each. Zendesk recommends keeping it somewhere safe; it is your guide if you ever roll back. As Zendesk describes it, the list tells you what to change in each rule; it is not a full copy of each rule's conditions and actions.</li>
+        <li><strong>Your sandbox.</strong> If you have one, Zendesk suggests migrating the sandbox first.</li>
+        <li><strong>Rollback.</strong> Accounts created before May 2019 that migrated can opt out from the CCs and followers settings if Zendesk shows the option; if it does not appear, the account cannot roll back. Business rules then have to be changed back by hand: there is no wizard for that direction. See <a href="https://support.zendesk.com/hc/en-us/articles/4408834737434-Turning-off-CCs-and-followers" rel="noopener">Turning off CCs and followers</a>.</li>
+        <li><strong>Trigger revision history</strong>, the built-in record of earlier versions of a trigger, is available on Enterprise plans only, according to Zendesk's article on <a href="https://support.zendesk.com/hc/en-us/articles/4408882237722" rel="noopener">managing triggers</a>.</li>
+      </ul>
+      <p>On other plans, a full copy of each rule as it was before the migration is something you take yourself: with a script against the API (mind that Zendesk deactivates every API token on 30 April 2027, see the <a href="../zendesk-api-token-removal/">API token removal checklist</a>), by hand, or with an app.</p>
+
+      <h2>Before the migration</h2>
+      <ol>
+        <li><strong>Confirm the account is affected</strong> with the two signs above, in production and in the sandbox.</li>
+        <li><strong>Download the affected rules list</strong> from the wizard and keep it with your other records.</li>
+        <li><strong>Take a full copy of your configuration.</strong> <a href="../config-guardian/">Config Guardian</a>, our app, does this on its free plan: one click reads triggers and their categories, automations, macros, views, ticket, user and organization fields, ticket forms, groups, custom statuses, dynamic content, SLA policies and schedules with your admin session, keeps a dated, hashed copy in the browser (two copies on Free) and lets you download it as JSON. It does not copy the CC settings themselves or e-mail templates, so note those by hand, with screenshots of Tickets → Settings.</li>
+        <li><strong>List the notifications that must keep working</strong>: the requester's confirmation, replies to CCs, internal notes to agents, anything your customers or your contracts depend on. Write one test ticket for each.</li>
+        <li><strong>Read your e-mail templates and the triggers' e-mail bodies.</strong> Zendesk asks you to check that each e-mail body still makes sense for the people who will receive it, since the requester's notifications start going to CCs as well, and agents and light agents can be followers or CCs depending on the options you choose.</li>
+        <li><strong>Tell the agents</strong> what changes on the ticket: the Followers field, the CC field in the public reply, and who sees whose e-mail address.</li>
+        <li><strong>Migrate the sandbox first</strong>, then pick your own date for production before 1 March 2027, rather than letting the automatic migration choose the method and options for you.</li>
+      </ol>
+
+      <h2>After the migration</h2>
+      <ol>
+        <li><strong>Compare the copy with the live account.</strong> In Config Guardian, Compare shows every created, deleted, changed and reordered object, and for each change every value before and after, in the words Zendesk uses. This is on the free plan. Check each changed rule against the affected rules list, and look for changes the list did not mention.</li>
+        <li><strong>Send the test tickets</strong> from step 4: a new e-mail ticket with someone in CC, a public reply, an internal note, an agent added as a follower. Confirm who receives what.</li>
+        <li><strong>Review Tickets → Settings → CCs and followers on tickets</strong> against your screenshots: Allow CCs, Allow agents to change the requester, the blocklist.</li>
+        <li><strong>If a rule has to go back</strong>, the comparison shows its previous conditions and actions; copy them into the rule in Admin Center. Restoring a rule from the copy with a simulation first and undo is on Config Guardian's paid plans.</li>
+        <li><strong>Run the structural health checks</strong> on the free plan: references to deleted or inactive fields, groups and other objects, duplicated conditions or actions, triggers without actions.</li>
+        <li><strong>Keep both the copy and the affected rules list</strong> until you are sure no one needs a rollback.</li>
+      </ol>
+      <p>What Config Guardian does not do: it does not run on a schedule (copies are taken when an admin opens it), it does not show who made a change (that is Zendesk's audit log), and it never reads ticket content or end-user data. More in the <a href="../zendesk-configuration-backup/">configuration backup guide</a>.</p>
+
+      <h2>Questions</h2>
+      <p><strong>When does Zendesk end legacy CCs?</strong> On 1 March 2027 every Zendesk account still using legacy CCs is migrated to the CCs and followers experience automatically. Zendesk announced the end of life on 30 March 2026. Accounts can run the migration themselves before that date from Admin Center.</p>
+      <p><strong>How do I know if my Zendesk account still uses legacy CCs?</strong> Open Admin Center → Objects and rules → Tickets → Settings and expand CCs. If it offers Set up CCs and followers, the account uses legacy CCs. Tickets with a CCs field and no followers field are another sign. If your tickets show a Followers field beneath the Assignee field, the account has already migrated. Zendesk's migration article applies to accounts created before May 2019.</p>
+      <p><strong>What does the CCs and followers migration change in triggers and automations?</strong> Every Add CC action becomes Add follower. For each trigger and automation with the action Notify by → User email → Ticket → (requester), Zendesk's wizard changes the action to (requester and CCs), removes the condition Requester is not (current user) if present, and adds the condition Ticket → Comment is Public. The wizard can make these changes automatically or give you a downloadable list of affected rules to change by hand, including macros.</p>
+      <p><strong>Can I undo the CCs and followers migration?</strong> Accounts created before May 2019 that migrated can roll back from the ticket settings if Zendesk shows the opt-out option; if it does not appear, rollback is not allowed for that account. After a rollback, triggers, macros and automations have to be changed back by hand, because there is no wizard for that direction. Zendesk suggests using the affected rules list you downloaded during the migration, and trigger revision history, which is available on Enterprise plans only.</p>
+      <p><strong>How do I back up my triggers before the CCs migration?</strong> Download the affected rules list from the migration wizard, which names each rule to change with its URL and the instructions. For a full copy of every rule's conditions and actions, export them through the API with your own script, or take a snapshot with an app that reads them with the admin's session. <a href="../config-guardian/">Config Guardian</a>, from the developer of this site, does it on its free plan and can later compare the copy with the live account.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Config Guardian, the app named on this page. The rest of the checklist applies whatever tools you choose. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Take a free snapshot before 1 March 2027</h2>
+      <p>Config Guardian runs inside Zendesk Support with your own admin session and needs no API key. The free plan takes snapshots, downloads them as JSON and compares them with the live account; paid plans start with a 14-day trial and are billed by Zendesk.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../config-guardian/">Config Guardian</a>
+        <a class="btn btn-secondary btn-lg" href="../zendesk-configuration-backup/">Configuration backup guide</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 Help Center Doctor · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

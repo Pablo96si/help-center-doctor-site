@@ -41,7 +41,7 @@
 <main id="main">
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">How-to · updated September 2026</span>
+      <span class="eyebrow">How-to · updated 5 December 2026</span>
       <h1>How to export Zendesk tickets with comments</h1>
       <p class="lead">Auditors, legal teams and analysts ask for the same thing: every ticket matching some criteria, with its comments, in a spreadsheet, and a number that matches what the account really holds. Here are the four ways to get it, with their limits.</p>
     </div>
@@ -56,7 +56,7 @@
       <p>A view can be exported as CSV by e-mail, again without comments. Search in Support shows at most 1,000 results and the API's <code>/search</code> endpoint has the same cap, which is why many exporter apps show wrong totals on large accounts. The <code>/search/export</code> endpoint has no cap but is cursor-paginated and returns raw JSON; it needs code.</p>
 
       <h2>3. The API with a script</h2>
-      <p>The reliable recipe: <code>GET /api/v2/search/count.json</code> for the exact count, <code>GET /api/v2/search/export.json?filter[type]=ticket&amp;query=…</code> page by page, then <code>GET /api/v2/tickets/{id}/comments.json</code> per ticket, then resolve requester and assignee ids to names with <code>users/show_many</code>, then write CSV with proper quoting and a guard against spreadsheet formula injection. It works, takes an afternoon to write, and needs an API token or OAuth app that then has to be protected. Zendesk is retiring API tokens for some integrations, which pushes teams toward OAuth or apps.</p>
+      <p>The reliable recipe: <code>GET /api/v2/search/count.json</code> for the exact count, <code>GET /api/v2/search/export.json?filter[type]=ticket&amp;query=…</code> page by page, then <code>GET /api/v2/tickets/{id}/comments.json</code> per ticket, then resolve requester and assignee ids to names with <code>users/show_many</code>, then write CSV with proper quoting and a guard against spreadsheet formula injection. It works, takes an afternoon to write, and needs an API token or OAuth app that then has to be protected. Zendesk deactivates every remaining API token on 30 April 2027 (<a href="../zendesk-api-token-removal/">the removal checklist</a>), which pushes teams toward OAuth or apps.</p>
 
       <h2>4. Data Custodian</h2>
       <p><a href="../data-custodian/">Data Custodian</a> runs inside Zendesk Support with the admin's session, no token, no server:</p>
@@ -74,7 +74,18 @@
       <h2>What about attachments?</h2>
       <p>Attachment files are not in the export: browsers cannot download them from inside an app without exposing the agent's session. Every attachment is listed with its name, type, size and a link that works for signed-in agents. For a data subject access request, <a href="../data-custodian/">Data Custodian</a>'s DSAR pack does the same for one person and adds a printable report.</p>
 
-      <p>Related: <a href="../zendesk-gdpr-ticket-deletion/">deleting Zendesk tickets for GDPR with evidence</a> · <a href="../zendesk-adpp-alternative/">the ADPP add-on compared</a> · <a href="../demo/index.html?hcd_mock=1">try the demo</a>.</p>
+      <h2 id="incremental-api">What changes on 19 January 2027: incremental exports close to third-party apps</h2>
+      <p>On 22 September 2026 Zendesk announced, in <a href="https://support.zendesk.com/hc/en-us/articles/11275429993498-Announcing-end-of-availability-of-Incremental-APIs-for-third-party-developers" rel="noopener">Announcing end of availability of Incremental APIs for third-party developers</a>, that its incremental APIs, the endpoints built for bulk data transfer, will no longer be available to third-party apps and integrations, whether or not they are listed on the Zendesk Marketplace. The rollout started on 2 December 2026, pauses from 17 December 2026 to 4 January 2027, and has a completion target of 19 January 2027.</p>
+      <ul>
+        <li><strong>Your own scripts are not affected.</strong> Zendesk says internal use cases need no action and may keep using the incremental APIs, so a script your company wrote to pull <code>/api/v2/incremental/tickets</code> into a backup or a data warehouse keeps working. If it authenticates with an API token, it still has to move to OAuth before 30 April 2027.</li>
+        <li><strong>Third-party apps have to move.</strong> If a vendor's export, sync or reporting app relies on an incremental endpoint, the vendor must migrate to another one. Zendesk's list covers incremental tickets, ticket events, ticket metric events, users, organizations, custom objects, routing data, Chat and help center articles, with replacements such as <code>/api/v2/tickets</code>, <code>/api/v2/ticket_audits</code>, <code>/api/v2/users</code> and <code>/api/v2/help_center/articles</code>. For the incremental voice call and call leg statistics, and for the Chat agent timeline, conversions, department events and agent events, Zendesk lists no alternative endpoint.</li>
+        <li><strong>A 60-day extension per partner.</strong> Since November 2026 account admins can request a 60-day extension for a partner: Admin Center → Apps &amp; integrations → APIs → API Configuration, select the partner or partners from the drop-down list and save the request.</li>
+        <li><strong>What to check with an export app.</strong> Ask the vendor whether the app calls any endpoint on Zendesk's list and when its replacement ships. After 19 January 2027, compare the row count of a new export with the number of tickets you expect before relying on it for an audit or a deletion.</li>
+      </ul>
+      <p>None of the apps on this site calls an incremental endpoint; we checked on a real account on 2 December 2026, the day the rollout started. Data Custodian and Ticket Print &amp; PDF read tickets through the search export endpoint and the regular ticket, comment and user endpoints, none of which is on Zendesk's list, and the help center apps moved off the incremental articles endpoint before the rollout began. They need no API token either, so 30 April 2027 does not affect them.</p>
+
+      <p>Related: <a href="../zendesk-gdpr-ticket-deletion/">deleting Zendesk tickets for GDPR with evidence</a> · <a href="../zendesk-storage-limit/">freeing up Zendesk storage</a> · <a href="../zendesk-adpp-alternative/">the ADPP add-on compared</a> · <a href="../demo/index.html?hcd_mock=1">try the demo</a>.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian and Ticket Print &amp; PDF, the apps named on this page. Not affiliated with or endorsed by Zendesk.</p>
       <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>.</p>
     </div>
   </div>

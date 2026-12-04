@@ -31,21 +31,25 @@
   <url><loc>https://helpcenterdoctor.app/export-zendesk-articles-to-pdf/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/zendesk-article-templates/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/link-checker/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://helpcenterdoctor.app/data-custodian/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://helpcenterdoctor.app/zendesk-adpp-alternative/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://helpcenterdoctor.app/export-zendesk-tickets-with-comments/</loc><lastmod>2026-09-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://helpcenterdoctor.app/zendesk-gdpr-ticket-deletion/</loc><lastmod>2026-09-12</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helpcenterdoctor.app/data-custodian/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helpcenterdoctor.app/zendesk-adpp-alternative/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helpcenterdoctor.app/export-zendesk-tickets-with-comments/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helpcenterdoctor.app/zendesk-gdpr-ticket-deletion/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/apps/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/migrate-from-zendesk-proactive-tickets/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/zendesk-bulk-update-articles/</loc><lastmod>2026-09-17</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/zendesk-help-center-audit-checklist/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://helpcenterdoctor.app/ticket-print-pdf/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helpcenterdoctor.app/ticket-print-pdf/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/print-ticket-history-alternatives/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/security-audit/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://helpcenterdoctor.app/config-guardian/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helpcenterdoctor.app/config-guardian/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/docs/config-guardian/</loc><lastmod>2026-09-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://helpcenterdoctor.app/zendesk-configuration-backup/</loc><lastmod>2026-09-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://helpcenterdoctor.app/zendesk-soc2-evidence-checklist/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/zendesk-api-token-removal/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://helpcenterdoctor.app/zendesk-help-center-checker/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://helpcenterdoctor.app/zendesk-storage-limit/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helpcenterdoctor.app/zendesk-templating-api-v4-upgrade/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helpcenterdoctor.app/zendesk-legacy-ccs-migration/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://helpcenterdoctor.app/zendesk-ai-agent-help-center-check/</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
