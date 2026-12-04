@@ -69,6 +69,7 @@
     <div class="prose" style="padding: 40px 0 8px;">
       <h2>How to use it</h2>
       <p>Work one group at a time. For each check the entry says why it matters to a reader, how to find the cases by hand (Guide menu or API field), and the usual fix. Severity is what we assign in the scan: <span class="badge badge-critical">critical</span> sends readers to a dead end, <span class="badge badge-warning">warning</span> costs trust or time, <span class="badge badge-info">info</span> is worth a look when you are already editing. A help center with no critical findings and fewer than one warning per ten articles is in good shape.</p>
+      <p>For a public help center, 26 of these checks also run without installing anything in the free <a href="../zendesk-help-center-checker/">help center checker</a>, which links each finding back to its entry on this page.</p>
       <p>By hand, the raw material is the article list with translations: <code>GET /api/v2/help_center/articles.json?include=translations</code> (and <code>/incremental/articles.json</code> for what changed since a date). Most checks below are a question about those fields or about the links in <code>body</code>.</p>
     </div>
 

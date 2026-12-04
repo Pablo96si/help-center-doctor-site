@@ -73,6 +73,9 @@ small, .small { font-size: 0.9rem; }
 .site-nav a:hover { background: var(--bg-alt); color: var(--blue-dark); }
 .site-nav a[aria-current="page"] { color: var(--blue); background: var(--blue-light); }
 .site-nav .btn { margin-left: 8px; }
+/* the nav link rules above are more specific than .btn-primary: keep the button white on blue (contrast) */
+.site-nav a.btn-primary { color: #fff; background: var(--blue); }
+.site-nav a.btn-primary:hover { color: #fff; background: var(--blue-dark); }
 .nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 6px; padding: 8px; cursor: pointer; color: var(--text); }
 .nav-toggle svg { display: block; width: 22px; height: 22px; }
 .nav-toggle .icon-close { display: none; }
