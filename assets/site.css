@@ -82,10 +82,11 @@ small, .small { font-size: 0.9rem; }
 .nav-toggle[aria-expanded="true"] .icon-open { display: none; }
 .nav-toggle[aria-expanded="true"] .icon-close { display: block; }
 
-@media (max-width: 860px) {
+/* 960px: seven items and the button do not fit on one line below that */
+@media (max-width: 960px) {
   .nav-toggle { display: inline-flex; }
   .site-nav { display: none; position: absolute; left: 0; right: 0; top: 64px; background: #fff; border-bottom: 1px solid var(--border); box-shadow: var(--shadow); padding: 12px 20px 16px; }
-  .site-nav.is-open { display: block; }
+  .site-nav.is-open { display: block; max-height: calc(100vh - 64px); overflow-y: auto; }
   .site-nav ul { flex-direction: column; align-items: stretch; gap: 2px; }
   .site-nav a { display: block; padding: 10px 12px; }
   .site-nav .btn { margin: 8px 0 0; text-align: center; }
@@ -161,6 +162,7 @@ small, .small { font-size: 0.9rem; }
 /* Tables */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 1.2em; }
 table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+.table-wrap table { margin-bottom: 0; }
 th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
 th { background: var(--bg-alt); font-weight: 600; }
 tbody tr:last-child td { border-bottom: 0; }
@@ -304,4 +306,9 @@ table caption { text-align: left; padding: 10px 14px; font-weight: 600; caption-
 /* Announcement bar and countdown (2026-09-17) */
 .announce { background: var(--blue-dark); color: #d6e6f3; font-size: 0.95rem; padding: 10px 0; text-align: center; }
 .announce a { color: #fff; text-decoration: underline; }
-.days-left { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 999px; background: var(--yellow-light); border: 1px solid var(--yellow-border); color: var(--yellow-text); font-weight: 600; }
+.days-left { display: inline-block; margin-top: 8px; padding: 6px 12px; border-radius: 19px; background: var(--yellow-light); border: 1px solid var(--yellow-border); color: var(--yellow-text); font-weight: 600; }
+
+/* Anchors stop below the sticky header; wide tables and long code stay inside the page on phones (2027-01-02) */
+html { scroll-padding-top: 80px; }
+code { overflow-wrap: break-word; }
+@media (max-width: 700px) { .prose > table { display: block; overflow-x: auto; } }

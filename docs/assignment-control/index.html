@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment Control for Groups &amp; Agents: guide | Help Center Doctor docs</title>
+<meta name="description" content="How to hide groups and agents in the Zendesk assignee list with Assignment Control: first steps, rules by role, brand and ticket form, preview, save check, moving from Zendesk's old app, limits and answers to common questions.">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/docs/assignment-control/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Assignment Control for Groups &amp; Agents: guide | Help Center Doctor docs">
+<meta property="og:description" content="First steps, rules, preview, save check, moving from Zendesk's old app and limits of Assignment Control for Zendesk Support.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/docs/assignment-control/">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../apps/">Apps</a></li>
+        <li><a href="../../features/">Features</a></li>
+        <li><a href="../../pricing/">Pricing</a></li>
+        <li><a href="../../docs/">Docs</a></li>
+        <li><a href="../../guides/">Guides</a></li>
+        <li><a href="../../compare/">Compare</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container docs-layout">
+    <nav class="docs-side" aria-label="Documentation">
+      <h2>Assignment Control</h2>
+      <ul>
+        <li><a href="#start">First steps</a></li>
+        <li><a href="#groups">Groups and agents</a></li>
+        <li><a href="#rules">Rules</a></li>
+        <li><a href="#together">Several rules together</a></li>
+        <li><a href="#preview">Preview</a></li>
+        <li><a href="#save-check">Save check</a></li>
+        <li><a href="#macros">Groups only for macros</a></li>
+        <li><a href="#card">The card in the ticket</a></li>
+        <li><a href="#old-app">Moving from Zendesk's old app</a></li>
+        <li><a href="#file">History, export and import</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#check">When a group is still there</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+      <h2>Other apps</h2>
+      <ul>
+        <li><a href="../">Help Center Doctor docs</a></li>
+        <li><a href="../config-guardian/">Config Guardian</a></li>
+        <li><a href="../../ticket-print-pdf/">Ticket Print &amp; PDF</a></li>
+      </ul>
+    </nav>
+    <article class="prose">
+      <h1>Assignment Control for Groups &amp; Agents</h1>
+      <p class="lead">Decide which groups and agents your team finds in the assignee list of a ticket. This guide starts with the first group and goes on to rules, the preview and the limits of the app.</p>
+
+      <h2 id="start">First steps</h2>
+      <ol>
+        <!-- when the listing is public, the first step begins with: Install the app from the <a href="https://www.zendesk.com/marketplace/apps/support/APP-ID/assignment-control-for-groups--agents/" rel="noopener">Zendesk Marketplace</a> as an admin. -->
+        <li>The app is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it. Install it there as an admin. On the installation screen, leave the restrictions by role and by group switched off: an agent who does not have the app sees the complete list.</li>
+        <li>Reload Zendesk Support once and open <strong>Assignment Control</strong> in the left navigation bar. If you do not see it there, look under <strong>More</strong>.</li>
+        <li>Switch off a group that nobody should pick and click <strong>Save</strong>.</li>
+        <li>Open a ticket that is in another group and click the assignee field. The group is gone. Tickets that were already open change by themselves in a few seconds. Agents who had Zendesk open before you installed the app need to reload it once.</li>
+      </ol>
+      <p>Nothing you change in the app counts until you click <strong>Save</strong>. The bar at the bottom says how many changes are waiting. If you leave the page, your changes are still there when you come back in the same browser.</p>
+
+      <h2 id="groups">Groups and agents</h2>
+      <p>The first screen has one switch for every group and, in the second tab, one for every agent Zendesk offers there. What you switch off here is hidden on every ticket, for all agents and admins. The Free plan covers this screen, with up to three groups or agents.</p>
+      <ul>
+        <li><strong>Search</strong> finds groups by name, and agents by name, e-mail or group. When a search finds several, "Hide these" switches all of them off at once.</li>
+        <li><strong>Suspended agents.</strong> Zendesk keeps offering suspended agents in the assignee list. Search for "suspended" and hide them all at once. If you use the app in another language, search for the word of that language, for example "gesperrt" in German: it is in the note under the name. Each of them takes one of the three places of Free.</li>
+        <li><strong>Admins see everything</strong> keeps the groups and agents you switch off here in the list for admins. It is off at the start, so that you see the effect in your own tickets. A rule for all agents (Pro) has a switch of its own.</li>
+        <li><strong>Count unsolved tickets</strong> asks Zendesk how many tickets each group still has. For hidden groups the app does this by itself, because a hidden group with open tickets is worth knowing.</li>
+        <li><strong>Trigger warning.</strong> When an active trigger still sends tickets to a hidden group, the app names the trigger. It goes on working: the app does not change triggers.</li>
+      </ul>
+      <p>Tickets in a hidden group stay there. On such a ticket the group stays visible until somebody moves the ticket to another group and saves it.</p>
+
+      <h2 id="rules">Rules (Pro)</h2>
+      <p>A rule changes the list for some agents or some tickets. It has three parts, and you choose everything by name.</p>
+      <table>
+        <thead><tr><th>Part</th><th>What you can choose</th><th>Good to know</th></tr></thead>
+        <tbody>
+          <tr><td>Who is it for?</td><td>All agents, only some, or all except some: by role, group, agent, user tag or organization</td><td>One match is enough. With the role Contractor and the tag trainee, the rule is for everybody who has one of them.</td></tr>
+          <tr><td>On which tickets?</td><td>Brands and ticket forms</td><td>Empty means any. When you choose a brand and a form, a ticket needs both.</td></tr>
+          <tr><td>What do they see?</td><td>Everything except the groups and agents you choose; only the ones you choose; or only the groups each agent belongs to</td><td>With "only the groups each agent belongs to" you can add groups that everybody keeps, such as Escalations.</td></tr>
+        </tbody>
+      </table>
+      <p>On the right, the app says the rule in one sentence, for example "Agents with the role Contractor see only their own groups and Escalations", with the number of agents and groups it means right now. If the sentence says what you want, the rule is right.</p>
+      <p><img src="../../assets/shots/assignment-control/rule.png" alt="The rule editor: all agents, tickets of the brand Acme, only the groups Tier 1, Tier 2, Billing and Escalations, and the same rule in one sentence on the right" width="1280" height="800" loading="lazy"></p>
+      <h3>Name patterns</h3>
+      <p>Type part of a name and the app offers "Every group that starts with" or "Every group with ... in its name". A pattern looks at the names as they are when a ticket is open, so new and renamed groups are included. Upper and lower case and accents make no difference. You can write your own pattern with a star: <code>*(do not use)</code> means every group that ends with these words.</p>
+
+      <h2 id="together">Several rules together</h2>
+      <ul>
+        <li><strong>Hiding wins.</strong> What one rule hides stays hidden, whatever the other rules say.</li>
+        <li><strong>Two rules that say "only these groups"</strong> leave the groups that both of them allow.</li>
+        <li><strong>The current assignee stays.</strong> The group and the agent a ticket has, and the ones it had when it was last saved, are never hidden on that ticket.</li>
+        <li><strong>Never an empty list.</strong> If all rules together would hide every group, the app hides nothing on that ticket. The preview shows you when this happens and names the rules.</li>
+        <li><strong>Agents who have left.</strong> When a rule shows only certain agents and all of them are suspended, deleted or light agents by now, the rule hides no agents. Otherwise it would hide everybody. The list of rules and the preview tell you which rule it is.</li>
+        <li><strong>The order</strong> of the list only decides which rule is named as the reason when several hide the same group.</li>
+      </ul>
+
+      <h2 id="preview">Preview</h2>
+      <p>Choose an agent, a brand and a ticket form. On the left you see which groups and agents the app leaves in the list, on the right what is hidden and why. Open a group to see its agents. With "Current group" you can look at a ticket that is already in a group.</p>
+      <p>The preview works with your changes before you save them. On Free it can also show rules that need Pro, so that you can try them first.</p>
+      <p><img src="../../assets/shots/assignment-control/preview.png" alt="The preview for one agent on a ticket of the brand Acme: four groups in the list, and the hidden groups with the rule that hides each one" width="1280" height="800" loading="lazy"></p>
+      <p>Agents who are not admins can open the app too. They see their own list and, in the settings, the language of the app and "Clear local data". They cannot change any rule.</p>
+
+      <h2 id="save-check">Save check (Pro)</h2>
+      <p>A macro or another app can still put a ticket into a hidden group while an agent has it open. The save check looks at the new assignee when the agent saves the ticket.</p>
+      <ul>
+        <li><strong>Warn:</strong> the ticket is saved and the agent sees a notice.</li>
+        <li><strong>Stop:</strong> the ticket is not saved until the agent chooses another group. What the agent wrote stays in the ticket.</li>
+      </ul>
+      <p><img src="../../assets/shots/assignment-control/save-check.png" alt="A ticket that was not saved: a macro moved it to an old group, and a red notice asks the agent to choose another group; the reply is still in its box" width="1280" height="800" loading="lazy"></p>
+      <p>The check only looks at an assignee that changed since the ticket was opened or last saved. Agents who take a ticket themselves are not stopped, even when their own name is hidden; only the group is checked then. If the app cannot answer in time, the ticket is saved: a problem of the app must never keep an agent from working. You can write your own text; without one, every agent reads the standard text in their own language.</p>
+
+      <h2 id="macros">Groups only for macros (Pro)</h2>
+      <p>These groups leave the list, but a macro may still choose them and the save check lets them pass. A typical case is Escalations: agents should use the macro, because it also asks for the right details.</p>
+
+      <h2 id="card">The card in the ticket</h2>
+      <p>Next to the ticket there is a small card that says how many groups and agents are not in the assignee list, and which rule does it. Agents see it as soon as something is hidden in your account. In <strong>Settings › In the ticket</strong> you can keep it for admins only. The icon then disappears for everybody else, and the rules work all the same.</p>
+      <p>With <strong>What is hidden?</strong> every agent can open the list of names. For admins the card has two buttons:</p>
+      <ul>
+        <li><strong>Show me everything</strong> brings the complete list back for you, on this ticket and until you close it. The save check pauses there, too. Your agents still see the shorter list.</li>
+        <li><strong>Why is it hidden?</strong> lists the hidden groups and agents under the rule that hides them.</li>
+      </ul>
+      <p><img src="../../assets/shots/assignment-control/card.png" alt="The card of Assignment Control next to a ticket, as an admin sees it: 12 groups and 1 agent are not in the assignee list, with the button Show me everything and the list of reasons" width="1280" height="800" loading="lazy"></p>
+      <p>The card also says when something is not right. "The app found no rules that it can read" means that nothing is hidden for this person. As an admin, open the app, look at the switches and save once; if the message stays, write to us. "The rules changed. Reload the page to use them." means that the ticket could not get the new rules by itself. "The app could not read this ticket" means that Zendesk did not answer the app. Nothing is hidden on that ticket then; reload the page to try again.</p>
+
+      <h2 id="old-app">Moving from Zendesk's old app</h2>
+      <p>Zendesk switched off its own Assignment Control app on 21 October 2026. If it is still installed in your account, the entry <strong>Zendesk's old app</strong> appears on the left. It shows what the old settings say, with names instead of ID numbers, and lists the numbers that no longer exist in your account.</p>
+      <p>Each installation of the old app becomes one rule. Look at the rules, change them if you like, and save. Afterwards you can uninstall the old app in Admin Center. Rules for some agents are part of Pro. On Free, <strong>Hide them for everyone</strong> switches off the first three of these groups and agents on the first screen. Swap them if others matter more, then save.</p>
+      <p>If you have already uninstalled the old app, its settings are gone from the account and there is nothing to read. Start with the first screen instead.</p>
+
+      <h2 id="file">History, export and import (Pro)</h2>
+      <p>The app keeps the last 20 saved changes: who, when and what. They are written in English for everybody, so that all admins read the same.</p>
+      <p><strong>Export</strong> saves your rules as a file. <strong>Import</strong> reads such a file and shows what is in it before anything is replaced. Use it to keep a copy, or to take the rules from a sandbox to your real account. The numbers of groups, agents, brands and forms are different there, so the app looks for the same names and tells you what it did not find. A rule that would hide more without the missing part, for example because its brand does not exist here, comes in switched off.</p>
+
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>The app guides agents while they work on a ticket. It is not a security wall. Bulk edits from a view, the mobile apps, the API, triggers and other apps can still assign tickets to any group.</li>
+        <li>The app makes the list shorter, never longer. An agent whose role in Zendesk does not allow every group finds fewer groups than the preview shows.</li>
+        <li>Assignees suggested by Zendesk Copilot are Zendesk's own and are not filtered.</li>
+        <li>Zendesk loads the names of agents late. When somebody searches by name, a hidden agent can be seen for a moment before the app takes it away: usually half a second, and up to three seconds when nothing has happened on the ticket for two minutes.</li>
+        <li>All rules together may use about 60 KB, which is what Zendesk stores for one app. That is a lot of rules; if you ever get close, use name patterns instead of long lists. The size is shown in <strong>Settings › History and export</strong>.</li>
+      </ul>
+
+      <h2 id="plans">Plans</h2>
+      <table>
+        <thead><tr><th></th><th>Free</th><th>Pro · $29</th></tr></thead>
+        <tbody>
+          <tr><td>Groups and agents hidden for everyone</td><td>Up to 3</td><td>Unlimited</td></tr>
+          <tr><td>New and existing tickets, preview, card in the ticket</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Rules for some agents, brands or ticket forms</td><td>Write and preview</td><td>✓</td></tr>
+          <tr><td>Name patterns, groups only for macros, save check</td><td>No</td><td>✓</td></tr>
+          <tr><td>History, export and import</td><td>No</td><td>✓</td></tr>
+          <tr><td>Support by e-mail</td><td>Within two business days</td><td>Within one business day, before the others</td></tr>
+        </tbody>
+      </table>
+      <p>Prices are per Zendesk account per month, with every agent included, and Pro starts with a 14-day free trial. If you go back to Free, your rules stay in the account. The first three groups or agents that are hidden for everyone stay hidden; the rest waits.</p>
+      <p><strong>How to change the plan.</strong> Open <strong>Settings</strong> in the app, then <strong>Plan</strong>, and click <strong>Open Admin Center</strong>. That is the list of your apps: Admin Center → Apps and integrations → Apps → Zendesk Support apps. Open this app there and choose the plan. Zendesk asks for a credit card when the trial starts. If the app still says Free afterwards, reload Zendesk and ask your agents to do the same: until then their tickets keep the limits of Free.</p>
+
+      <h2 id="check">When a group is still there</h2>
+      <ol>
+        <li><strong>Did you save?</strong> The bar at the bottom of the app says so.</li>
+        <li><strong>Did the agent have Zendesk open before you installed the app?</strong> Then it has to be reloaded once.</li>
+        <li><strong>Is the ticket in that group?</strong> The current group of a ticket always stays visible.</li>
+        <li><strong>Does the agent have the app?</strong> Check the restrictions by role and group of the app in Admin Center.</li>
+        <li><strong>Does your account have its own ticket layouts?</strong> Check that Assignment Control is part of them.</li>
+        <li><strong>What does the preview say?</strong> Choose the same agent, brand and form. If the group is hidden there and visible in the ticket, reload the browser tab, and write to us if that does not help.</li>
+      </ol>
+
+      <h2 id="faq">Questions</h2>
+      <p><strong>Does a hidden group stop working?</strong> No. Its tickets, views, triggers and reports stay as they are. It is only missing from the assignee list.</p>
+      <p><strong>Do agents have to do anything?</strong> No. The app works in every ticket, also when the apps panel is closed.</p>
+      <p><strong>Can I hide a group from one person?</strong> Yes, with a rule: "Only some agents", then the name of the person.</p>
+      <p><strong>An agent sees fewer groups than the preview shows. Why?</strong> The role of the agent in Zendesk may not allow assigning to any group, or a group is private. The app can only make the list shorter, never longer.</p>
+      <p><strong>Two admins changed the rules at the same time. What happens?</strong> The second one sees a question before saving: take the other version, or replace it. If both click Save in the same second, the app notices it a moment later and asks the one whose rules were replaced.</p>
+      <p><strong>What happens when I uninstall the app?</strong> After you reload Zendesk Support the complete list is back, and the rules are removed with the app. Export them first if you want to keep them.</p>
+      <p><strong>Where are the rules stored?</strong> In the settings of this app inside your own Zendesk account. Nothing is stored anywhere else, except in your browser: changes you have not saved yet and small preferences stay there until you clear them, and a tab in which tickets are opened keeps, until it is closed, a copy of the rules and of your plan, and which of the agents in the rules can no longer get tickets.</p>
+      <p><strong>Who can read the rules?</strong> Every agent of your account, because the app in their tickets needs them: the names of the rules, who saved them and when, and with Pro the last 20 changes. Do not write anything into the name of a rule that your agents should not read.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. We answer within two business days. On Pro, within one business day, and before the others.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../../guides/">Guides</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a> · <a href="../../support/">Support</a> · <a href="../../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

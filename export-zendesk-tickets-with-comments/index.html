@@ -3,16 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How to export Zendesk tickets with comments to CSV or Excel, with exact counts | Help Center Doctor</title>
-<meta name="description" content="Four ways to export Zendesk tickets with their comments: Zendesk's own export, the API, exporter apps, and Data Custodian, which searches the whole account with exact counts and builds CSV, Excel or JSON files with one row per comment in your browser.">
+<title>How to export Zendesk tickets to Excel or CSV, with comments | Help Center Doctor</title>
+<meta name="description" content="Export Zendesk tickets to Excel or CSV: which ways include the comments, on which plans, and the limits of views, account export, Explore, the API and apps.">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://helpcenterdoctor.app/export-zendesk-tickets-with-comments/">
 <meta property="og:type" content="article">
-<meta property="og:title" content="How to export Zendesk tickets with comments">
-<meta property="og:description" content="Exact counts, chosen columns, comments as rows, CSV/Excel/JSON, built in the browser.">
+<meta property="og:title" content="How to export Zendesk tickets to Excel or CSV, with comments">
+<meta property="og:description" content="Which export has the comments, which plans have it, what each one leaves out, and how to open the file in Excel without broken characters.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
 <meta property="og:url" content="https://helpcenterdoctor.app/export-zendesk-tickets-with-comments/">
 <meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can I export Zendesk tickets directly to Excel?","acceptedAnswer":{"@type":"Answer","text":"Of Zendesk's own exports, only Explore gives you an Excel file: a report with up to 50,000 rows and without the comments. The view export and the account export can give you a CSV file, which Excel opens. Some apps also write Excel files."}},
+{"@type":"Question","name":"Why is there no export option in my Admin Center?","acceptedAnswer":{"@type":"Answer","text":"Team plans do not have the account export. On other plans it stays off until the account owner asks Zendesk Customer Support to enable it. If the owner can see it and you cannot, check your role and whether your email domain is on the approved list."}},
+{"@type":"Question","name":"Can I export more than 1,000 tickets?","acceptedAnswer":{"@type":"Answer","text":"Yes. The limit of 1,000 belongs to the normal search of the API. The account export, an Explore dataset and the search export endpoint go past it. For views, Zendesk only says that large ones can fail."}},
+{"@type":"Question","name":"Does the export include attachments?","acceptedAnswer":{"@type":"Answer","text":"No. The JSON export and the API give you a link to each file, and Zendesk has no bulk download for attachments. If your account uses messaging, or was created since December 2024, those links can expire soon, so download each file right after you get its link."}},
+{"@type":"Question","name":"How do I export one ticket with its comments?","acceptedAnswer":{"@type":"Answer","text":"Open the ticket, click its options menu and choose Print ticket. You can include the internal notes and save it as a PDF. For the raw data, open https://SUBDOMAIN.zendesk.com/api/v2/tickets/TICKET_ID/comments.json while you are signed in."}}
+]}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -30,6 +40,7 @@
         <li><a href="../features/">Features</a></li>
         <li><a href="../pricing/">Pricing</a></li>
         <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
         <li><a href="../compare/">Compare</a></li>
         <li><a href="../support/">Support</a></li>
         <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
@@ -41,59 +52,217 @@
 <main id="main">
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">How-to · updated 5 December 2026</span>
-      <h1>How to export Zendesk tickets with comments</h1>
-      <p class="lead">Auditors, legal teams and analysts ask for the same thing: every ticket matching some criteria, with its comments, in a spreadsheet, and a number that matches what the account really holds. Here are the four ways to get it, with their limits.</p>
+      <span class="eyebrow">Guide · 2 January 2027</span>
+      <h1>How to export Zendesk tickets to Excel or CSV, with comments</h1>
+      <p class="lead">To export Zendesk tickets to a CSV file that opens in Excel, open a view in Support and click Export CSV. That works on every plan, but the file has no comments. To get the tickets with their comments you need the account export in JSON or XML (Suite Growth, Support Professional and above), the API, or an app. This guide compares every way: plans, limits and what each one leaves out.</p>
+      <p class="days-left">Zendesk's own CSV and Excel files never include the comments. Only its JSON and XML files do.</p>
     </div>
   </section>
 
   <div class="container">
     <div class="prose" style="padding: 40px 0 0;">
-      <h2>1. Zendesk's built-in export</h2>
-      <p>Admin Center → Account → Tools → Reports lets admins export tickets as CSV, XML or JSON for the whole account (the CSV has no comments; XML and JSON carry them). It is a full-account dump on a schedule, not a filtered export, and it is only available on some plans. Good for a periodic backup; not for "the 1,240 tickets tagged <code>refund</code> closed in Q2 with their comments".</p>
+<h2 id="compare">Every way to export Zendesk tickets to Excel or CSV, compared</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Way</th><th>File</th><th>Comments</th><th>Archived tickets</th><th style="min-width: 128px">Plans</th><th style="min-width: 142px">Main limit</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#view">View export</a></td><td>CSV</td><td>No</td><td>No</td><td>All</td><td>Only the columns of the view. Once every 10 minutes</td></tr>
+          <tr><td><a href="#bulk">Account export, CSV</a></td><td>CSV</td><td>No, and no description</td><td>Yes</td><td>Suite Growth and above, Support Professional and above</td><td>No multi-line, multi-select or date custom fields</td></tr>
+          <tr><td><a href="#bulk">Account export, JSON</a></td><td>JSON</td><td>Yes</td><td>Yes</td><td>The same</td><td>A ticket with more than 1 MB of data comes without its comments</td></tr>
+          <tr><td><a href="#bulk">Account export, XML</a></td><td>XML</td><td>Yes</td><td>Yes</td><td>The same</td><td>500 MB, or about 200,000 tickets. No custom ticket fields</td></tr>
+          <tr><td><a href="#explore">Explore report</a></td><td>Excel or CSV</td><td>No</td><td>Yes</td><td>Suite Professional and above, or Support with Explore Professional or Enterprise</td><td>50,000 rows</td></tr>
+          <tr><td><a href="#explore">Explore dataset</a></td><td>CSV</td><td>No</td><td>Yes</td><td>The same</td><td>The last 12 months at most</td></tr>
+          <tr><td><a href="#api">API with your own script</a></td><td>The one you write</td><td>Yes</td><td>Yes, with the search export</td><td>All</td><td>You have to write code</td></tr>
+          <tr><td><a href="#apps">Marketplace app</a></td><td>Depends on the app</td><td>In some apps</td><td>Ask the vendor</td><td><a href="https://support.zendesk.com/hc/en-us/articles/4409155972378-Managing-your-installed-apps" rel="noopener">All</a></td><td>The price, and where your data goes</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Sources: Zendesk's articles on <a href="https://support.zendesk.com/hc/en-us/articles/5521220496154-Exporting-a-view-of-tickets-to-a-CSV-file" rel="noopener">view exports</a>, <a href="https://support.zendesk.com/hc/en-us/articles/4408886165402-Exporting-ticket-user-or-organization-data-from-your-account" rel="noopener">account exports</a>, <a href="https://support.zendesk.com/hc/en-us/articles/5133326635162-Understanding-Explore-product-limits" rel="noopener">Explore limits</a>, <a href="https://support.zendesk.com/hc/en-us/articles/6037992005914-Exporting-datasets-from-Explore" rel="noopener">datasets</a> and <a href="https://support.zendesk.com/hc/en-us/articles/4408887617050-About-ticket-archiving" rel="noopener">archived tickets</a>. Zendesk <a href="../zendesk-ticket-archiving/">archives a ticket</a> about 120 days after it closes.</p>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. Zendesk's pages linked here are the authority for dates and limits; check them before you plan.</p>
+      </div>
 
-      <h2>2. Views and search</h2>
-      <p>A view can be exported as CSV by e-mail, again without comments. Search in Support shows at most 1,000 results and the API's <code>/search</code> endpoint has the same cap, which is why many exporter apps show wrong totals on large accounts. The <code>/search/export</code> endpoint has no cap but is cursor-paginated and returns raw JSON; it needs code.</p>
-
-      <h2>3. The API with a script</h2>
-      <p>The reliable recipe: <code>GET /api/v2/search/count.json</code> for the exact count, <code>GET /api/v2/search/export.json?filter[type]=ticket&amp;query=…</code> page by page, then <code>GET /api/v2/tickets/{id}/comments.json</code> per ticket, then resolve requester and assignee ids to names with <code>users/show_many</code>, then write CSV with proper quoting and a guard against spreadsheet formula injection. It works, takes an afternoon to write, and needs an API token or OAuth app that then has to be protected. Zendesk deactivates every remaining API token on 30 April 2027 (<a href="../zendesk-api-token-removal/">the removal checklist</a>), which pushes teams toward OAuth or apps.</p>
-
-      <h2>4. Data Custodian</h2>
-      <p><a href="../data-custodian/">Data Custodian</a> runs inside Zendesk Support with the admin's session, no token, no server:</p>
-      <ol>
-        <li>Open <strong>Search</strong>, add conditions (status, tags, dates such as "older than 365 days", custom fields, requester, free text). The count uses the export endpoint, so it is exact for the whole account.</li>
-        <li>Click <strong>Columns</strong> to pick standard fields, custom fields, metrics (first reply and resolution time, replies, reopens) and satisfaction.</li>
-        <li>Click <strong>Export</strong>, choose CSV, Excel (XLSX) or JSON, choose "everything that matches", tick <strong>Include comments</strong> (one row per comment, internal notes on or off, HTML or plain text).</li>
-        <li>The file is built in your browser and saved by your browser. Names are resolved, dates are ISO, and cells starting with <code>=</code>, <code>+</code>, <code>-</code> or <code>@</code> are neutralised so a customer-written subject cannot run as a formula in Excel.</li>
-      </ol>
-      <p>The Free plan exports 500 rows a month; Pro and up have no limit. Every export is listed in <strong>Exports &amp; changes</strong> with its criteria and can be run again, and appears in <strong>Audit</strong> as evidence (who exported what, when, how many rows).</p>
-
-      <h2>Comments as rows, explained</h2>
-      <p>A ticket with three comments becomes three rows. The ticket columns repeat on each row, followed by comment id, author, public or internal, created date, channel, body and attachment names with links. Pivot on the ticket id in Excel to get back to one row per ticket, or filter "Comment public = true" for customer-visible text only.</p>
-
-      <h2>What about attachments?</h2>
-      <p>Attachment files are not in the export: browsers cannot download them from inside an app without exposing the agent's session. Every attachment is listed with its name, type, size and a link that works for signed-in agents. For a data subject access request, <a href="../data-custodian/">Data Custodian</a>'s DSAR pack does the same for one person and adds a printable report.</p>
-
-      <h2 id="incremental-api">What changes on 19 January 2027: incremental exports close to third-party apps</h2>
-      <p>On 22 September 2026 Zendesk announced, in <a href="https://support.zendesk.com/hc/en-us/articles/11275429993498-Announcing-end-of-availability-of-Incremental-APIs-for-third-party-developers" rel="noopener">Announcing end of availability of Incremental APIs for third-party developers</a>, that its incremental APIs, the endpoints built for bulk data transfer, will no longer be available to third-party apps and integrations, whether or not they are listed on the Zendesk Marketplace. The rollout started on 2 December 2026, pauses from 17 December 2026 to 4 January 2027, and has a completion target of 19 January 2027.</p>
+      <h2 id="choose">Which one to choose</h2>
       <ul>
-        <li><strong>Your own scripts are not affected.</strong> Zendesk says internal use cases need no action and may keep using the incremental APIs, so a script your company wrote to pull <code>/api/v2/incremental/tickets</code> into a backup or a data warehouse keeps working. If it authenticates with an API token, it still has to move to OAuth before 30 April 2027.</li>
-        <li><strong>Third-party apps have to move.</strong> If a vendor's export, sync or reporting app relies on an incremental endpoint, the vendor must migrate to another one. Zendesk's list covers incremental tickets, ticket events, ticket metric events, users, organizations, custom objects, routing data, Chat and help center articles, with replacements such as <code>/api/v2/tickets</code>, <code>/api/v2/ticket_audits</code>, <code>/api/v2/users</code> and <code>/api/v2/help_center/articles</code>. For the incremental voice call and call leg statistics, and for the Chat agent timeline, conversions, department events and agent events, Zendesk lists no alternative endpoint.</li>
-        <li><strong>A 60-day extension per partner.</strong> Since November 2026 account admins can request a 60-day extension for a partner: Admin Center → Apps &amp; integrations → APIs → API Configuration, select the partner or partners from the drop-down list and save the request.</li>
-        <li><strong>What to check with an export app.</strong> Ask the vendor whether the app calls any endpoint on Zendesk's list and when its replacement ships. After 19 January 2027, compare the row count of a new export with the number of tickets you expect before relying on it for an audit or a deletion.</li>
+        <li><strong>Every ticket with its comments,</strong> for an audit, a move to another tool or <a href="../zendesk-bulk-delete-tickets/">a bulk delete</a>: the account export in JSON, and then <a href="#json">the script below</a>.</li>
+        <li><strong>Some tickets with their comments,</strong> such as one customer or one tag, or any comments on a Team plan: <a href="#apps">an app</a> or <a href="#api">the API</a>. The account export has no filter for that.</li>
+        <li><strong>Years of tickets with their fields and times:</strong> the account export in CSV.</li>
+        <li><strong>The results of a search, without the messages:</strong> <a href="#apps">Advanced Search</a>, Zendesk's free app.</li>
+        <li><strong>A new file every day or week:</strong> a <a href="#explore">recurring Explore dataset</a>, or your own script if you need the comments. Views and the account export have no schedule.</li>
+        <li><strong>Something to read or print:</strong> see <a href="../print-ticket-history-alternatives/">how to print and save ticket history</a>.</li>
       </ul>
-      <p>None of the apps on this site calls an incremental endpoint; we checked on a real account on 2 December 2026, the day the rollout started. Data Custodian and Ticket Print &amp; PDF read tickets through the search export endpoint and the regular ticket, comment and user endpoints, none of which is on Zendesk's list, and the help center apps moved off the incremental articles endpoint before the rollout began. They need no API token either, so 30 April 2027 does not affect them.</p>
 
-      <p>Related: <a href="../zendesk-gdpr-ticket-deletion/">deleting Zendesk tickets for GDPR with evidence</a> · <a href="../zendesk-storage-limit/">freeing up Zendesk storage</a> · <a href="../zendesk-adpp-alternative/">the ADPP add-on compared</a> · <a href="../demo/index.html?hcd_mock=1">try the demo</a>.</p>
-      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian and Ticket Print &amp; PDF, the apps named on this page. Not affiliated with or endorsed by Zendesk.</p>
-      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>.</p>
+      <h2 id="view">Export a view to CSV, on any plan</h2>
+      <ol>
+        <li>In Support, click <strong>Views</strong> and open the view that has your tickets. If there is none, create it first.</li>
+        <li>Check the columns, because the file only has what the view shows. A view takes <a href="https://support.zendesk.com/hc/en-us/articles/4408888828570-Creating-views-to-build-customized-lists-of-tickets" rel="noopener">up to 15 columns</a>, and none of them can be a multi-select field.</li>
+        <li>Clear any filter on top of the view. <a href="https://support.zendesk.com/hc/en-us/articles/5921101633434-Can-I-export-tickets-when-the-view-has-filters" rel="noopener">A filtered view cannot be exported</a>, so put that condition in the view itself.</li>
+        <li>Click <strong>Export CSV</strong> in the upper right, or <strong>Actions → Export as CSV</strong>.</li>
+        <li>Open the email from Zendesk and download the file.</li>
+      </ol>
+      <ul>
+        <li><strong>No button?</strong> A filter is on, or your role on an Enterprise plan does not allow it.</li>
+        <li><strong>No email?</strong> The view may be too large. Zendesk says that <a href="https://support.zendesk.com/hc/en-us/articles/5521220496154-Exporting-a-view-of-tickets-to-a-CSV-file" rel="noopener">large views can fail</a>, but not how large. Make several smaller ones, for example one per group.</li>
+        <li><strong>Old tickets missing?</strong> They are archived, and views never show those.</li>
+      </ul>
+
+      <h2 id="bulk">Zendesk bulk export: the whole account in JSON, CSV or XML</h2>
+      <p>This is Zendesk's own way to export all your tickets at once. <a href="https://support.zendesk.com/hc/en-us/articles/4408886165402-Exporting-ticket-user-or-organization-data-from-your-account" rel="noopener">It is off until you ask for it</a>, so ask some days before you need it.</p>
+      <ol>
+        <li>The account owner contacts Zendesk Customer Support, gives the subdomain and asks to enable data exports.</li>
+        <li>An admin, or someone in <a href="https://support.zendesk.com/hc/en-us/articles/4408827353370-Where-is-the-data-export-option" rel="noopener">a custom role with export permission</a>, goes to Admin Center → Account → Tools → Reports.</li>
+        <li>Choose an option. For JSON, set the dates and select tickets. For CSV, set the dates. Then click <strong>Export</strong>. For XML, click <strong>request file</strong>: it has no dates.</li>
+        <li>Wait for the email with the link to a zip file. It can take from a few minutes to a day or more. The link works for at least three days. If no email comes, click <strong>latest</strong> next to the option to get your last file.</li>
+      </ol>
+      <p>Know this before you trust the file:</p>
+      <ul>
+        <li><strong>The dates are not creation dates.</strong> They usually follow the last update of the ticket. For the tickets created in March, export from 1 March until today and then filter by the created date.</li>
+        <li><strong>Some tickets are not in it.</strong> AI agent tickets are never included, but Zendesk lists <a href="https://support.zendesk.com/hc/en-us/articles/10059920173594-What-are-my-ticket-export-options-for-AI-agent-tickets" rel="noopener">other ways to read them</a>. JSON and CSV skip what changed in the last six minutes. CSV also leaves out deleted tickets, and any ticket with more than 1 MB of data.</li>
+        <li><strong>Size changes the options.</strong> Above 200,000 tickets Zendesk recommends JSON, and there is no XML. Above one million, JSON comes in parts of 31 days.</li>
+        <li><strong>The time zone changes.</strong> CSV uses the one of your account and JSON uses UTC, so a ticket created near midnight can move to another day.</li>
+        <li><strong>You cannot practise in a sandbox.</strong> It has no JSON or CSV export.</li>
+      </ul>
+
+      <h2 id="json">Turn the JSON export into a spreadsheet with comments</h2>
+      <p>The JSON file has one ticket per line, with its comments inside. This format is called NDJSON, and <a href="https://support.zendesk.com/hc/en-us/articles/4951317624346-Why-is-my-full-JSON-export-not-valid-JSON" rel="noopener">some programs reject it as invalid JSON</a>. Windows can turn it into a CSV with one row per comment, and you do not have to install anything:</p>
+      <ol>
+        <li>Unzip the export into an empty folder and open that folder in File Explorer.</li>
+        <li>Click the address bar, type <code>powershell</code> and press Enter.</li>
+        <li>Paste this code and press Enter twice:</li>
+      </ol>
+      <pre><code>function Safe($v) { if ("$v" -match '^[=+\-@\t\r\n]') { "`t$v" } else { $v } }
+
+Get-Content .\*.json -Encoding UTF8 | Where-Object { $_.Trim() } | ForEach-Object {
+  $t = $_ | ConvertFrom-Json
+  if ($t.ticket) { $t = $t.ticket }
+  if (-not $t.comments -or $t.comments[0].error) {
+    Write-Warning "Ticket $($t.id): no comments in the export"
+    return
+  }
+  $names = @{}
+  foreach ($p in $t.requester, $t.assignee, $t.submitter) { if ($p.id) { $names["$($p.id)"] = $p.name } }
+  foreach ($c in $t.comments) {
+    $author = $names["$($c.author_id)"]
+    if (-not $author) { $author = $c.author_id }
+    [pscustomobject]@{
+      ticket_id   = $t.id
+      subject     = Safe $t.subject
+      status      = $t.status
+      requester   = Safe $t.requester.name
+      comment_id  = $c.id
+      created_at  = $c.created_at
+      author      = Safe $author
+      public      = $c.public
+      comment     = Safe $(if ($c.plain_body) { $c.plain_body } else { $c.body })
+      attachments = Safe ($c.attachments.file_name -join '; ')
+    }
+  }
+} | Export-Csv .\comments.csv -NoTypeInformation -Encoding UTF8</code></pre>
+      <p>You get <code>comments.csv</code> in the same folder. The data of the ticket repeats on every row, and <code>public</code> says False for internal notes.</p>
+      <ul>
+        <li>A warning names each ticket whose comments are missing. Get those through <a href="#api">the API</a>.</li>
+        <li>The author is a name when it is the requester, the submitter or the assignee. For anyone else you get their user number.</li>
+        <li>The script puts a tab before any text that starts with =, +, - or @. Without it, Excel could <a href="https://community.owasp.org/attacks/CSV_Injection" rel="noopener">run a customer's text as a formula</a>.</li>
+      </ul>
+      <p>We tested the script in Windows PowerShell 5.1 with 5,000 made-up tickets, not with a real export, so <a href="#check">check the totals</a>. If your company blocks PowerShell, Microsoft has <a href="https://learn.microsoft.com/en-us/power-query/connectors/json" rel="noopener">a Power Query sample</a> for this type of file.</p>
+
+      <h2 id="explore">Exporting data from Zendesk Explore</h2>
+      <p>Explore has the fields and times of each ticket, but <a href="https://support.zendesk.com/hc/en-us/articles/4409729737114-Can-I-report-on-ticket-comments-or-the-description-field" rel="noopener">not the text of its comments</a>. You need <a href="https://support.zendesk.com/hc/en-us/articles/4408823356186-About-the-Zendesk-Explore-plan-types" rel="noopener">a plan where you can build reports</a>: Suite Professional and above, or Support with Explore Professional or Enterprise. If Analytics opens on the analyst copilot, click <a href="https://support.zendesk.com/hc/en-us/articles/11564046182682-Switching-between-Explore-and-agentic-analytics" rel="noopener"><strong>Open Explore</strong></a>, next to your profile image.</p>
+      <ul>
+        <li><strong>One report:</strong> open it, click the arrow next to <strong>Save</strong>, choose <strong>Export</strong> and select Excel or CSV. Zendesk warns that <a href="https://support.zendesk.com/hc/en-us/articles/4483481898266-Exporting-dashboard-tabs-and-reports" rel="noopener">filters you applied are not included</a>.</li>
+        <li><strong>All the rows:</strong> an Explore admin clicks the <strong>Dataset exports</strong> icon on the left and then <strong>Create one-time export</strong>. Choose <strong>Support - Tickets</strong> and a period of up to 12 months. <a href="https://support.zendesk.com/hc/en-us/articles/6037992005914-Exporting-datasets-from-Explore" rel="noopener">The limit of 50,000 rows does not apply</a>. Download the CSV within seven days.</li>
+        <li><strong>Every day, week or month:</strong> in the same place, click <strong>Create recurring export</strong>. The first file has the past year.</li>
+      </ul>
+      <p>Zendesk has also set <a href="https://support.zendesk.com/hc/en-us/articles/11308991385754-Migrating-from-Explore-to-agentic-analytics" rel="noopener">a limit of 37 months</a> for its reporting data, so older tickets may not be there.</p>
+
+      <h2 id="api">Export tickets with comments through the API</h2>
+      <p>The API is in <a href="https://support.zendesk.com/hc/en-us/articles/4408886165402-Exporting-ticket-user-or-organization-data-from-your-account" rel="noopener">every plan</a>, Team included. A script needs four calls, from Zendesk's references for <a href="https://developer.zendesk.com/api-reference/ticketing/ticket-management/search/#export-search-results" rel="noopener">search</a>, <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_comments/" rel="noopener">comments</a> and <a href="https://developer.zendesk.com/api-reference/ticketing/users/users/#show-many-users" rel="noopener">users</a>:</p>
+      <pre><code># 1. How many tickets match
+GET /api/v2/search/count?query=type:ticket tags:refund created&gt;=2026-01-01
+
+# 2. The tickets, page by page
+GET /api/v2/search/export?filter[type]=ticket&amp;page[size]=100&amp;query=tags:refund created&gt;=2026-01-01
+
+# 3. The comments of each ticket
+GET /api/v2/tickets/TICKET_ID/comments?page[size]=100
+
+# 4. The names of the authors, up to 100 per call
+GET /api/v2/users/show_many?ids=101,102,103</code></pre>
+      <ul>
+        <li><strong>Use the search export, not the normal search.</strong> The normal one <a href="https://developer.zendesk.com/api-reference/ticketing/ticket-management/search/#results-limit" rel="noopener">stops at 1,000 results</a>. The search export does not, and it also returns archived tickets, which <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/#list-tickets" rel="noopener">the list of tickets</a> leaves out. Its cursor expires after one hour.</li>
+        <li><strong>Allow time.</strong> Comments need at least one request per ticket. At 400 requests per minute, <a href="https://developer.zendesk.com/api-reference/introduction/rate-limits/" rel="noopener">the limit on Suite Growth and Professional</a>, 10,000 tickets take 25 minutes or more.</li>
+        <li><strong>Sign in with OAuth.</strong> <a href="../zendesk-api-token-removal/">API tokens stop working on 30 April 2027</a>.</li>
+        <li><strong>Do not copy Zendesk's <a href="https://developer.zendesk.com/documentation/ticketing/data-and-reporting/exporting-a-ticket-to-a-csv-file-with-python/" rel="noopener">Python example</a> as it is.</strong> It saves tickets without the replies and, as we read the code, it can stop after the first 1,000.</li>
+      </ul>
+
+      <h2 id="excel">Open the CSV in Excel without broken characters</h2>
+      <p>If é looks like Ã©, the file is fine, but Excel read it with the wrong character set. A UTF-8 file <a href="https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel" rel="noopener">opens correctly with a double click</a> only if it starts with an invisible mark, called BOM. The file from our script has it. If another one looks broken, or opens in one column, import it:</p>
+      <ol>
+        <li>In an empty workbook, go to <strong>Data → Get Data → From File → From Text/CSV</strong> and choose the file.</li>
+        <li>In <a href="https://learn.microsoft.com/en-us/power-query/connectors/text-csv" rel="noopener"><strong>File Origin</strong></a>, choose 65001: Unicode (UTF-8). In <strong>Delimiter</strong>, choose the comma.</li>
+        <li>Click <strong>Transform Data</strong> and set the columns with phone or order numbers to <strong>Text</strong>. If not, Excel <a href="https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers" rel="noopener">removes the first zeros and keeps only 15 digits</a>. Then click <strong>Close &amp; Load</strong>.</li>
+      </ol>
+      <p>Excel has <a href="https://support.microsoft.com/en-us/excel/excel-specifications-and-limits" rel="noopener">its own limits</a>: 1,048,576 rows per sheet and 32,767 characters per cell. A Zendesk comment can have <a href="https://support.zendesk.com/hc/en-us/articles/4408820879258-Is-there-a-character-limit-on-ticket-comments" rel="noopener">up to 65,535</a>, so the longest ones do not fit. Keep the original file.</p>
+
+      <h2 id="check">Check the export before you rely on it</h2>
+      <ul>
+        <li><strong>Count the tickets.</strong> While you are <a href="https://support.zendesk.com/hc/en-us/articles/4408827565338-Admin-s-guide-to-the-Zendesk-API" rel="noopener">signed in to Support</a>, open this address in another tab, with your subdomain and your dates. It answers with the number of tickets that match:
+        <pre><code>https://SUBDOMAIN.zendesk.com/api/v2/search/count?query=type:ticket created&gt;=2026-01-01 created&lt;=2026-03-31</code></pre></li>
+        <li><strong>Look for missing comments.</strong> If a ticket went over 1 MB, the zip has <a href="https://support.zendesk.com/hc/en-us/articles/4408886165402-Exporting-ticket-user-or-organization-data-from-your-account" rel="noopener">a second JSON file</a> that names it.</li>
+        <li><strong>Compare three tickets with the screen:</strong> an old one, a long one and a messaging one. If you join several files, remove duplicates first.</li>
+      </ul>
+
+      <h2 id="incremental-api">What changes on 19 January 2027</h2>
+      <p>Zendesk is closing its incremental export API to apps and tools from other companies, and <a href="https://support.zendesk.com/hc/en-us/articles/11275429993498-Announcing-end-of-availability-of-Incremental-APIs-for-third-party-developers" rel="noopener">wants to finish on 19 January 2027</a>. The view export, the account export and Explore are not in the announcement, and your own company's scripts keep working. If you use an app or a connector from another company, <a href="../zendesk-incremental-export-api-19-january-2027/">check whether it uses that API</a>. None of the apps on this site does.</p>
+
+      <h2 id="apps">Apps that export tickets from Zendesk</h2>
+      <p>Prices are per account and month, from the Marketplace as of 24 December 2026. The rest is what each developer writes in its listing. We read the copies in the <a href="https://supportapps.org/zendesk" rel="noopener">SupportApps directory</a> on 2 January 2027, and we have only tested our own app.</p>
+      <div class="table-wrap">
+      <table style="min-width: 600px;">
+        <thead><tr><th>App</th><th>Price</th><th>Comments</th><th>Good to know</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/198393/advanced-search/" rel="noopener">Advanced Search</a> (Zendesk)</td><td>Free</td><td>Not mentioned</td><td><a href="https://support.zendesk.com/hc/en-us/articles/4408830673306-Installing-and-using-the-Advanced-Search-app" rel="noopener">The table of results</a> of a search, to CSV</td></tr>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/1313708/free-ticket-exporter/" rel="noopener">Free Ticket Exporter</a> (Adelante)</td><td>Free, with an Enterprise plan at $249</td><td>Yes, by date range</td><td>CSV, XML or JSON. New: published on 20 November 2026</td></tr>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/1318899/export-tickets-to-excel--csv/" rel="noopener">Export Tickets to Excel &amp; CSV</a> (Brightstep Tech)</td><td>$19, 14-day trial</td><td>Yes, one row per comment</td><td>Admins only, about 75 tickets a minute. New: published on 15 December 2026</td></tr>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/235481/advanced-export/" rel="noopener">Advanced Export</a> (OAPPS)</td><td>Free plan, then $49</td><td>All of them only in its archive: JSON, HTML or PDF</td><td>Also saves the attached files. Keeps your export on its servers for 30 days</td></tr>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/89495/exporter/" rel="noopener">Exporter</a> (Sparkly)</td><td>Free plan, then $99 or $199</td><td>Yes, but its list for the free plan does not name them</td><td>The free plan exports the tickets of a view, with up to 10 fields. The most installed app made only to export: 1,120 installs</td></tr>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/1065227/advanced-search-plus/" rel="noopener">Advanced Search Plus</a> (Swifteq)</td><td>Free, $99 for bulk changes</td><td>Not mentioned</td><td>The tickets, users and organizations of a search, to CSV or PDF</td></tr>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/1293126/data-custodian/" rel="noopener">Data Custodian</a> (ours)</td><td>Free plan, then $99</td><td>Yes, one row per comment</td><td>See below</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Before you install one, ask three things. Are archived tickets in the file? How many rows does the free plan give? Does your data pass through the vendor's server?</p>
+
+      <h3 id="our-app">Data Custodian, our app</h3>
+      <p><a href="../data-custodian/">Data Custodian</a> works inside Zendesk Support with your own session, without an API token and without a server of ours. You search the whole account by status, date or customer, archived tickets included, and see the exact count. Then you choose the columns and export to CSV, Excel or JSON, with one row per comment and the internal notes in or out. The free plan exports 500 rows a month, comments included. Pro has no row limit and costs $99 a month per account, after a 14-day trial.</p>
+      <p>It saves links to the attachments, not the files. It does not run on a schedule or feed a BI tool, and the browser tab has to stay open. If the view export or the account export gives you what you need, use that: it is part of your plan.</p>
+
+      <h2>Questions</h2>
+      <p><strong>Can I export Zendesk tickets directly to Excel?</strong> Of Zendesk's own exports, only Explore gives you an Excel file: a report with up to 50,000 rows and without the comments. The view export and the account export can give you a CSV file, which Excel opens. Some apps also write Excel files.</p>
+      <p><strong>Why is there no export option in my Admin Center?</strong> Team plans do not have the account export. On other plans it stays off until the account owner asks Zendesk Customer Support to enable it. If the owner can see it and you cannot, <a href="https://support.zendesk.com/hc/en-us/articles/4408827353370-Where-is-the-data-export-option" rel="noopener">check your role</a> and whether your email domain is <a href="https://support.zendesk.com/hc/en-us/articles/5388932900250-Restricting-account-data-exports" rel="noopener">on the approved list</a>.</p>
+      <p><strong>Can I export more than 1,000 tickets?</strong> Yes. The limit of 1,000 belongs to the normal search of the API. The account export, an Explore dataset and the search export endpoint go past it. For views, Zendesk only says that large ones can fail.</p>
+      <p><strong>Does the export include attachments?</strong> No. The JSON export and the API give you a link to each file, and Zendesk <a href="https://support.zendesk.com/hc/en-us/articles/4408821088282-How-can-I-download-all-attachments-in-a-ticket" rel="noopener">has no bulk download for attachments</a>. If your account uses messaging, or was created since December 2024, those links can expire soon, so download each file right after you get its link.</p>
+      <p><strong>How do I export one ticket with its comments?</strong> Open the ticket, click its options menu and choose <a href="https://support.zendesk.com/hc/en-us/articles/4408836523930-Printing-tickets" rel="noopener">Print ticket</a>. You can include the internal notes and save it as a PDF. For the raw data, open https://SUBDOMAIN.zendesk.com/<wbr>api/v2/tickets/<wbr>TICKET_ID/comments.json while you are signed in.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian and Ticket Print &amp; PDF. The rest of this guide works without them. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
     </div>
   </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Tickets with their comments, in one spreadsheet</h2>
+      <p>Data Custodian exports tickets and comments to CSV, Excel or JSON, and Ticket Print &amp; PDF turns them into documents. Each has a free plan; paid plans start with a 14-day trial and are billed by Zendesk.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../data-custodian/">Data Custodian</a>
+        <a class="btn btn-secondary btn-lg" href="../ticket-print-pdf/">Ticket Print &amp; PDF</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div>© 2026 Help Center Doctor · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>

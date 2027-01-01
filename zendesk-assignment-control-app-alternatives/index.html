@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zendesk Assignment Control alternatives: hide groups and agents | Help Center Doctor</title>
+<meta name="description" content="Zendesk ended its Assignment Control app in October 2026. How to hide or limit groups and agents in the assignee field: settings by plan, App Builder, apps.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-assignment-control-app-alternatives/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zendesk Assignment Control app alternatives: how to hide groups and agents">
+<meta property="og:description" content="The native settings by plan, the App Builder recipe and the problems people report, the Marketplace apps with price and installs, and the limits that every app in the ticket has. Checked against Zendesk's own pages.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-assignment-control-app-alternatives/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does Zendesk's Assignment Control app still work?","acceptedAnswer":{"@type":"Answer","text":"No. Zendesk says it stopped functioning on 21 October 2026. It has not been available to download since 7 April 2026. You can uninstall it in Admin Center, under Apps and integrations, Apps, Zendesk Support apps."}},
+{"@type":"Question","name":"Can I hide a group from the assignee field in Zendesk without an app?","acceptedAnswer":{"@type":"Answer","text":"There is no setting for one public group of your choice. Without an app you can limit agents to their own groups, take the members out of an old group, delete it, or correct the assignment with a trigger. On Enterprise, Zendesk also suggests private groups with role restrictions."}},
+{"@type":"Question","name":"Can I hide one agent from the assignee list?","acceptedAnswer":{"@type":"Answer","text":"Not with a setting. Use an app or App Builder, or change the person to a light agent, because light agents cannot be assigned tickets."}},
+{"@type":"Question","name":"Can I deactivate a group in Zendesk?","acceptedAnswer":{"@type":"Answer","text":"No. A group is active or deleted. The request has been open in the Zendesk community since May 2022, and Zendesk has given no date."}},
+{"@type":"Question","name":"Do these apps also hide groups in bulk edits and in the mobile app?","acceptedAnswer":{"@type":"Answer","text":"No. They only work in the open ticket in the browser. A trigger catches those cases after the ticket is saved, and on Enterprise you can take the bulk edit permission away from a role."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guide · 2 January 2027</span>
+      <h1>Zendesk Assignment Control app alternatives: how to hide groups and agents</h1>
+      <p class="lead">Zendesk switched off its Assignment Control app on 21 October 2026, and no simple setting hides the groups or agents you choose in the assignee field. You can limit agents to their own groups on every plan, use private groups on Enterprise, correct wrong assignments with a trigger, rebuild the app with App Builder from Professional, or install a Marketplace app.</p>
+      <p class="days-left">Is the old app still installed? Write down its lists of IDs before you uninstall it. The App Builder recipe asks for the same kind of lists.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+      <h2 id="what-happened">What happened to the Zendesk Assignment Control app</h2>
+      <p>Zendesk <a href="https://support.zendesk.com/hc/en-us/articles/10479808424986-Announcing-the-discontinuation-of-select-Built-by-Zendesk-apps" rel="noopener">announced the end of the app</a> on 7 April 2026. Support ended on 30 June, and the app stopped working on 21 October 2026, together with <a href="../zendesk-discontinued-apps-2026/">six other apps built by Zendesk</a>.</p>
+      <p>Zendesk names three replacements: private groups with role permissions, taking agents out of old groups, and an App Builder recipe. Only the recipe is made to do what the app did: hide chosen groups and agents from chosen agents. These are all the ways we know:</p>
+      <div class="table-wrap">
+      <table style="min-width: 600px;">
+        <thead><tr><th>Way</th><th>Plans</th><th>What it does</th><th>The catch</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#own-groups">Limit agents to their own groups</a></td><td>All</td><td>They see and assign only inside their groups</td><td>Tickets of other groups disappear for them</td></tr>
+          <tr><td><a href="#private">Custom role and private groups</a></td><td>Enterprise</td><td>Protects a sensitive group, and decides who may assign to it</td><td>Nothing for public groups. Private cannot be undone</td></tr>
+          <tr><td><a href="#old-groups">Empty or delete old groups</a></td><td>All</td><td>Fewer groups to choose from</td><td>Move the open and solved tickets first</td></tr>
+          <tr><td><a href="#trigger">A trigger that corrects the assignment</a></td><td>All</td><td>Moves the ticket to the right group after saving, also in bulk edits</td><td>Hides nothing</td></tr>
+          <tr><td><a href="#app-builder">App Builder recipe</a></td><td>Suite Professional and above, Support Professional and above</td><td>Hides groups and agents in the ticket</td><td>You build, test and maintain it</td></tr>
+          <tr><td><a href="#apps">Marketplace app</a></td><td>All</td><td>The same, ready made</td><td>Not in bulk edits or the mobile app</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. Zendesk's pages linked here are the authority for dates and limits; check them before you plan.</p>
+      </div>
+
+      <h2 id="native">Native ways to limit groups and agents in the assignee field</h2>
+      <h3 id="own-groups">Let agents assign only to their own groups (all plans)</h3>
+      <ul>
+        <li><strong>Team, Growth and Professional:</strong> open the agent's profile in Support and set <strong>Access</strong> to <a href="https://support.zendesk.com/hc/en-us/articles/4408886939930-Adding-agents-and-admins-and-setting-ticket-access" rel="noopener">Tickets in agent's groups</a>.</li>
+        <li><strong>Enterprise:</strong> Admin Center → People → Team → Roles, open the custom role, set ticket access to <a href="https://support.zendesk.com/hc/en-us/articles/4408882153882-Creating-custom-roles-and-assigning-agents" rel="noopener">Within their groups</a> and do not choose <strong>Assign tickets to any group</strong>. The name of the other option also includes public groups, so test the role with one agent.</li>
+      </ul>
+      <p>This is a real limit, not only a shorter list, and it has a price:</p>
+      <ul>
+        <li>These agents no longer find or open tickets of other groups, <a href="https://support.zendesk.com/hc/en-us/articles/4408885821978-Can-group-permissions-prevent-agents-from-searching-other-tickets" rel="noopener">not even in search</a>.</li>
+        <li>When you set it in the profile, they <a href="https://support.zendesk.com/hc/en-us/articles/4408834893978-Enabling-agents-to-assign-tickets-to-their-groups" rel="noopener">can no longer change end users</a> or add them to tickets.</li>
+        <li>A macro that sends a ticket to another group <a href="https://support.zendesk.com/hc/en-us/articles/4408829288858-Workflow-recipe-Allowing-restricted-agents-to-assign-tickets-to-agents-outside-of-their-groups" rel="noopener">seems to do nothing</a> for them.</li>
+        <li>Admins can still assign to any group.</li>
+      </ul>
+      <p>To let them escalate, add a drop-down field called "Escalate to" with your groups as values, and one trigger per group: when the ticket is updated and "Escalate to" is Tier 2, set the group to Tier 2 and empty the field. Triggers <a href="https://support.zendesk.com/hc/en-us/articles/4408829288858-Workflow-recipe-Allowing-restricted-agents-to-assign-tickets-to-agents-outside-of-their-groups" rel="noopener">ignore the permissions of the agent</a>.</p>
+
+      <h3 id="private">Custom roles and private groups (Enterprise)</h3>
+      <p>On Suite Enterprise, Enterprise Plus and Support Enterprise, a custom role has <a href="https://support.zendesk.com/hc/en-us/articles/4408882153882-Creating-custom-roles-and-assigning-agents" rel="noopener">two options for assigning</a>: only to the agent's own groups and public groups, or to any group, which includes private groups of others. You make a group private in Admin Center → People → Team → Groups → <strong>Make it private</strong>. That also turns <a href="https://support.zendesk.com/hc/en-us/articles/4408821199258-Managing-groups" rel="noopener">all its tickets private</a>, and it cannot be undone.</p>
+      <p>This fits a sensitive team such as HR, because it also protects the content. Whether it hides the group is less clear, because Zendesk's own pages do not agree. The announcement says that private groups with role restrictions <a href="https://support.zendesk.com/hc/en-us/articles/10479808424986-Announcing-the-discontinuation-of-select-Built-by-Zendesk-apps" rel="noopener">block groups and users from being seen as assignees</a>. The page on private groups says that an agent outside the group <a href="https://support.zendesk.com/hc/en-us/articles/4767122732058-About-private-ticket-groups" rel="noopener">can still assign a public ticket to it</a>, which makes the ticket private. We have not tested it: try it with a new private group and one agent before you convert a real one.</p>
+
+      <h3 id="old-groups">Old groups that nobody should use (all plans)</h3>
+      <p>Zendesk suggests <a href="https://support.zendesk.com/hc/en-us/articles/10479808424986-Announcing-the-discontinuation-of-select-Built-by-Zendesk-apps" rel="noopener">taking agents out of old groups</a>, so that those groups are no longer offered to them.</p>
+      <ol>
+        <li>Find all tickets that are not closed with the search <code>status&lt;closed group:"Old group"</code> and move them, the solved ones too. Solved tickets that you leave behind <a href="https://support.zendesk.com/hc/en-us/articles/4408821536794-Viewing-and-managing-team-member-group-membership" rel="noopener">can end up with the account owner</a>.</li>
+        <li>In Admin Center → People → Team → Groups, open the group, click <strong>Actions → Remove all members</strong> and save. Every agent must stay in at least one group.</li>
+        <li>Open the assignee field as an agent who can see all tickets. Zendesk does not say whether the empty group is gone for them too.</li>
+      </ol>
+      <p>Deleting the group removes it for everyone. We found no way to bring it back. <a href="https://support.zendesk.com/hc/en-us/articles/4408821199258-Managing-groups" rel="noopener">Its open tickets become unassigned and rules that use it break</a>. Its former members also lose access to the closed tickets of that group. If it is the default group of an agent, <a href="https://support.zendesk.com/hc/en-us/articles/6517506873882-Error-Group-not-updated-This-is-the-default-group-for-one-or-more-agents-and-cannot-be-deleted" rel="noopener">Zendesk refuses to delete it</a> until you give that agent another one.</p>
+      <p>You cannot just switch a group off. People have <a href="https://community.zendesk.com/ideas/deactivate-groups-4009" rel="noopener">asked for that since May 2022</a>, and in June 2025 Zendesk put it in its backlog without a date.</p>
+
+      <h3 id="trigger">A trigger that corrects the assignment (all plans)</h3>
+      <p>This hides nothing, but it also catches what every app misses, because <a href="https://support.zendesk.com/hc/en-us/articles/4408886797466-Creating-ticket-triggers-for-automatic-ticket-updates-and-notifications" rel="noopener">triggers run every time a ticket is created or updated</a>.</p>
+      <ol>
+        <li>Go to Admin Center → Objects and rules → Business rules → Triggers, tab <strong>Ticket</strong>, and click <strong>Create trigger</strong>.</li>
+        <li>Under <strong>Meet ANY</strong>, add one line for each group nobody should pick: Ticket &gt; Group | <a href="https://developer.zendesk.com/documentation/ticketing/reference-guides/conditions-reference/" rel="noopener">Changed to</a> | Old group.</li>
+        <li>As actions, set Ticket &gt; Group to the right group, add a tag such as <code>wrong_group</code>, and add an <a href="https://support.zendesk.com/hc/en-us/articles/4408893545882-Ticket-trigger-conditions-and-actions-reference" rel="noopener">internal note</a> that says why.</li>
+        <li>Save it and try it on a test ticket. The tag shows you later how often it happens.</li>
+      </ol>
+      <p>A trigger cannot ask for the group or role of the person who saves, only <a href="https://support.zendesk.com/hc/en-us/articles/4408893545882-Ticket-trigger-conditions-and-actions-reference" rel="noopener">whether it is an agent, an end user or one named person</a>. For agents who pass their own tickets to colleagues, Zendesk describes <a href="https://support.zendesk.com/hc/en-us/articles/4408882739610-Workflow-How-to-prevent-agents-from-reassigning-tickets-to-other-agents" rel="noopener">a similar trigger that gives the ticket back</a>.</p>
+
+      <h3 id="helpers">Two settings that help</h3>
+      <ul>
+        <li><strong>Light agents</strong> <a href="https://support.zendesk.com/hc/en-us/articles/4408887127450-Manually-assigning-a-ticket" rel="noopener">cannot be assigned tickets</a>. The role fits people who only read and add private comments. Suite Growth and above <a href="https://support.zendesk.com/hc/en-us/articles/4408846501402-Understanding-and-setting-light-agent-permissions" rel="noopener">include some</a>; Suite Team and Support plans need an add-on.</li>
+        <li><strong>Bulk edit permission</strong> (Enterprise). Since December 2026 you can <a href="https://support.zendesk.com/hc/en-us/articles/11587165683226-Announcing-a-new-granular-permission-to-bulk-edit-tickets" rel="noopener">switch off Bulk edit tickets</a> in a custom role. That closes the biggest gap of every app below.</li>
+      </ul>
+
+      <h2 id="app-builder">Rebuild Assignment Control with Zendesk's App Builder recipe</h2>
+      <p>App Builder makes an app from a written description. It is part of <a href="https://support.zendesk.com/hc/en-us/articles/9034700691866-Using-App-Builder" rel="noopener">Suite Professional, Enterprise and Enterprise Plus, and Support Professional and Enterprise</a>, not of Team or Growth. Zendesk published <a href="https://community.zendesk.com/ai-24/recipe-assignment-control-app-for-app-builder-21413" rel="noopener">a recipe for Assignment Control</a>: a text that you paste in. The result has six settings, filled with lists of ID numbers or tags: the groups and agents to hide, and the agents, user tags, organizations and groups they are hidden from. If you name nobody to hide them from, it hides nothing.</p>
+      <ol>
+        <li>Collect the <a href="https://support.zendesk.com/hc/en-us/articles/4408837673114-How-can-I-retrieve-the-group-ID-in-Support" rel="noopener">group IDs</a> and <a href="https://support.zendesk.com/hc/en-us/articles/4408823393306-How-can-I-locate-an-agent-ID-in-Support" rel="noopener">agent IDs</a>.</li>
+        <li>As an admin, open <a href="https://support.zendesk.com/hc/en-us/articles/11141019633050-Creating-publishing-and-managing-apps-through-App-Builder" rel="noopener">Admin Center → Apps and integrations → Apps → App builder</a>, start a conversation and paste the recipe.</li>
+        <li>When you approve the plan, click <strong>Change location</strong> and tick <strong>Include new ticket sidebar</strong>. Without it, new tickets show the full list. You <a href="https://support.zendesk.com/hc/en-us/articles/9034700691866-Using-App-Builder" rel="noopener">cannot change the location later</a>.</li>
+        <li>Publish it for a small test group first, type in the IDs and try it on test tickets. What you change while testing <a href="https://support.zendesk.com/hc/en-us/articles/11141019633050-Creating-publishing-and-managing-apps-through-App-Builder" rel="noopener">changes your real data</a>.</li>
+        <li>Then publish it for every role and group that needs it. Agents without the app see the full list.</li>
+      </ol>
+      <p>Read the replies under the recipe before you plan the time. In 2026 people reported that:</p>
+      <ul>
+        <li>groups were hidden in the sandbox but not in production (4 June);</li>
+        <li>it did not work on new tickets (14 August), which step 3 solves, according to a reply of 3 September;</li>
+        <li>it worked in test mode and broke after publishing (9 October), which is why step 4 comes before step 5.</li>
+      </ul>
+      <p>On 8 October one user shared a longer text that worked for them after many attempts. Another hides every group whose name starts with a prefix, so that there are no IDs to add later.</p>
+      <p>Zendesk does not promise that the recipe keeps working, and it <a href="https://support.zendesk.com/hc/en-us/articles/11140889487386-Troubleshooting-App-Builder" rel="noopener">leaves testing and upkeep to you</a>. An app built in a sandbox <a href="https://support.zendesk.com/hc/en-us/articles/9034700691866-Using-App-Builder" rel="noopener">cannot be moved to production</a>; you build it again there.</p>
+
+      <h2 id="apps">Marketplace apps that hide groups and agents in the assignee field</h2>
+      <p>Public apps work <a href="https://support.zendesk.com/hc/en-us/articles/4409155972378-Managing-your-installed-apps" rel="noopener">on every current plan</a>. We found four that do this job. Prices and installs are from the Marketplace, as of 24 December 2026. We have not tested them.</p>
+      <div class="table-wrap">
+      <table style="min-width: 600px;">
+        <thead><tr><th>App</th><th>Price</th><th>Installs</th><th>What it says it does</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/193364/assignee-mask/" rel="noopener">Assignee Mask</a> (Nicholas Haddad)</td><td>Free</td><td>104</td><td>Hides groups and agents by ID, for everyone or by user, group, organization or tag. Still a beta version. A public directory gives <a href="https://supportapps.org/zendesk/assignee-mask" rel="noopener">April 2019 as its last update</a></td></tr>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/1270197/hidefy/" rel="noopener">Hide.fy</a> (vaide.app)</td><td>$25 per account per month, 14-day trial</td><td>0</td><td>Hides groups, agents, forms, fields and field options, with rules made in a dashboard. New in July 2026</td></tr>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/1021821/brands-flow/" rel="noopener">Brands Flow</a> (vaide.app)</td><td>$25 per account per month, 14-day trial</td><td>2</td><td>Hides groups by the brand of the ticket</td></tr>
+          <tr><td><a href="https://www.zendesk.com/marketplace/apps/support/1196892/assign-to-group/" rel="noopener">Assign to Group</a> (EasyApp)</td><td>$5.99 per account per month, 3-day trial</td><td>0</td><td>Shows groups by agent or role, and asks for required fields before a ticket changes group</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Few accounts use any of them, so try one in a sandbox or with one team first. Some apps sound similar but do not do it. Zendesk's own Ticket Field Manager <a href="https://support.zendesk.com/hc/en-us/articles/4408893441818-Installing-and-using-the-Ticket-Field-Manager-app" rel="noopener">cannot hide the assignee field</a>, and its article still sends you to the old Assignment Control app. <a href="https://www.zendesk.com/marketplace/apps/support/976803/hide-ticket-fields/" rel="noopener">Hide Ticket Fields</a> hides whole fields, not single groups. <a href="https://www.zendesk.com/marketplace/apps/support/1291000/access-controller/" rel="noopener">Access Controller</a> says in its listing that it leaves the assignee choices as they are.</p>
+
+      <h2 id="limits">What no app in the ticket can do</h2>
+      <p>These apps, and the one you build yourself, run <a href="https://developer.zendesk.com/api-reference/apps/apps-support-api/ticket_sidebar/" rel="noopener">next to an open ticket</a> in the browser. So they do not cover:</p>
+      <ul>
+        <li><strong>Bulk edits from a view or a search.</strong> The agent picks the group in Zendesk's own window. A user of the old app <a href="https://community.zendesk.com/ideas/deactivate-groups-4009" rel="noopener">reported the same gap in 2022</a>.</li>
+        <li><strong>The mobile app.</strong> The app framework <a href="https://community.zendesk.com/zendesk-eap-mobile-app-extensibility-121/how-to-upload-and-use-an-external-app-18957" rel="noopener">works only in the web version</a>. In March 2025 Zendesk offered an early access program for private apps on mobile, which is a different technique.</li>
+        <li><strong>The API, triggers, automations and other apps.</strong> They <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/" rel="noopener">write the group into the ticket</a> without opening it.</li>
+      </ul>
+      <p>So treat hiding as guidance, not as security. If a group must never get a ticket by mistake, add <a href="#trigger">the trigger</a>. If agents must not see other teams' tickets, limit <a href="#own-groups">ticket access</a>. An app is worth it for a long list, or for different lists per team, brand or form.</p>
+
+      <h2 id="ours">Our own app is on its way</h2>
+      <p>We have built <a href="../assignment-control/">Assignment Control for Groups &amp; Agents</a> for this job. It is on its way to the Marketplace and not available there yet. You choose groups and agents by name and see a preview. While the old app is still installed, ours shows the names behind its ID lists. Hiding up to three for everyone is free; rules by role, brand or ticket form are in Pro, $29 per month for the whole account. It has the limits above: no bulk edits, no mobile app, no API. It also does not filter the assignees that Zendesk Copilot suggests.</p>
+
+      <h2>Questions</h2>
+      <p><strong>Does Zendesk's Assignment Control app still work?</strong> No. Zendesk says it stopped functioning on 21 October 2026. It has not been available to download since 7 April 2026. You can uninstall it in Admin Center, under Apps and integrations, Apps, Zendesk Support apps.</p>
+      <p><strong>Can I hide a group from the assignee field in Zendesk without an app?</strong> There is no setting for one public group of your choice. Without an app you can limit agents to their own groups, take the members out of an old group, delete it, or correct the assignment with a trigger. On Enterprise, Zendesk also suggests private groups with role restrictions.</p>
+      <p><strong>Can I hide one agent from the assignee list?</strong> Not with a setting. Use an app or App Builder, or change the person to a light agent, because light agents cannot be assigned tickets.</p>
+      <p><strong>Can I deactivate a group in Zendesk?</strong> No. A group is active or deleted. The request has been open in the Zendesk community since May 2022, and Zendesk has given no date.</p>
+      <p><strong>Do these apps also hide groups in bulk edits and in the mobile app?</strong> No. They only work in the open ticket in the browser. A trigger catches those cases after the ticket is saved, and on Enterprise you can take the bulk edit permission away from a role.</p>
+
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Assignment Control for Groups &amp; Agents. The rest of this guide works without it. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Deleted a group? Check what still points to it</h2>
+      <p>Config Guardian finds triggers, views and macros that use groups, fields or forms that no longer exist. The check is free and changes nothing.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../config-guardian/">Config Guardian</a>
+        <a class="btn btn-secondary btn-lg" href="../zendesk-discontinued-apps-2026/">The other discontinued apps</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

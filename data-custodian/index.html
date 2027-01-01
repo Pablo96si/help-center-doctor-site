@@ -31,6 +31,7 @@
         <li><a href="../features/">Features</a></li>
         <li><a href="../pricing/">Pricing</a></li>
         <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
         <li><a href="../compare/">Compare</a></li>
         <li><a href="../support/">Support</a></li>
         <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
@@ -59,9 +60,9 @@
       <h2>What it does</h2>
       <ol>
         <li><strong>Search everything.</strong> Tickets, people and organizations by status, dates (absolute or "older than N days"), tags, priority, channel, requester, assignee, group, organization, brand, satisfaction, custom fields and free text. The count is exact for the whole account because the app uses Zendesk's export endpoint, not the search endpoint that stops at 1,000. Rows load in pages, names are resolved, searches can be saved for you or shared with the account.</li>
-        <li><strong>Export with the columns you choose.</strong> CSV, Excel or JSON; standard fields, custom fields, metrics (first reply and resolution time, replies, reopens), satisfaction. Comments as one row per comment, with or without internal notes. The file is built in your browser and saved by your browser. No API token is involved, so exports keep working after Zendesk removes API tokens on 30 April 2027 (<a href="../zendesk-api-token-removal/">what the removal changes for export scripts</a>).</li>
+        <li><strong>Export with the columns you choose.</strong> CSV, Excel or JSON; standard fields, custom fields, metrics (first reply and resolution time, replies, reopens), satisfaction. Comments as one row per comment, with or without internal notes. The file is built in your browser and saved by your browser. No API token is involved, so exports keep working after Zendesk removes API tokens on 30 April 2027 (<a href="../zendesk-api-token-removal/">what the removal changes for export scripts</a>). All the ways to get tickets out, Zendesk's own included: <a href="../export-zendesk-tickets-with-comments/">how to export Zendesk tickets</a>.</li>
         <li><strong>Change in bulk, with undo.</strong> Status, priority, type, group, assignee, brand, form, tags, custom fields and an internal note. Review the change, see a sample, type the count above 100 tickets, and the app runs batches of 100 through Zendesk's job endpoints with per-ticket results. Previous values are snapshotted so the change can be reverted from the history.</li>
-        <li><strong>Delete, restore, delete permanently.</strong> Typed confirmation every time; the deleted tickets list is inside the app for 30 days.</li>
+        <li><strong>Delete, restore, delete permanently.</strong> Typed confirmation every time; the deleted tickets list is inside the app for 30 days. Zendesk leaves archived tickets out of that list. <a href="../zendesk-bulk-delete-tickets/">Zendesk's own ways to delete in bulk, and what can be undone</a>.</li>
         <li><strong>Redact personal data.</strong> Packs for e-mail addresses, phone numbers, payment cards (Luhn-checked), IBANs (mod-97-checked), national ids for Spain, Ireland, the UK, the US, Germany, France, Italy and Portugal, plus your own patterns and exact strings. Every string is shown masked before it is replaced; attachments can be redacted too.</li>
         <li><strong>One person at a time.</strong> A DSAR pack as a ZIP: printable report, tickets, comments, attachment links and the raw JSON. A forget sequence for erasure requests: redact their data in every ticket, anonymise the profile, delete the user.</li>
         <li><strong>Retention rules.</strong> Criteria plus an action (delete, delete permanently, redact attachments, anonymise) plus guards: skip tickets updated in the last N days, at most N per run. Dry run with counts and a sample, then confirm. Nothing runs unattended.</li>
@@ -77,6 +78,7 @@
         <li><strong>Rate limits respected:</strong> a per-minute budget you control, Zendesk's throttling absorbed rather than surfaced as errors.</li>
         <li><strong>Redaction that does not half-redact:</strong> when two packs overlap (a card-looking run of digits inside an IBAN), the longer value wins, so nothing is left partially visible.</li>
       </ul>
+      <p><strong>Known problem in the current version:</strong> a search for tickets with <em>all</em> of several tags, or with a drop-down ticket field, can also find tickets that do not match. Until the corrected version is in the Marketplace, search by the other conditions or by one tag, and check the list before you change or delete anything.</p>
       <p><img src="../assets/shots/data-custodian/retention.png" alt="A retention rule dry run: how many tickets match, how many would be processed this run, how many the guard skips, how many wait for later, the sample table and the confirmation field" width="1280" height="800" loading="lazy" style="border:1px solid #d8dcde;border-radius:8px;max-width:100%;height:auto"></p>
 
       <h2>Plans</h2>
@@ -127,7 +129,7 @@
 
       <h2>Frequently asked questions</h2>
       <p><strong>Does the app store my tickets anywhere?</strong> No. Search results live in the tab while you look at them; exports are built in memory and handed to your browser as a file. Only evidence events, saved searches, export history and job ledgers are kept, in the browser's local storage, and on Business and up the evidence is also written inside your own Zendesk account.</p>
-      <p><strong>Is redaction reversible?</strong> No, neither in the app nor in Zendesk: redacted text is replaced with ▇ characters and redacted attachments become an empty file, for everyone. That is why the app shows every string before replacing it and asks you to type REDACT.</p>
+      <p><strong>Is redaction reversible?</strong> No, neither in the app nor in Zendesk: redacted text is replaced with ▇ characters and redacted attachments become an empty file, for everyone. That is why the app shows every string before replacing it and asks you to type REDACT. <a href="../zendesk-remove-attachment-from-ticket/">How redaction works in Zendesk, closed tickets included</a>.</p>
       <p><strong>What about attachments in DSAR packs?</strong> The pack lists every attachment with its metadata and a link that works for signed-in agents. The files themselves stay in Zendesk: browsers cannot read them from inside an app without exposing the agent's session, and the pack says so.</p>
       <p><strong>Can agents delete tickets with it?</strong> No. Deleting, redacting, anonymising and retention runs are admin-only by design. Admins can allow agents to search and export, and separately to run bulk changes.</p>
       <p><strong>Do I have to keep the tab open?</strong> While a job runs, yes: the app has no server. A bulk change on 5,000 tickets takes a few minutes at the default rate. If the tab closes, the ledger makes sure no batch is repeated when you run it again.</p>
@@ -140,7 +142,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div>© 2026 Help Center Doctor · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>

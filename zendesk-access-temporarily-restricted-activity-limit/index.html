@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access temporarily restricted in Zendesk: activity limit reached | Help Center Doctor</title>
+<meta name="description" content="Access temporarily restricted in Zendesk is a rate limit (HTTP 429), not a suspension. How long to wait, the likely causes and what an admin can check.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-access-temporarily-restricted-activity-limit/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Access temporarily restricted in Zendesk: activity limit reached">
+<meta property="og:description" content="What the Zendesk activity limit message means, how long to wait, the likely causes in order, and what an agent and an admin can check. Every limit linked to Zendesk's own pages.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-access-temporarily-restricted-activity-limit/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does the activity limit message mean in Zendesk?","acceptedAnswer":{"@type":"Answer","text":"Zendesk refused a request because too many arrived in a short time. In the one case Zendesk has documented, on 13 November 2026, agents saw it with HTTP 429 errors while they updated tickets, and the cause was on Zendesk's side."}},
+{"@type":"Question","name":"How long does the Zendesk activity limit last?","acceptedAnswer":{"@type":"Answer","text":"Zendesk publishes no time for this message. Most of its limits are counted per minute, and the limit on saving one ticket over ten minutes. So test again after one minute, or after ten on the same ticket."}},
+{"@type":"Question","name":"Is my Zendesk user suspended or locked?","acceptedAnswer":{"@type":"Answer","text":"Nothing Zendesk has published links this message to a suspended or locked user. A lockout after wrong passwords appears when you sign in; this message has been reported while saving tickets, with the user already signed in."}},
+{"@type":"Question","name":"Is it the same as the Zendesk API rate limit?","acceptedAnswer":{"@type":"Answer","text":"It is the same kind of error, HTTP 429, but not the same counter. Ticket updates made in the interface do not count toward the account's general API limit. They can still meet other limits, such as 30 updates per ten minutes per user and ticket."}},
+{"@type":"Question","name":"Can an admin raise or turn off the activity limit?","acceptedAnswer":{"@type":"Answer","text":"We found no setting that does it. The High Volume API add-on raises the general API limit and the ticket updates allowed per account. For the limit of 30 updates per ten minutes per user and ticket, Zendesk lists no higher value."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guide · 2 January 2027</span>
+      <h1>Zendesk says “Access temporarily restricted. You've reached your activity limit. Try again later”: what it means and what to do</h1>
+      <p class="lead">“Access temporarily restricted. You've reached your activity limit. Try again later” is a pop-up in Zendesk Support that comes with HTTP error 429: Zendesk refused a request because too many arrived in a short time. It is a rate limit, not a suspension of your user, so copy your unsent text, wait one minute and save again; if you have been saving the same ticket over and over, leave that ticket for ten minutes. If several agents see it at once, the cause is probably an integration or Zendesk itself, not you.</p>
+      <p class="days-left">Test again after one minute, or after ten on the same ticket. Zendesk publishes no official time.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+      <h2>What to do when you've reached your activity limit</h2>
+      <ol>
+        <li><strong>Copy your text before you reload.</strong> Zendesk does not process a request that it answers with 429 (<a href="https://developer.zendesk.com/documentation/api-basics/best-practices/best-practices-for-avoiding-rate-limiting/" rel="noopener">developer documentation</a>), so your reply or change was probably not saved.</li>
+        <li><strong>Wait one minute, then save once.</strong> Every extra click is one more request.</li>
+        <li><strong>Same ticket again and again? Leave it for ten minutes</strong> and work on another. Zendesk allows <a href="https://developer.zendesk.com/api-reference/introduction/rate-limits/" rel="noopener">30 updates per ten minutes per user and ticket</a>. Tag changes count, and so does linking or flagging a help center article from the ticket.</li>
+        <li><strong>Ask a colleague if they see it too.</strong> If several people see it at once, your own clicks are not the cause. Enter your subdomain on <a href="https://status.zendesk.com" rel="noopener">status.zendesk.com</a>.</li>
+        <li><strong>Open the ticket without apps.</strong> Add <code style="white-space:nowrap">?noapps</code> to the end of the ticket's address, as Zendesk's <a href="https://support.zendesk.com/hc/en-us/articles/4408836095514-Troubleshoot-app-issues-in-Zendesk-account" rel="noopener">app troubleshooting page</a> explains. Then try a private window, which leaves out most browser extensions.</li>
+        <li><strong>Write down the time with its time zone, the ticket number and what you were doing.</strong> Your admin and Zendesk will need it.</li>
+      </ol>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. Zendesk's pages linked here are the authority for limits; check them before you change anything.</p>
+      </div>
+
+      <h2>Where “Access temporarily restricted” appears in Zendesk</h2>
+      <p>Zendesk has one public page with this exact message: its report on the <a href="https://support.zendesk.com/hc/en-us/articles/11542882654618-Service-Incident-November-13-2026-Zendesk-Support-Pods-13-and-19-Activity-limit-notifications" rel="noopener">service incident of 13 November 2026</a>. For about 21 minutes, some Zendesk Support customers on pods 13 and 19 got 429 errors and this pop-up <strong>while they were updating tickets</strong>. The cause was inside Zendesk: a planned routing change brought more traffic than one layer could take, and requests went over that layer's own rate limit.</p>
+      <p>So the documented place is the agent interface, at the moment a ticket is saved. On 2 January 2027 we searched the web, Zendesk's help center, developer documentation and community, and the texts that its public sign-in page and help center load. We found nothing that places this message on the sign-in page, in the API or in front of help center visitors. That makes those places unlikely, not impossible. The closest is a <a href="https://community.zendesk.com/support-7/what-is-the-maximum-number-of-tickets-that-can-be-associated-with-a-single-end-user-15234" rel="noopener">community post</a> of March 2024, in which an end user saw similar words about one page. It has no answer from Zendesk.</p>
+      <p><strong>If you are a customer, not an agent,</strong> and a company's help center tells you that you made too many requests, close extra tabs, stop refreshing and wait a minute. If it continues, contact the company by e-mail or phone. Zendesk only provides the software.</p>
+
+      <h2>How long the restriction lasts</h2>
+      <p>Zendesk gives no time for this message. Most of <a href="https://developer.zendesk.com/api-reference/introduction/rate-limits/" rel="noopener">its request limits</a> are counted per minute, and the limit on updating one ticket is counted over ten minutes. A 429 answer from the API has a <code>Retry-After</code> header with the seconds to wait. You may find it in the browser's developer tools, on the Network tab, in the request marked 429.</p>
+      <p>If you still see the pop-up after half an hour, on different tickets, stop waiting and report it. That half hour is our advice, not a Zendesk rule.</p>
+
+      <h2 id="causes">Why it happens: causes, most likely first</h2>
+      <p>Start with one question: who sees it? Only the first cause is confirmed by Zendesk for this message. The others are documented limits that produce the same 429 error, and the order is our own judgement.</p>
+      <h3>Several agents see it at the same time</h3>
+      <ul>
+        <li><strong>A spike or a change on Zendesk's side.</strong> The sign: different people, different tickets, same minutes. A clean status page does not rule it out: in November the first public update came an hour after the errors began. Wait, then report it to Zendesk with the times.</li>
+        <li><strong>An integration, import or clean-up that updates many tickets.</strong> The sign: the pop-ups start with a sync or a bulk job. The limit is <a href="https://developer.zendesk.com/api-reference/introduction/rate-limits/" rel="noopener">100 ticket updates per minute per account</a>; Zendesk does not say whether agents' saves share that count. Slow the job down, send updates in batches or move it out of busy hours.</li>
+        <li><strong>Everyone reaches Zendesk from one address.</strong> The sign: the office sees it, people on other networks do not. Limits go by the <a href="https://support.zendesk.com/hc/en-us/articles/4728116057626-Accessing-Zendesk-with-a-reverse-proxy" rel="noopener">IP address of the request</a>, so a reverse proxy with few addresses reaches them sooner. A VPN may do the same, but no Zendesk page we found says so. Use several exit addresses, and do not change the request headers.</li>
+      </ul>
+      <h3>Only one agent sees it</h3>
+      <ul>
+        <li><strong>Many saves of the same ticket or customer.</strong> Zendesk confirms that <a href="https://support.zendesk.com/hc/en-us/articles/8638126078234-Is-it-possible-to-reach-the-API-rate-limit-when-I-update-tickets-in-the-user-interface" rel="noopener">updates made in the interface</a> can meet these limits. To check, open Conversations → <a href="https://support.zendesk.com/hc/en-us/articles/4408829602970-Viewing-all-events-for-ticket-updates" rel="noopener">Events</a> in the ticket and count your updates in the last ten minutes. For one customer's profile the limit is 5 updates per minute. Wait, then make all the changes in one save.</li>
+        <li><strong>An app, a macro tool or a browser extension that works with your session.</strong> The sign: the pop-ups stop with <code style="white-space:nowrap">?noapps</code> or in a private window. Each Zendesk app has its own limit of 100 requests per minute per user. That extensions count is our inference. Switch the tool off and tell its developer.</li>
+      </ul>
+      <p><strong>Is your account older than July 2019?</strong> <a href="https://support.zendesk.com/hc/en-us/articles/10713517156762-Release-notes-through-2026-05-08" rel="noopener">Zendesk's release notes of May 2026</a> announced that, from 30 July, the limits on ticket updates would also apply to accounts created before July 2019. A tool that never met a limit there can meet one now.</p>
+
+      <h2>What an admin can check and change</h2>
+      <ol>
+        <li><strong>Status.</strong> The <a href="https://support.zendesk.com/hc/en-us/articles/4408824499866-Monitoring-your-account-status-with-the-Zendesk-Status-page" rel="noopener">Zendesk Status page</a> keeps 90 days of history for your subdomain. Incidents name pods; yours is at the bottom of the <a href="https://support.zendesk.com/hc/en-us/articles/4408829092506-What-is-a-Pod" rel="noopener">Admin Center home page</a>.</li>
+        <li><strong>API usage.</strong> Admin Center → Account → Usage → API, on all plans, shows 429 errors and the five busiest callers, so it can reveal a busy integration. It will probably not show the pop-up: data can take up to 72 hours to appear, and <a href="https://support.zendesk.com/hc/en-us/articles/4408836402074-Managing-API-usage-in-your-Zendesk-account" rel="noopener">requests made with a signed-in session</a>, such as those of Zendesk apps, are left out.</li>
+        <li><strong>Apps.</strong> Look for apps installed or updated shortly before the first report. Test with <code style="white-space:nowrap">?noapps=</code> and an installation ID to switch off one app at a time.</li>
+        <li><strong>Integrations.</strong> Ask their owners to respect <code>Retry-After</code>, to stop repeating updates on the same ticket and to use the bulk endpoint, which takes up to 100 tickets per request.</li>
+        <li><strong>Zendesk support.</strong> Open a ticket with the subdomain, the times, the ticket numbers and a <a href="https://support.zendesk.com/hc/en-us/articles/4408828867098-Workflow-Generating-a-HAR-file-for-troubleshooting" rel="noopener">HAR file</a>, a recording of the browser's requests. Zendesk asked for one in November. It can contain cookies and personal data, so record as little as you can.</li>
+      </ol>
+      <p>We found no Admin Center setting that raises this limit for agents. The High Volume API add-on raises the general API limit to 2,500 requests per minute and ticket updates to 300 per minute per account. It needs Suite Growth or Support Professional, or a higher plan, and at least 10 agent seats. Do not buy it for this pop-up unless the usage page shows an integration at its limit.</p>
+
+      <h2 id="similar">Similar Zendesk messages and how they differ</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Message, and who sees it</th><th>What it means</th><th>What to do</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://support.zendesk.com/hc/en-us/articles/9521290820378-Error-Page-view-limit-reached-please-try-again-in-a-minute" rel="noopener">Page view limit reached</a>, for help center readers</td><td>More than 60 requests per minute to view an article, from refreshing or from theme code.</td><td>Wait a minute. If many readers see it, check the theme code.</td></tr>
+          <tr><td>429 Too Many Requests, for integrations and scripts</td><td>The <a href="https://developer.zendesk.com/api-reference/introduction/rate-limits/" rel="noopener">API limit of the plan</a>: 200 requests per minute on Team, 400 on Growth and Professional, 700 on Enterprise, 2,500 on Enterprise Plus. Or the limit of one endpoint.</td><td>Wait the seconds in <code>Retry-After</code>.</td></tr>
+          <tr><td>Lockout after failed sign-in attempts</td><td>Too many wrong passwords. The Recommended level allows <a href="https://support.zendesk.com/hc/en-us/articles/4408822149018-Setting-the-password-security-level" rel="noopener">five attempts, then locks for 10 minutes</a>. Other settings can lock for <a href="https://support.zendesk.com/hc/en-us/articles/11497422955674-How-can-I-unlock-my-account-after-multiple-failed-login-attempts" rel="noopener">up to six hours</a>.</td><td>Stop guessing, wait, then reset the password.</td></tr>
+          <tr><td>CAPTCHA for help center visitors, HTTP 403 for crawlers</td><td><a href="https://support.zendesk.com/hc/en-us/articles/4408839088794-Understanding-how-CAPTCHA-protects-your-account" rel="noopener">Bot protection</a>, not a count of your activity. <a href="https://support.zendesk.com/hc/en-us/articles/4727296353306-Why-are-integrations-blocked-from-accessing-my-help-center" rel="noopener">Blocked crawlers get a 403</a>.</td><td>Pause the ad blocker. Crawlers should use the API.</td></tr>
+          <tr><td>Sign-in fails with the right password</td><td><a href="https://support.zendesk.com/hc/en-us/articles/4408845613338-I-am-unable-to-log-into-my-Support-account-due-to-IP-restrictions" rel="noopener">IP restrictions</a> set by your own admin: you are outside the allowed network.</td><td>Another admin adds the address.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2>Where our apps fit, and where they do not</h2>
+      <p>None of our apps can show, raise or remove this limit. Two of them do bulk work on tickets from your own session, so they add requests: <a href="../proactive-outreach/">Proactive Outreach</a> creates one ticket per customer, and <a href="../data-custodian/">Data Custodian</a> exports, redacts and deletes tickets. Both have a limit per minute that you set, and both slow down when Zendesk asks. If agents see the pop-up while one of them is working, lower that number or run the job outside busy hours.</p>
+
+      <h2>Questions</h2>
+      <p><strong>What does the activity limit message mean in Zendesk?</strong> Zendesk refused a request because too many arrived in a short time. In the one case Zendesk has documented, on 13 November 2026, agents saw it with HTTP 429 errors while they updated tickets, and the cause was on Zendesk's side.</p>
+      <p><strong>How long does the Zendesk activity limit last?</strong> Zendesk publishes no time for this message. Most of its limits are counted per minute, and the limit on saving one ticket over ten minutes. So test again after one minute, or after ten on the same ticket.</p>
+      <p><strong>Is my Zendesk user suspended or locked?</strong> Nothing Zendesk has published links this message to a suspended or locked user. A lockout after wrong passwords appears when you sign in; this message has been reported while saving tickets, with the user already signed in.</p>
+      <p><strong>Is it the same as the Zendesk API rate limit?</strong> It is the same kind of error, HTTP 429, but not the same counter. Ticket updates made in the interface do not count toward the account's general API limit. They can still meet other limits, such as 30 updates per ten minutes per user and ticket.</p>
+      <p><strong>Can an admin raise or turn off the activity limit?</strong> We found no setting that does it. The High Volume API add-on raises the general API limit and the ticket updates allowed per account. For the limit of 30 updates per ten minutes per user and ticket, Zendesk lists no higher value.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Proactive Outreach and Data Custodian, the apps named on this page. The rest of the page applies whatever tools you use. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Bulk work on tickets, at a pace you set</h2>
+      <p>Proactive Outreach and Data Custodian run inside Zendesk Support with your own session and a limit per minute that you control. Each has a free plan; paid plans start with a 14-day trial and are billed by Zendesk.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../proactive-outreach/">Proactive Outreach</a>
+        <a class="btn btn-secondary btn-lg" href="../data-custodian/">Data Custodian</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

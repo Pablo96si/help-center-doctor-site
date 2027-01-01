@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy | Help Center Doctor</title>
-<meta name="description" content="Help Center Doctor privacy policy: what the app reads through the Zendesk API, what it stores in your browser, and why nothing is transmitted to the developer or any third party. Effective 5 September 2026.">
+<meta name="description" content="Privacy policy for all our Zendesk apps and this website: what each app reads, what it writes, what it keeps in your browser or in your Zendesk, and how to delete it. In force from 2 January 2027.">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://helpcenterdoctor.app/privacy/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Privacy policy | Help Center Doctor">
-<meta property="og:description" content="A zero-backend app: what is read, what is stored in your browser, and what is never sent anywhere.">
+<meta property="og:description" content="What each of our Zendesk apps reads, writes and keeps. They run in your browser, and nothing is sent to us.">
 <meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
 <meta property="og:url" content="https://helpcenterdoctor.app/privacy/">
 <meta name="twitter:card" content="summary">
@@ -31,6 +31,7 @@
         <li><a href="../features/">Features</a></li>
         <li><a href="../pricing/">Pricing</a></li>
         <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
         <li><a href="../compare/">Compare</a></li>
         <li><a href="../support/">Support</a></li>
         <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
@@ -44,22 +45,37 @@
     <div class="container">
       <span class="eyebrow">Legal</span>
       <h1>Privacy policy</h1>
-      <p class="lead">Effective 5 September 2026. This policy explains what Help Center Doctor does with data, in plain words. The short version: the app runs in your browser, your help center data stays in Zendesk and in your browser, and nothing is sent to us or to anyone else.</p>
+      <p class="lead">In force from 2 January 2027, for all our Zendesk apps and for this website. The short version: an app runs in your browser, inside Zendesk, with your own permissions. We have no server behind it, so what an app reads is never sent to us.</p>
     </div>
   </section>
 
   <div class="container">
     <article class="prose" style="padding: 40px 0 64px;">
       <ol class="toc">
-        <li><a href="#who">Who we are</a></li>
-        <li><a href="#what">What the app is</a></li>
-        <li><a href="#reads">What the app reads</a></li>
-        <li><a href="#writes">What the app writes</a></li>
-        <li><a href="#stores">What is stored, and where</a></li>
-        <li><a href="#transmits">What is transmitted</a></li>
+        <li><a href="#who">Who we are and what this covers</a></li>
+        <li><a href="#what">What all our apps have in common</a></li>
+        <li><a href="#apps">What each app does</a>
+          <ul>
+            <li><a href="#help-center-doctor">Help Center Doctor</a></li>
+            <li><a href="#link-checker">Help Center Link Checker</a></li>
+            <li><a href="#print-export">Help Center Print &amp; Export</a></li>
+            <li><a href="#find-replace">Help Center Find &amp; Replace</a></li>
+            <li><a href="#article-templates">Help Center Article Templates</a></li>
+            <li><a href="#proactive-outreach">Proactive Outreach</a></li>
+            <li><a href="#data-custodian">Data Custodian</a></li>
+            <li><a href="#ticket-export">Ticket Export</a></li>
+            <li><a href="#ticket-print-pdf">Ticket Print &amp; PDF</a></li>
+            <li><a href="#security-audit">Security Audit &amp; Evidence</a></li>
+            <li><a href="#config-guardian">Config Guardian</a></li>
+            <li><a href="#assignment-control">Assignment Control for Groups &amp; Agents</a></li>
+          </ul>
+        </li>
+        <li><a href="#links">Links and pictures on other websites</a></li>
+        <li><a href="#files">Files on your computer</a></li>
         <li><a href="#not">What we do not do</a></li>
-        <li><a href="#billing">Marketplace and billing</a></li>
-        <li><a href="#support">Support correspondence</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#billing">Billing and installation</a></li>
+        <li><a href="#support">Support mail</a></li>
         <li><a href="#delete">Deleting data</a></li>
         <li><a href="#gdpr">GDPR and your rights</a></li>
         <li><a href="#site">This website and the demo</a></li>
@@ -67,86 +83,187 @@
         <li><a href="#contact">Contact</a></li>
       </ol>
 
-      <h2 id="who">1. Who we are</h2>
-      <p>Help Center Doctor is developed and published by Pablo Simón, an independent software developer based in Ireland ("we", "us"). Contact: <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. Help Center Doctor is not affiliated with or endorsed by Zendesk, Inc.</p>
+      <h2 id="who">1. Who we are and what this covers</h2>
+      <p>The apps and this website are made by Pablo Simón, an independent software developer based in Ireland ("we", "us"). You can write to us at <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. We are not part of Zendesk, Inc., and Zendesk does not endorse our apps.</p>
+      <p>This policy covers the twelve apps in the list above, from the Free plan to the largest one, and this website with its demo.</p>
 
-      <h2 id="what">2. What the app is</h2>
-      <p>Help Center Doctor is an app for Zendesk Support, installed from the Zendesk Marketplace. It runs entirely in the browser of the person who opens it, inside Zendesk. It has no server component. It reads and writes help center content through the Zendesk API using that person's own Zendesk session and permissions, exactly as the Zendesk interface itself does.</p>
+      <h2 id="what">2. What all our apps have in common</h2>
+      <p>You install an app from the Zendesk Marketplace. It runs in the browser of the person who opens it, inside Zendesk, with that person's own permissions: it cannot see or change more than Zendesk lets that person see or change. No server of ours takes part.</p>
 
-      <h2 id="reads">3. What the app reads</h2>
-      <p>When you run a scan, the app requests the following from your Zendesk account through the Zendesk API, using your session:</p>
+      <h3 id="reads">What every app reads when it opens</h3>
+      <p>The name of your Zendesk account (its subdomain), your Zendesk plan, your plan of the app, and your own Zendesk profile, such as your name, e-mail address, role, groups and language. What else an app reads is in <a href="#apps">section 3</a>.</p>
+
+      <h3 id="writes">When an app writes to Zendesk</h3>
+      <p>Only after somebody in your team does something in the app that asks for it. What each app can write is in <a href="#apps">section 3</a>. An app that nobody has open does nothing.</p>
+
+      <h3 id="stores">Where data is kept</h3>
       <ul>
-        <li>Help center articles: title, body, labels, publication status, promotion, comment setting, vote counts, creation, edit and update dates, section, author id, user segment and permission group ids.</li>
-        <li>Translations of those articles: title, body, status, outdated flag, dates.</li>
-        <li>Sections and categories: names, ids, structure.</li>
-        <li>The names of article authors (looked up from their Zendesk user id), so the app can show who wrote an article.</li>
-        <li>User segments, permission groups and brands, where your role can read them, so the app can list and change them.</li>
-        <li>Your own user record (name, role, language) and the account subdomain, so the app can show who is signed in, apply read-only mode and store data per account.</li>
-        <li>The name of your Marketplace plan, provided by Zendesk to the app, to apply plan limits.</li>
-      </ul>
-      <p>The app reads only what it needs to run the checks and the actions you ask for. It does not read tickets, end users, organisations or any other Zendesk data.</p>
-
-      <h2 id="writes">4. What the app writes</h2>
-      <p>The app changes your help center only when you explicitly confirm a change in the apply dialog (a fix, a find and replace, a bulk action, a link redirection, an archive, an undo or a snapshot restore), or when you click "New article" on a template, which creates a draft. Before the first write of a change set, a snapshot file of the affected articles is saved to your computer. Nothing is written in the background.</p>
-
-      <h2 id="stores">5. What is stored, and where</h2>
-      <p>The app stores data in your browser's local storage (IndexedDB), in a database named after your Zendesk subdomain. This data never leaves your browser:</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Store</th><th scope="col">Contents</th><th scope="col">Why</th></tr></thead>
-          <tbody>
-            <tr><td>Scan cache</td><td>The working copy of your scanned articles, translations, sections and categories, including article bodies, and the findings</td><td>So every screen is fast and re-scans read only changed articles</td></tr>
-            <tr><td>Link cache</td><td>External URLs found in your articles and the result of their last check</td><td>So re-checks do not repeat requests for 7 days</td></tr>
-            <tr><td>Settings</td><td>Thresholds, retired domains, skip list, disabled rules, language, safety options, document look options and an optional logo you upload</td><td>Your preferences</td></tr>
-            <tr><td>Templates</td><td>Article templates and snippets you create or customise</td><td>Your templates</td></tr>
-            <tr><td>Activity log</td><td>A log of scans, checks, changes and exports with counts and error messages</td><td>So you can see what happened and undo</td></tr>
-            <tr><td>Hidden findings</td><td>Ids of findings you chose to hide</td><td>So they stay hidden across scans</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>In addition, files the app generates for you (snapshots, documents, settings and template exports) are saved by your browser to your downloads folder. They are your files; we have no access to them. The undo history is kept in memory only and disappears when you close the app.</p>
-      <p>Browser storage is per browser and per computer. Another admin, or you on another device, will have a separate cache.</p>
-
-      <h2 id="transmits">6. What is transmitted</h2>
-      <ul>
-        <li><strong>To Zendesk:</strong> the API requests described above, sent from your browser to your own Zendesk account, as with any Zendesk feature. Zendesk's own privacy policy and your agreement with Zendesk govern that data.</li>
-        <li><strong>To websites you link to:</strong> when you run the external link check, the app asks Zendesk's request proxy to fetch each external URL found in your articles, so it can tell whether the page still exists. The destination site receives a request for that URL from Zendesk's proxy. No article content, no personal data and nothing else is sent with it. You can exclude hosts from checking in Settings or not run the check at all.</li>
-        <li><strong>To us:</strong> nothing. The app has no server, no telemetry, no error reporting and no update check. We cannot see your help center, your findings, your settings or whether you use the app.</li>
-        <li><strong>To anyone else:</strong> nothing. No analytics providers, no advertising networks, no AI services, no third-party content delivery networks. The app ships all its code inside the Zendesk app package; the only script it loads from outside the package is the Zendesk App Framework SDK, served by Zendesk itself.</li>
+        <li><strong>In your browser.</strong> Each app keeps its settings and working data in the storage of the browser (IndexedDB), apart from the other apps and apart for each Zendesk account. It stays on that computer, without an end date, until you clear it. People who share a browser also share this data. Most apps keep an activity list there, with the last few hundred things done in the app. Every app also keeps a small note about each person who uses it there, so that it does not keep asking for a review: when they started, how often the app did its work for them, and what they answered.</li>
+        <li><strong>In the settings of the app, inside Zendesk.</strong> Some apps have settings that the whole account shares. Zendesk stores them together with the installation of the app, with the name of the administrator who saved them last and the date. Only administrators can change them. Agents can read them through Zendesk's API, so do not write anything confidential there. The app keeps a copy of them in the browser.</li>
+        <li><strong>In records inside your Zendesk.</strong> Data Custodian, Security Audit &amp; Evidence and Config Guardian can keep records in custom objects of your own account. They do so only after an administrator switches it on.</li>
+        <li><strong>In files</strong> that you save on your computer: see <a href="#files">section 5</a>.</li>
       </ul>
 
-      <h2 id="not">7. What we do not do</h2>
+      <h3 id="transmits">What leaves Zendesk and your browser</h3>
+      <p>Nothing is sent to us: no contents, no statistics of use, no error reports. The apps talk to your own Zendesk account. The only other addresses they ever ask for are those of links and pictures in your own articles, messages and tickets: see <a href="#links">section 4</a>. All the code of an app comes in the app itself, except the App Framework of Zendesk, which Zendesk serves.</p>
+
+      <h2 id="apps">3. What each app does</h2>
+      <p>For each app: what it reads, what it can write in your Zendesk, what it keeps and where, and what the button <strong>Clear local data</strong> in the settings of the app removes.</p>
+
+      <h3 id="help-center-doctor">Help Center Doctor</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>Your help center: brands, languages, categories, sections, and the articles with their translations (title, text, labels, status, dates, votes and settings). Also the names and roles of the people who wrote them, user segments, permission groups and content tags. No tickets and no customers.</dd>
+        <dt>Writes</dt><dd>The changes to articles that you confirm, and a draft article when you create one from a template. Before it changes articles it saves a copy of them on your computer.</dd>
+        <dt>In the browser</dt><dd>The last scan, with the text of the articles and the names and roles of their authors. The results of the link check. Your settings (with company name, footer and logo, if you add them), your templates, the findings you hid and the activity list.</dd>
+        <dt>Clear local data</dt><dd>Removes all of this. If you also scanned the help center of another brand, the scan and the link results of that brand stay: see <a href="#delete">section 10</a>.</dd>
+      </dl>
+
+      <h3 id="link-checker">Help Center Link Checker</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>The same as Help Center Doctor.</dd>
+        <dt>Writes</dt><dd>Nothing.</dd>
+        <dt>In the browser</dt><dd>The last scan, with the text of the articles and the names and roles of their authors, the results of the link check, your settings and the activity list.</dd>
+        <dt>Clear local data</dt><dd>The same as in Help Center Doctor, also for other brands.</dd>
+      </dl>
+
+      <h3 id="print-export">Help Center Print &amp; Export</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>The same as Help Center Doctor.</dd>
+        <dt>Writes</dt><dd>Nothing.</dd>
+        <dt>In the browser</dt><dd>A copy of your help center, with the text of the articles and the names and roles of their authors. Your selection, the last 50 exports (titles, languages, format, options and file name), your profiles and settings (with company name, footer and logo, if you add them) and the activity list.</dd>
+        <dt>Clear local data</dt><dd>Removes all of this.</dd>
+      </dl>
+
+      <h3 id="find-replace">Help Center Find &amp; Replace</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>The same as Help Center Doctor.</dd>
+        <dt>Writes</dt><dd>The title or the text of the translations that you confirm in the preview. Undo writes the earlier text back. Before a replacement it saves the earlier texts in a file on your computer, unless you switch that off.</dd>
+        <dt>In the browser</dt><dd>A copy of your help center, with the text of the articles and the names and roles of their authors. Your replacements, with the words you searched and the earlier text that Undo needs. Your saved searches, your settings and the activity list.</dd>
+        <dt>Clear local data</dt><dd>Removes all of this, also what Undo needs.</dd>
+      </dl>
+
+      <h3 id="article-templates">Help Center Article Templates</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>How your help center is organised: languages, categories, sections, permission groups and user segments. It does not read your articles.</dd>
+        <dt>Writes</dt><dd>The draft articles and draft translations that you create, and the shared library when an administrator changes it.</dd>
+        <dt>In the browser</dt><dd>Your own templates, the structure of your help center, the last 200 drafts you created (title, language, section, template and address), your settings and the activity list.</dd>
+        <dt>In Zendesk</dt><dd>The shared library of templates.</dd>
+        <dt>Clear local data</dt><dd>Removes what is in the browser. The shared library and your articles stay.</dd>
+      </dl>
+
+      <h3 id="proactive-outreach">Proactive Outreach</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>When it opens: your agents and administrators with their Zendesk profiles, groups, brands, ticket forms, ticket, user and organization fields, support addresses, macros, languages, and how many tickets it created this month. When you choose recipients: people with their name, e-mail address, tags, organization and custom fields, organizations, the tickets of a view or a search, or a CSV file of yours. When you set up the delivery: your active triggers. When you look for replies: the comments of the tickets of that campaign.</dd>
+        <dt>Writes</dt><dd>What you ask for: one ticket for each recipient, a test ticket to yourself, two triggers, a view for a campaign, and a tag for people who do not want these messages. Zendesk then sends the e-mails, and creates a user for an address it did not know.</dd>
+        <dt>In the browser</dt><dd>Your campaigns with their recipients (name, e-mail address, tags, organization, fields and the columns of your CSV file), who was left out and what was delivered. Your draft, the profiles of your agents, the structure of your account, your settings and the activity list.</dd>
+        <dt>In Zendesk</dt><dd>The shared library: allowed groups, opt-out tags, audiences, templates, and the list of campaigns with their figures and the name of the person who created them.</dd>
+        <dt>Clear local data</dt><dd>Removes what is in the browser. Tickets, triggers, views, tags and the shared library stay in Zendesk.</dd>
+      </dl>
+
+      <h3 id="data-custodian">Data Custodian (also called GDPR Data Custodian)</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>When it opens: your agents and administrators with their Zendesk profiles, groups, brands, ticket forms, fields, statuses and languages, and on Business and above whether your account can keep evidence records. When you search, open a record or export: tickets with their comments, metrics and attachments, people with their profile, e-mail addresses and phone numbers, organizations, and deleted tickets.</dd>
+        <dt>Writes</dt><dd>What you confirm: changes to tickets, deleting, restoring and permanently deleting them, removing text and attachments from comments, and anonymising or deleting people. An administrator can also save the shared settings and switch on evidence records.</dd>
+        <dt>In the browser</dt><dd>Your settings and searches, and the history of exports, with who made them and when. Evidence of what was done: who did it (name and e-mail address), when, with which criteria and on which tickets or people, up to 5,000 entries. The last 50 bulk changes with the earlier values, for undo. The scan of attachments, with ticket numbers, subjects, file names and sizes. The profiles of your agents, the structure of your account, the number of rows exported this month and the activity list.</dd>
+        <dt>In Zendesk</dt><dd>The shared settings: who may do what, redaction rules, shared searches and retention rules. On Business and above, if an administrator switches it on, the evidence records.</dd>
+        <dt>Clear local data</dt><dd>Removes what is in the browser, except the number of rows exported this month. The shared settings and the evidence records stay in Zendesk.</dd>
+      </dl>
+
+      <h3 id="ticket-export">Ticket Export (on the Marketplace: Export Tickets to CSV, Excel, JSON)</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>When it opens: your agents and administrators with their Zendesk profiles, groups, brands, ticket forms, fields, statuses and languages. When you choose to export a view: the list of your views. When you search, load a view or export: the tickets with their metrics, their comments if you ask for them, and the people and organizations on them. You can also search people and organizations.</dd>
+        <dt>Writes</dt><dd>Only the searches that an administrator shares with the team. It cannot change or delete a ticket, a person or an organization.</dd>
+        <dt>In the browser</dt><dd>Your settings and searches, the history of exports (who made each file and when, its name, the number of rows, what was missing in it, and the search and the columns behind it), the profiles of your agents, the structure of your account and the number of rows exported this month. No tickets, no comments and no activity list.</dd>
+        <dt>In Zendesk</dt><dd>The shared searches.</dd>
+        <dt>Clear local data</dt><dd>Removes what is in the browser, except the number of rows exported this month, because that limit belongs to the plan. The shared searches stay in Zendesk.</dd>
+      </dl>
+
+      <h3 id="ticket-print-pdf">Ticket Print &amp; PDF</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>When it opens: your agents and administrators with their Zendesk profiles, groups, brands, ticket forms, ticket fields and views. In the panel beside a ticket, it reads that ticket with its comments as soon as the panel opens. Otherwise it reads the tickets that you choose, with their comments, metrics, the names of their attachments, and the people and organizations on them.</dd>
+        <dt>Writes</dt><dd>Nothing in your tickets. An administrator can save the shared settings.</dd>
+        <dt>In the browser</dt><dd>The history of documents: who made them, when, from which tickets or search, the options and the file names. On the plans that include it, the evidence list, with the name and e-mail address of the person and the ticket numbers, up to 5,000 entries. Your presets with company name, footer and logo, your settings, the last search, the profiles of your agents, the structure of your account and the activity list. The tickets and comments themselves are not kept.</dd>
+        <dt>In Zendesk</dt><dd>Whether agents may include internal notes, and the shared presets.</dd>
+        <dt>Clear local data</dt><dd>Removes what is in the browser. The shared settings stay in Zendesk.</dd>
+      </dl>
+
+      <h3 id="security-audit">Security Audit &amp; Evidence</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>When an administrator runs an audit: the security and account settings. Administrators and agents, with name, e-mail address, role, last sign-in and two-factor sign-in. Roles, groups, installed apps, webhooks, targets, triggers, automations, deletion schedules, sandboxes, support addresses, brands and the permissions of the help center. The list of API tokens and OAuth access, with names, dates and rights, never the token itself. Recent entries of the audit log and the open sessions, of which it keeps only counts and dates. On opening, it only checks whether your account can keep evidence records.</dd>
+        <dt>Writes</dt><dd>It changes none of the things it checks. An administrator can save the findings that are accepted and, on Business, switch on evidence records.</dd>
+        <dt>In the browser</dt><dd>Copies of the audits with the facts above, also the names and e-mail addresses of administrators and agents. The list of events: what was done, when and by whom. Your settings and the activity list.</dd>
+        <dt>In Zendesk</dt><dd>The accepted findings, with the reason, the name and the date. On Business, if an administrator switches it on, the evidence records with the audits.</dd>
+        <dt>Clear local data</dt><dd>Removes what is in the browser. What is in Zendesk stays.</dd>
+      </dl>
+
+      <h3 id="config-guardian">Config Guardian</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>When an administrator takes a snapshot or compares: triggers, automations, macros, views, ticket, user and organization fields, ticket forms, groups, statuses, dynamic content, SLA policies, schedules, brands, webhooks, targets and support addresses, and how often the rules are used. On opening, it only checks what your Zendesk plan offers and which snapshots your account keeps. No tickets and no customers.</dd>
+        <dt>Writes</dt><dd>A restore that you confirm after a simulation, and always after a copy of how things are at that moment. An administrator can also save the shared settings and, on Pro and Business, keep the snapshots in your account.</dd>
+        <dt>In the browser</dt><dd>Snapshots, with the name of the person who took them and all that your rules contain, such as the text of a macro. The last restores, your settings and the activity list.</dd>
+        <dt>In Zendesk</dt><dd>The shared settings. On Pro and Business, if an administrator switches it on, the snapshots, and on Business also the log of restores.</dd>
+        <dt>Clear local data</dt><dd>Removes what is in the browser. What is in Zendesk stays, until you delete it with the separate button for it in the settings of the app.</dd>
+      </dl>
+
+      <h3 id="assignment-control">Assignment Control for Groups &amp; Agents</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>In every ticket that an agent opens: who is signed in (name, role, groups, tags, organizations and language), the assignee, the brand, the ticket form and the choices of the assignee field. When somebody opens the list of what is hidden, the names of the agents in it. When a rule shows only certain agents, whether those agents can still get tickets. It reads neither the messages nor who sent them. In the page for administrators: groups, agents and administrators (name, e-mail address, role, tags, organizations and groups), custom roles, the names of the organizations that you search or that are in your rules, brands, ticket forms, active triggers, numbers of unsolved tickets, and the list of installed apps with the settings of Zendesk's old Assignment Control.</dd>
+        <dt>Writes</dt><dd>The rules, when an administrator saves them. Tickets that are open at that moment then get a signal that says only when the rules were saved. It changes no tickets, groups or agents.</dd>
+        <dt>In the browser</dt><dd>Changes that you have not saved yet, your language and small notes, such as a hint you closed. Each browser tab also keeps, until you close the tab, a copy of the rules, without the names of the people who changed them, and of your plan, and which of the agents in the rules can no longer get tickets.</dd>
+        <dt>In Zendesk</dt><dd>The rules, with the name of the administrator who saved them and the date. On Pro also the last 20 changes, with the names of groups and agents. Agents can read all this through Zendesk's API, and the app can show them the names of hidden groups and agents.</dd>
+        <dt>Clear local data</dt><dd>Removes what is in the browser. Another open tab keeps its copy of the rules until you close it. The rules stay in Zendesk.</dd>
+      </dl>
+
+      <h2 id="links">4. Links and pictures on other websites</h2>
+      <p>Articles, messages and tickets can contain links and pictures that are on other websites. Those websites get a request in three cases:</p>
       <ul>
-        <li>We do not collect, store, copy, index or archive your help center data on any system of ours.</li>
-        <li>We do not sell, share or disclose data to third parties, because we do not have it.</li>
-        <li>We do not use your data to train or improve any AI model or for any purpose other than running the app in your browser.</li>
-        <li>We do not set cookies or use analytics in the app or on this website.</li>
-        <li>We do not offer bulk export or scraping of help center content. Documents are built for reading your own articles, up to 200 at a time, on your computer.</li>
+        <li><strong>The link check</strong> of Help Center Doctor and Help Center Link Checker. The app asks Zendesk's request service to open every external link and picture of your articles, to see if it still works. The other website gets a request for that address from Zendesk, not from your computer, and the app sends nothing else with it. The check starts by itself after a scan. You can switch that off on the Scan screen, and leave out websites in Settings.</li>
+        <li><strong>Pictures inside a file.</strong> When Help Center Doctor or Help Center Print &amp; Export puts the pictures of your articles into a document, your browser fetches each one from its address, without cookies.</li>
+        <li><strong>Pictures on screen and on paper.</strong> When an app shows or prints an article, a message or a ticket, your browser loads the pictures in it from their addresses.</li>
+      </ul>
+      <p>In the last two cases the website where the picture is sees what it sees of any visitor, such as the IP address. The app adds no texts and no names.</p>
+
+      <h2 id="files">5. Files on your computer</h2>
+      <p>Exports, documents, reports, packages and copies are built in your browser and saved on your computer, usually in the downloads folder. We cannot see them. They can contain personal data of your customers and colleagues, so look after them like any other file of your organization, and delete them when you no longer need them.</p>
+
+      <h2 id="not">6. What we do not do</h2>
+      <ul>
+        <li>We do not collect, copy or look at the data in your Zendesk.</li>
+        <li>We do not sell or share your data.</li>
+        <li>We do not pass it to AI services or use it to train models.</li>
+        <li>We do not put advertising, analytics or cookies in the apps or on this website.</li>
       </ul>
 
-      <h2 id="billing">8. Marketplace and billing</h2>
-      <p>Installation, subscription and payment are handled by Zendesk and its payment processor, Stripe, under their own terms and privacy policies. We do not receive or store card details. For paid plans, our Stripe account shows the subscription status and the Zendesk subdomain it belongs to, which we use only to provide support and to account for the subscription. Zendesk also shows us the subdomains that installed the app.</p>
+      <h2 id="analytics">7. Analytics</h2>
+      <p>The apps and this website have no analytics. Our pages on the Zendesk Marketplace are part of Zendesk's website. There, Zendesk lets developers use Google Analytics to analyse how many visitors view the page of their app, and we do so. Google measures those visits with its own cookies, under the cookie choices that you make on Zendesk's website. Nothing of this happens inside the apps.</p>
 
-      <h2 id="support">9. Support correspondence</h2>
-      <p>If you email us, we keep the correspondence (your email address, name and what you wrote) for as long as needed to help you and to keep a record of the request, and delete it on request. Please do not send passwords, API tokens or personal data of your customers; we will ask you to remove them.</p>
+      <h2 id="billing">8. Billing and installation</h2>
+      <p>You choose a paid plan in the Zendesk Marketplace. Zendesk collects the payment for us with Stripe, and both handle your data under their own privacy policies. We never see the full number of your card.</p>
+      <p>In our Stripe account we see, for each subscription, the Zendesk subdomain, the plan, its state and its payments, the contact and billing details that were given for the payment, such as the e-mail address, and the type, the last four digits and the expiry date of the card. Zendesk also shows us the subdomains that installed an app. We use this to answer questions, to handle refunds and to keep our accounts. We keep the records of payments for as long as the law asks us to.</p>
+
+      <h2 id="support">9. Support mail</h2>
+      <p>If you write to us, we keep your message, your name and your e-mail address for as long as we need them to help you and to remember what was said, and we delete them when you ask. The company that runs our mailbox stores the messages for us. Please do not send passwords, API tokens or personal data of your customers. If we receive them by mistake, we delete them.</p>
 
       <h2 id="delete">10. Deleting data</h2>
       <ul>
-        <li>In the app: Settings, Data and privacy, <strong>Clear local data</strong> removes everything the app stored in that browser for that Zendesk account.</li>
-        <li>Uninstalling the app from Admin Center stops all activity. Browser storage remains until you clear local data in the app first, or clear site data for your Zendesk subdomain in your browser.</li>
-        <li>Files in your downloads folder (snapshots, documents, exports) are deleted by you like any other file.</li>
-        <li>Support correspondence: email us and we will delete it.</li>
+        <li><strong>In the browser.</strong> Open the app, go to Settings and choose <strong>Clear local data</strong>. It works for that app, in that browser, for the Zendesk account you are in. If you used the app in other browsers too, do it there as well.</li>
+        <li><strong>If the app is already uninstalled,</strong> or if you scanned other brands with Help Center Doctor or Help Center Link Checker, go to the settings of your browser and delete the data of the websites whose address ends in <code>apps.zdusercontent.com</code>. Zendesk serves its apps from there, so this also removes what other Zendesk apps keep in that browser.</li>
+        <li><strong>In Zendesk.</strong> When you uninstall an app, its installation is removed from Zendesk, and with it the settings that were stored there. If you want to keep them, export them or write them down first. What was made in your Zendesk with an app stays until you delete it: articles, tickets, tags, triggers, views and the records in custom objects.</li>
+        <li><strong>Files</strong> on your computer are deleted like any other file.</li>
+        <li><strong>What we have.</strong> Write to us and we delete our correspondence with you. Records of payments stay for as long as the law asks.</li>
       </ul>
 
       <h2 id="gdpr">11. GDPR and your rights</h2>
-      <p>Because your help center data is processed in your browser and in your Zendesk account, under your control, and never reaches our systems, we do not act as a controller or processor of that data. Your agreement with Zendesk covers its processing. The only personal data we hold is support correspondence, which we process on the basis of our legitimate interest in answering your request (Article 6(1)(f) GDPR). You may ask us to access, correct or delete it, or object to its processing, by writing to the address below. You also have the right to lodge a complaint with the Data Protection Commission in Ireland or your local supervisory authority.</p>
-      <p>Data is not transferred outside the European Economic Area by us. Zendesk and Stripe describe their own transfers in their policies.</p>
+      <p>What an app reads stays in your Zendesk, in your browser and in your files. Your organization decides what happens to it, and your agreement with Zendesk covers it. Because it never reaches us, we are neither controller nor processor of that data.</p>
+      <p>The personal data that we hold ourselves is our support mail and what Stripe and Zendesk show us about subscriptions and installations. We use it because we have a legitimate interest in answering you and in knowing who uses our apps (Article 6(1)(f) GDPR), to give you what you pay for (Article 6(1)(b)) and to keep the accounts that the law asks for (Article 6(1)(c)). Zendesk, Stripe and the company that runs our mailbox can process it outside the European Economic Area, as they describe in their own policies.</p>
+      <p>You can ask us for a copy of your data, and ask us to correct it, to delete it, to limit its use or to stop using it. Write to the address below. You can also complain to the Data Protection Commission in Ireland or to the authority of your own country.</p>
 
       <h2 id="site">12. This website and the demo</h2>
-      <p>This website is static: no cookies, no analytics, no forms. Our hosting provider may keep standard server logs (IP address, time, requested page) for security, under its own policy. The live demo runs the app on generated sample data in your browser; it does not connect to any Zendesk account and stores its demo state in your browser only. The free <a href="../zendesk-help-center-checker/">help center checker</a> also runs in your browser: it requests the public Help Center API of the address you enter directly from your browser, without cookies, and neither the address nor the results are sent to us or stored.</p>
+      <p>This website is made of plain pages, without cookies and without analytics. It is hosted on GitHub Pages, and GitHub records the IP address of visitors for security, as it <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">explains in its documentation</a>.</p>
+      <p>The demo runs an app with made-up data in your browser. It does not connect to any Zendesk account, and what you do in it stays in your browser. The free <a href="../zendesk-help-center-checker/">help center checker</a> also runs in your browser: it asks the public Help Center API of the address you type, directly and without cookies. Neither the address nor the results are sent to us or kept.</p>
 
       <h2 id="changes">13. Changes to this policy</h2>
-      <p>If the app ever changes what it reads, stores or transmits, we will update this policy, change the effective date at the top, and describe the change in the <a href="../changelog/">changelog</a> and on the Marketplace listing before the new version is released.</p>
+      <p>This policy replaces the one of 5 September 2026, which only described Help Center Doctor. If an app starts to read, keep or send something that is not in this page, we change the page and its date before that version of the app is released, and say so in the <a href="../changelog/">changelog</a>.</p>
 
       <h2 id="contact">14. Contact</h2>
       <p>Pablo Simón, Ireland. <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. This policy is governed by the laws of Ireland.</p>
@@ -159,7 +276,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
-        <p>Keep your help center healthy from inside Zendesk. Nothing leaves your account.</p>
+        <p>Apps for Zendesk that run in your browser. Nothing is sent to us.</p>
         <p>Built and supported by Pablo Simón, Ireland.</p>
       </div>
       <div>
@@ -178,6 +295,7 @@
         <h2 class="footer-h">Help</h2>
         <ul>
           <li><a href="../docs/">Documentation</a></li>
+          <li><a href="../guides/">Guides</a></li>
           <li><a href="../docs/faq/">FAQ</a></li>
           <li><a href="../docs/troubleshooting/">Troubleshooting</a></li>
           <li><a href="../support/">Support</a></li>
@@ -192,8 +310,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Pablo Simón. Help Center Doctor is an independent app and is not affiliated with or endorsed by Zendesk, Inc. Zendesk is a trademark of Zendesk, Inc.</p>
-      <p>Version 1.1.0 · <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a></p>
+      <p>© 2027 Pablo Simón. Our apps are independent and are not affiliated with or endorsed by Zendesk, Inc. Zendesk is a trademark of Zendesk, Inc.</p>
+      <p><a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a></p>
     </div>
   </div>
 </footer>

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zendesk incremental export API: what stops by 19 January 2027 | Help Center Doctor</title>
+<meta name="description" content="Third-party apps and BI connectors lose the Zendesk incremental export API by 19 January 2027. Who is affected, how to check, and how to get 60 more days.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-incremental-export-api-19-january-2027/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zendesk incremental export API: what stops by 19 January 2027">
+<meta property="og:description" content="For admins: which endpoints close, how to find the apps and connectors that use them, what you can lose after the vendor migrates, and how to request the 60-day extension.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-incremental-export-api-19-january-2027/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"When does Zendesk close the incremental export API to third-party apps?","acceptedAnswer":{"@type":"Answer","text":"The rollout started on 2 December 2026, with a pause from 17 December 2026 to 4 January 2027. Zendesk wants to finish on 19 January 2027. Account admins can request 60 more days for a vendor."}},
+{"@type":"Question","name":"Do my own scripts stop working?","acceptedAnswer":{"@type":"Answer","text":"No. Zendesk says that customers can keep using the incremental APIs for internal use. If your script signs in with an API token, move it to OAuth before 30 April 2027, because API tokens end that day."}},
+{"@type":"Question","name":"How do I know if my BI connector is affected?","acceptedAnswer":{"@type":"Answer","text":"Open Admin Center, Account, Usage, API, filter by the connector and look for endpoints with the word incremental. Then ask the vendor when it will stop using them and whether archived tickets will still be copied."}},
+{"@type":"Question","name":"How do I request the 60-day extension?","acceptedAnswer":{"@type":"Answer","text":"An account admin goes to Admin Center, Apps and integrations, APIs, API Configuration, selects the vendor in the drop-down list and saves the request. Zendesk does not say from which day the 60 days count."}},
+{"@type":"Question","name":"What replaces the incremental ticket export for third-party apps?","acceptedAnswer":{"@type":"Answer","text":"Zendesk suggests the normal list of tickets, which leaves out archived tickets. The search export endpoint returns them and is not on the list of endpoints that close, but the vendor should ask Zendesk whether it stays open to third parties."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guide · 2 January 2027</span>
+      <h1>The Zendesk incremental export API closes to third-party apps by 19 January 2027</h1>
+      <p class="lead">Third-party apps, BI connectors and sync tools are losing the Zendesk incremental export API, and Zendesk aims to finish the change on 19 January 2027. Scripts that your own company runs on its own account keep working. Below: how to find the tools that depend on it, what data can go missing, what to ask the vendor, and how to request 60 more days.</p>
+      <p class="days-left">Zendesk paused the change until 4 January 2027 and wants to finish on 19 January. Ask your vendors now.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+<h2 id="dates">What is changing in the incremental export API, and when</h2>
+      <p>The incremental endpoints return everything that changed since a given moment, up to <a href="https://developer.zendesk.com/api-reference/ticketing/ticket-management/incremental_exports/" rel="noopener">1,000 records per request</a>. That is why many tools use them to copy a whole account every night. Zendesk's reason for closing them to other companies is security. If someone steals a vendor's credentials, these endpoints let them copy a lot of data very fast.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td>22 September 2026</td><td>Zendesk announces the change</td></tr>
+          <tr><td>November 2026</td><td>Account admins can start to request a 60-day extension for a vendor</td></tr>
+          <tr><td>2 December 2026</td><td>The rollout starts, in phases</td></tr>
+          <tr><td>17 December 2026 to 4 January 2027</td><td>The rollout is paused</td></tr>
+          <tr><td>19 January 2027</td><td>Zendesk's target date to complete it</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Source: <a href="https://support.zendesk.com/hc/en-us/articles/11275429993498-Announcing-end-of-availability-of-Incremental-APIs-for-third-party-developers" rel="noopener">Zendesk's announcement</a>, last edited on 25 November 2026. The change is not in Zendesk's list of <a href="https://support.zendesk.com/hc/en-us/articles/4408843026714-What-is-being-removed-updated-December-2026" rel="noopener">what is being removed</a>, so it is easy to miss. The <a href="../zendesk-api-token-removal/">end of API tokens on 30 April 2027</a> is a separate change, and that one does affect your own scripts.</p>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. Zendesk's pages linked here are the authority for dates and limits; check them before you plan.</p>
+      </div>
+
+      <h2 id="affected">Who is affected</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>What you use</th><th>Affected?</th></tr></thead>
+        <tbody>
+          <tr><td>A script or report that your own company wrote and runs on its own account</td><td>No. Zendesk <a href="https://developer.zendesk.com/documentation/api-basics/working-with-data/using-the-incremental-export-api/" rel="noopener">says</a> that direct customer accounts keep full access</td></tr>
+          <tr><td>A Marketplace app</td><td>Yes, if it calls one of the <a href="#endpoints">endpoints below</a></td></tr>
+          <tr><td>A BI connector, data warehouse sync, backup tool or CRM sync from a vendor</td><td>Same rule, even if it is not on the Marketplace</td></tr>
+          <tr><td>A flow you built yourself in another company's automation tool</td><td>It can be. Read <a href="#vendors">what Okta says</a> about the flows of its customers</td></tr>
+          <tr><td>An integration that an agency or partner built or runs for you</td><td>Zendesk's <a href="https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/incremental-third-party/" rel="noopener">developer guide</a> includes integrations operated by a partner or that act on behalf of a customer. If in doubt, ask Zendesk Customer Support</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Zendesk has not published how it tells a vendor from a customer. Airbyte's developers wrote in <a href="https://github.com/airbytehq/airbyte/pull/90865" rel="noopener">a public pull request</a> that Zendesk support told them two things: it recognises them by their OAuth client, and blocked requests get error 403.</p>
+
+      <h2 id="endpoints">Which endpoints close</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>Endpoint that closes</th><th>What Zendesk suggests instead</th></tr></thead>
+        <tbody>
+          <tr><td>Tickets</td><td><code>/api/v2/incremental/tickets</code> and <code>…/tickets/cursor</code></td><td><code>/api/v2/tickets</code></td></tr>
+          <tr><td>Ticket events, with comments</td><td><code>/api/v2/incremental/ticket_events</code></td><td><code>/api/v2/ticket_audits</code></td></tr>
+          <tr><td>Ticket metric events</td><td><code>/api/v2/incremental/ticket_metric_events</code></td><td><code>/api/v2/tickets?include=metric_events</code></td></tr>
+          <tr><td>Users</td><td><code>/api/v2/incremental/users</code> and <code>…/users/cursor</code></td><td><code>/api/v2/users</code></td></tr>
+          <tr><td>Organizations</td><td><code>/api/v2/incremental/organizations</code></td><td><code>/api/v2/organizations</code></td></tr>
+          <tr><td>Skills-based routing</td><td><code>/api/v2/incremental/routing/…</code></td><td>The skills-based routing API</td></tr>
+          <tr><td>Custom objects</td><td><code>/api/v2/incremental/custom_objects</code></td><td><code>/api/v2/custom_objects</code></td></tr>
+          <tr><td>Help center articles</td><td><code>/api/v2/help_center/incremental/articles</code></td><td><code>/api/v2/help_center/articles</code></td></tr>
+          <tr><td>Chats</td><td><code>/api/v2/chat/incremental/chats</code> and <code>/api/v2/incremental/chats</code></td><td><code>/api/v2/chat/chats</code></td></tr>
+          <tr><td>Calls and call legs</td><td><code>/api/v2/channels/voice/stats/incremental/calls</code> and <code>…/legs</code></td><td>Nothing</td></tr>
+          <tr><td>Chat agent timeline, conversions, agent and department events</td><td><code>/api/v2/chat/incremental/…</code></td><td>Nothing</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Zendesk's announcement has the full list, with the count and sample variants.</p>
+
+      <h2 id="missing">What can go missing even if the vendor migrates in time</h2>
+      <ul>
+        <li><strong>Old tickets.</strong> Zendesk <a href="../zendesk-ticket-archiving/">archives tickets</a> about 120 days after they close. Its <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/#list-tickets" rel="noopener">reference for the ticket list</a> says that archived tickets are left out, and that to get every ticket you should use the incremental export. That is the one that closes. The list of ticket audits <a href="https://support.zendesk.com/hc/en-us/articles/4408887617050-About-ticket-archiving" rel="noopener">leaves them out too</a>. The <a href="https://developer.zendesk.com/api-reference/ticketing/ticket-management/search/#export-search-results" rel="noopener">search export endpoint</a> does return them and is not on the closing list, so ask your vendor about it by name. One doubt remains: Zendesk also writes that <a href="https://developer.zendesk.com/documentation/api-basics/working-with-data/using-the-incremental-export-api/" rel="noopener">"bulk export APIs"</a> are restricted for third parties, and does not say whether it means this one.</li>
+        <li><strong>Deletions.</strong> The incremental export <a href="https://developer.zendesk.com/documentation/api-basics/working-with-data/using-the-incremental-export-api/#excluding-deleted-tickets" rel="noopener">marks deleted tickets as deleted</a>. A list just stops showing them, so a copy outside Zendesk can keep tickets, and personal data, that you have already erased.</li>
+        <li><strong>Calls and chat activity.</strong> There is no replacement for the last two rows of the table.</li>
+      </ul>
+      <p>So if last year's ticket count drops in a report this winter, the tool may only have stopped copying archived tickets.</p>
+
+      <h2 id="check">How to tell if an app uses the incremental export API</h2>
+      <ol>
+        <li><strong>Open the API usage dashboard:</strong> Admin Center → Account → Usage → API. <a href="https://support.zendesk.com/hc/en-us/articles/4408836402074-Managing-API-usage-in-your-Zendesk-account" rel="noopener">Every Suite and Support plan has it</a>, except accounts with more than 2,500 requests per minute. It covers up to 90 days and can take 72 hours to show new activity. Besides admins, custom roles that can manage APIs see it.</li>
+        <li><strong>Look at the endpoints</strong> and search for the word <code>incremental</code>. The tables only show the five busiest callers and endpoints, so filter by caller to see one tool at a time.</li>
+        <li><strong>Read the caller's name.</strong> A Marketplace app appears with its own name. A private OAuth client appears as the admin who created its token, and an API token as its user.</li>
+        <li><strong>Test the apps that run inside Zendesk.</strong> The dashboard leaves out requests made with the agent's session. Open the app, press F12, choose the Network tab, filter by <code>incremental</code> and run a sync, a report or an export. If nothing appears, that function does not use it.</li>
+        <li><strong>Look for signs since 2 December:</strong> syncs that fail with error 403, tables that stopped growing, totals that fell for old months.</li>
+      </ol>
+
+      <h2 id="vendors">What some connector vendors have published</h2>
+      <p>Checked on 2 January 2027. It does not mean that a tool will stop, only whom to ask first.</p>
+      <ul>
+        <li><strong>Zoho Analytics:</strong> since <a href="https://help.zoho.com/portal/en/community/topic/important-changes-to-the-zendesk-integration-in-zoho-analytics" rel="noopener">7 December 2026</a> it no longer imports archived or deleted tickets. The first sync after that date also removes the ones already in your workspace, so old totals fall.</li>
+        <li><strong>Okta Workflows:</strong> a flow with a Custom API Action card that calls an address with <code>/incremental/</code> <a href="https://support.okta.com/help/s/article/okta-workflows-third-party-zendesk-incremental-apis-deprecation" rel="noopener">will return an error</a>, also if you built the flow yourself. Okta says that its ready-made Zendesk cards are not affected.</li>
+        <li><strong>Estuary:</strong> new connections <a href="https://github.com/estuary/connectors/blob/main/source-zendesk-support-native/CHANGELOG.md" rel="noopener">use list endpoints since 2 December</a>, without archived tickets, and it is <a href="https://github.com/estuary/connectors/issues/5357" rel="noopener">moving the older ones</a>. Calls end when Zendesk closes them.</li>
+        <li><strong>Airbyte:</strong> it changed its <a href="https://github.com/airbytehq/airbyte/pull/90874" rel="noopener">Chat connector</a> in November. On 18 December it <a href="https://github.com/airbytehq/airbyte/pull/90865" rel="noopener">closed the same change for tickets</a> without applying it, saying that it is not needed at this time. Its <a href="https://docs.airbyte.com/integrations/sources/zendesk-support" rel="noopener">documentation</a> still names the incremental export for tickets.</li>
+        <li><strong>Fivetran:</strong> its <a href="https://fivetran.com/docs/connectors/applications/zendesk/troubleshooting/sync-tickets-incrementally" rel="noopener">help page</a> still describes the incremental export for tickets. Its <a href="https://fivetran.com/docs/connectors/applications/zendesk/changelog" rel="noopener">release notes</a> do not mention the change.</li>
+        <li><strong>Amazon AppFlow:</strong> Zendesk's <a href="https://support.zendesk.com/hc/en-us/articles/4408828305306-Setting-up-Amazon-AppFlow-with-Zendesk" rel="noopener">setup article</a> says that every run uses the incremental export. We found no notice about the change.</li>
+      </ul>
+
+      <h2 id="extension">How to request the 60-day extension</h2>
+      <p>The request comes from your account, not from the vendor:</p>
+      <ol>
+        <li>As an admin, go to Admin Center → Apps &amp; integrations → APIs → API Configuration.</li>
+        <li>Select the vendor or vendors in the drop-down list.</li>
+        <li>Save the request.</li>
+      </ol>
+      <p>Zendesk does not say when the 60 days start or how long it takes to answer. Counted from 19 January, they would end on 20 March 2027. Airbyte's developers describe it as a single extension per integration, so use it to finish the change, not to avoid it.</p>
+
+      <h2 id="ask">What to ask the vendor</h2>
+      <ol>
+        <li>Does your product call any Zendesk endpoint with <code>incremental</code> in its address? Which ones?</li>
+        <li>On what date does the version without them arrive, and do we have to reconnect or sync everything again?</li>
+        <li>Will we still get tickets that closed more than 120 days ago? What happens to the ones already copied?</li>
+        <li>How will you find out that a ticket was deleted?</li>
+        <li>What happens to calls, call legs and chat events?</li>
+        <li>Will the sync be slower, or use more of our API limit?</li>
+        <li>Do you need the 60-day extension, and under what name do you appear in the list?</li>
+      </ol>
+
+      <h2 id="this-week">What to do this week</h2>
+      <ol>
+        <li>List everything that reads Zendesk from outside: BI, data warehouse, backup, quality, workforce and CRM tools.</li>
+        <li>Send the vendors of the ones that use an incremental endpoint the questions above. If one has no date before 19 January, request the extension now.</li>
+        <li>Save the history while the tool still works, or <a href="../export-zendesk-tickets-with-comments/">export it from Zendesk</a>. The account export includes archived tickets.</li>
+        <li>Write down the number of tickets per month in your main report and compare it after the change.</li>
+        <li>Do not lend a vendor your API token or your own OAuth client as a way around it. <a href="https://support.zendesk.com/hc/en-us/articles/9590471542170-Developer-update-Enhanced-security-guidelines-for-third-party-apps-integrations-and-bots" rel="noopener">Zendesk does not allow it</a>.</li>
+      </ol>
+
+      <h2 id="developers">If you maintain the integration</h2>
+      <ul>
+        <li>Zendesk's <a href="https://developer.zendesk.com/documentation/marketplace/building-a-marketplace-app/incremental-third-party/" rel="noopener">migration guide</a> warns that its alternatives are not one-to-one and lists what to test.</li>
+        <li>For all the tickets, use search export: 1,000 per page at most (Zendesk recommends 100), 100 requests per minute per account, and a cursor that expires after an hour. It sorts by creation date, so split large jobs by dates. Airbyte <a href="https://docs.airbyte.com/integrations/sources/zendesk-support" rel="noopener">warns</a> that it can show an old status and miss changes made by automations. Ask Zendesk first whether it stays open to you.</li>
+        <li>For deletions, <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/#list-deleted-tickets" rel="noopener"><code>/api/v2/deleted_tickets</code></a> covers the last 30 days, without archived tickets.</li>
+        <li>If it is your own company's script, keep the incremental export. The limit is <a href="https://developer.zendesk.com/api-reference/ticketing/ticket-management/incremental_exports/" rel="noopener">10 requests per minute</a>, or <a href="https://developer.zendesk.com/api-reference/introduction/rate-limits/" rel="noopener">30 with the High Volume API add-on</a>.</li>
+      </ul>
+
+      <h2 id="our-apps">Do our apps use it?</h2>
+      <p>No. None of the apps on this site calls an endpoint on that list. <a href="../data-custodian/">Data Custodian</a> and <a href="../ticket-print-pdf/">Ticket Print &amp; PDF</a> work inside Zendesk with the session of the person who opens them, and read tickets through search, lists and the comments of each ticket. They do not replace a BI connector, because they never sync on their own. For a one-time copy, Data Custodian exports tickets with comments to CSV, Excel or JSON, archived tickets included. Its free plan exports 500 rows a month.</p>
+
+      <h2>Questions</h2>
+      <p><strong>When does Zendesk close the incremental export API to third-party apps?</strong> The rollout started on 2 December 2026, with a pause from 17 December 2026 to 4 January 2027. Zendesk wants to finish on 19 January 2027. Account admins can request 60 more days for a vendor.</p>
+      <p><strong>Do my own scripts stop working?</strong> No. Zendesk says that customers can keep using the incremental APIs for internal use. If your script signs in with an API token, move it to OAuth before 30 April 2027, because API tokens end that day.</p>
+      <p><strong>How do I know if my BI connector is affected?</strong> Open Admin Center, Account, Usage, API, filter by the connector and look for endpoints with the word incremental. Then ask the vendor when it will stop using them and whether archived tickets will still be copied.</p>
+      <p><strong>How do I request the 60-day extension?</strong> An account admin goes to Admin Center, Apps and integrations, APIs, API Configuration, selects the vendor in the drop-down list and saves the request. Zendesk does not say from which day the 60 days count.</p>
+      <p><strong>What replaces the incremental ticket export for third-party apps?</strong> Zendesk suggests the normal list of tickets, which leaves out archived tickets. The search export endpoint returns them and is not on the list of endpoints that close, but the vendor should ask Zendesk whether it stays open to third parties.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian and Ticket Print &amp; PDF. The rest of this guide applies whatever tools you use. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Keep a copy of your ticket history</h2>
+      <p>Data Custodian exports tickets with their comments, and Ticket Print &amp; PDF turns them into documents, without the incremental API. Each has a free plan; paid plans start with a 14-day trial and are billed by Zendesk.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../data-custodian/">Data Custodian</a>
+        <a class="btn btn-secondary btn-lg" href="../ticket-print-pdf/">Ticket Print &amp; PDF</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

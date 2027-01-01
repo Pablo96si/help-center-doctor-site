@@ -31,6 +31,7 @@
         <li><a href="../features/">Features</a></li>
         <li><a href="../pricing/">Pricing</a></li>
         <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
         <li><a href="../compare/">Compare</a></li>
         <li><a href="../support/">Support</a></li>
         <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
@@ -67,6 +68,7 @@
         <li><strong>For legal holds and archives.</strong> On Business every ticket file carries its SHA-256 hash in <code>index.csv</code> and <code>manifest.json</code>, runs of up to 5,000 tickets are split into ZIP files of 500 with a run manifest, and every generated document leaves an evidence record (who, when, criteria, ticket ids, files, hash) exportable as CSV.</li>
         <li><strong>History and presets.</strong> Every document is listed with a Repeat button that reads the same tickets again with the same options. Option presets can be saved in the browser (Pro) or shared with every agent of the account (Business).</li>
       </ol>
+      <p><strong>Known problem in the current version:</strong> a search for tickets with <em>all</em> of several tags, or with a drop-down ticket field, can also find tickets that do not match. Until the corrected version is in the Marketplace, search by the other conditions or by one tag, or paste the ticket numbers.</p>
       <p><img src="../assets/shots/ticket-print-pdf/view.png" alt="Tickets read from a view in Ticket Print & PDF: the view picker, the count, the progress and a table with id, subject, status, comments and attachments per ticket" width="1280" height="800" loading="lazy" style="border:1px solid #d8dcde;border-radius:8px;max-width:100%;height:auto"></p>
 
       <h2>What is in the document</h2>
@@ -106,19 +108,19 @@
 
       <h2>Compared with native printing and with per-agent apps</h2>
       <table>
-        <thead><tr><th></th><th>Ticket Print &amp; PDF</th><th>Agent Workspace print (browser)</th><th>Print Ticket History (retired)</th><th>Per-agent PDF apps</th></tr></thead>
+        <thead><tr><th></th><th>Ticket Print &amp; PDF</th><th>Zendesk's Print ticket</th><th>Print Ticket History (retired)</th><th>Per-agent PDF apps</th></tr></thead>
         <tbody>
           <tr><td>Pricing</td><td>Per account, from $0</td><td>Included</td><td>Free, stopped 21 October 2026</td><td>About $1 per agent per month, or vendor-hosted</td></tr>
           <tr><td>Batches (a view, a search, a list of ids)</td><td>✓ up to 5,000 per run</td><td>—</td><td>—</td><td>Some, per ticket in most</td></tr>
-          <tr><td>Internal notes marked</td><td>✓ (admins decide for agents)</td><td>Depends on what is on screen</td><td>✓</td><td>Varies</td></tr>
-          <tr><td>Attachments listed with links</td><td>✓</td><td>—</td><td>—</td><td>Varies</td></tr>
+          <tr><td>Internal notes marked</td><td>✓ (admins decide for agents)</td><td>Optional, with a checkbox</td><td>✓</td><td>Varies</td></tr>
+          <tr><td>Attachments listed with links</td><td>✓</td><td>Zendesk does not say</td><td>—</td><td>Varies</td></tr>
           <tr><td>Word, HTML, ZIP, CSV index</td><td>✓</td><td>—</td><td>—</td><td>Mostly PDF only</td></tr>
           <tr><td>Cover, contents, logo, footer</td><td>✓ (Pro)</td><td>—</td><td>—</td><td>Some</td></tr>
           <tr><td>Hash manifest and evidence</td><td>✓ (Business)</td><td>—</td><td>—</td><td>—</td></tr>
           <tr><td>Where your data goes</td><td>Stays in your Zendesk account and the agent's browser</td><td>Stays in Zendesk</td><td>Stayed in Zendesk</td><td>Vendor servers for some</td></tr>
         </tbody>
       </table>
-      <p>Competitor details are from public listings and Zendesk's documentation in September 2026 and may change; check their pages before deciding. <a href="../print-ticket-history-alternatives/">The longer guide on what to use now that Print Ticket History has stopped.</a></p>
+      <p>Competitor details are from public listings and Zendesk's documentation in September 2026 (Zendesk's own print option: 2 January 2027) and may change; check their pages before deciding. <a href="../print-ticket-history-alternatives/">The longer guide on what to use now that Print Ticket History has stopped.</a></p>
 
       <h2>Privacy</h2>
       <p>The app has no server. It reads tickets, comments, attachment metadata, users, organizations, groups, brands, forms, ticket fields and views through the Zendesk API with the signed-in agent's session, only when you ask, and never writes to tickets. Documents are built in memory and printed or saved by your browser. Attachments are linked, not embedded: a browser cannot read them from inside an app without exposing the agent's session, so every document lists them with name, type, size and a link that works for signed-in agents. History, evidence, presets and settings live in the browser's local storage and can be cleared from Settings; the agent permission and the shared presets live in the app's own installation setting inside your account. Nothing is sent to the developer or to any third party; there are no analytics, cookies or AI services. The same <a href="../privacy/">privacy policy</a> and <a href="../terms/">terms</a> as Help Center Doctor apply.</p>
@@ -137,8 +139,8 @@
       <p><strong>Can agents print internal notes?</strong> Admins always can. For agents there is one switch in Settings, shared with the whole account through the app installation: on by default, off if your policy says so. When it is off, agents get the public conversation only and the option is greyed out for them.</p>
       <p><strong>How many tickets at once?</strong> One on Free, 500 per document on Pro, 5,000 per run on Business (HTML, Word and ZIP are split into files of 500; Print / PDF handles up to 500 in one window). Reading 5,000 tickets with their conversations takes a few minutes at Zendesk's normal rate; the tab has to stay open.</p>
       <p><strong>What is the hash manifest for?</strong> Legal holds and archives: <code>manifest.json</code> names every file with its SHA-256 and <code>index.csv</code> repeats it per ticket, so anyone can verify later that a file has not changed since it was generated. Business only.</p>
-      <p><strong>Does it replace Print Ticket History?</strong> Yes for what that app did (one ticket, the conversation, print), and it adds what it never had: batches, Word and ZIP, attachment links, cover and contents, a hash manifest. <a href="../print-ticket-history-alternatives/">The migration guide.</a></p>
-      <p><strong>Can I archive tickets before deleting them to free up storage?</strong> Yes: a document keeps the whole conversation, the internal notes and the list of attachments. The attachment files are not embedded, and their links stop working once the attachment or the ticket is deleted, so download the files you must keep first. <a href="../zendesk-storage-limit/">The storage clean-up checklist</a> covers the order, starting with Zendesk's own deletion schedules.</p>
+      <p><strong>Does it replace Print Ticket History?</strong> Yes for what that app did (one ticket, the conversation, print), and it adds what it never had: batches, Word and ZIP, attachment links, cover and contents, a hash manifest. <a href="../print-ticket-history-alternatives/">The migration guide.</a> Zendesk switched off <a href="../zendesk-discontinued-apps-2026/">six more apps on the same day</a>.</p>
+      <p><strong>Can I archive tickets before deleting them to free up storage?</strong> Yes: a document keeps the whole conversation, the internal notes and the list of attachments. The attachment files are not embedded, and their links stop working once the attachment or the ticket is deleted, so download the files you must keep first. <a href="../zendesk-storage-limit/">The storage clean-up checklist</a> covers the order, starting with Zendesk's own deletion schedules. If you need a spreadsheet and not documents, see <a href="../export-zendesk-tickets-with-comments/">how to export tickets to Excel or CSV</a>.</p>
       <p><strong>Also from the same developer:</strong> <a href="../data-custodian/">Data Custodian</a> searches, exports, changes, deletes and redacts tickets with evidence; <a href="../proactive-outreach/">Proactive Outreach</a> creates one proactive ticket per customer; <a href="../">Help Center Doctor</a> finds and fixes broken links, missing images, stale content and structure problems; <a href="../print-export/">Help Center Print &amp; Export</a> turns articles into PDF, Word, HTML, Markdown, ZIP and CSV.</p>
       <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
     </div>
@@ -147,7 +149,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div>© 2026 Help Center Doctor · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>

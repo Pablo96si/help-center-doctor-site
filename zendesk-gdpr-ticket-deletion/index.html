@@ -30,6 +30,7 @@
         <li><a href="../features/">Features</a></li>
         <li><a href="../pricing/">Pricing</a></li>
         <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
         <li><a href="../compare/">Compare</a></li>
         <li><a href="../support/">Support</a></li>
         <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
@@ -41,7 +42,7 @@
 <main id="main">
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">How-to · updated September 2026</span>
+      <span class="eyebrow">How-to · updated 2 January 2027</span>
       <h1>Deleting Zendesk tickets for GDPR retention, with a dry run and evidence</h1>
       <p class="lead">Retention is easy to state ("closed tickets are deleted after two years") and easy to get wrong in practice: a query that also catches tickets reopened last week, a deletion nobody can prove happened, or a deletion that should have been a redaction. This is the procedure we built <a href="../data-custodian/">Data Custodian</a> around; it also works by hand.</p>
     </div>
@@ -60,18 +61,19 @@
 
       <h2>4. Soft delete first</h2>
       <p>Zendesk keeps deleted tickets for 30 days in the deleted tickets list, restorable by an admin. Delete, wait a week, listen for complaints, then delete permanently. Data Custodian shows the list inside the app with restore and permanent delete, both with typed confirmation.</p>
+      <p><strong>Archived tickets are the exception,</strong> and most retention rules catch them: Zendesk archives a ticket about 120 days after it closes. A deleted archived ticket <a href="https://support.zendesk.com/hc/en-us/articles/4408835089050-Viewing-and-recovering-deleted-tickets" rel="noopener">does not go to the deleted tickets list</a>, in Zendesk or in our app. For 30 days it can only come back through the API, and only if you have its id. So save the list of ids before every run. The details are in <a href="../zendesk-ticket-archiving/#delete">how to delete archived tickets</a>.</p>
 
       <h2>5. Redact where deletion is too much</h2>
-      <p>Some tickets have to stay (warranty, disputes, tax) but the personal data in them does not. Redact instead: e-mail addresses, phone numbers, card numbers, IBANs, national ids, and attachments. The app's redaction packs check card numbers with Luhn and IBANs with mod 97 so a random number is not touched, preview every string masked before replacing it, and keep the longest match when two packs overlap so nothing is left half-visible.</p>
+      <p>Some tickets have to stay (warranty, disputes, tax) but the personal data in them does not. Redact instead: e-mail addresses, phone numbers, card numbers, IBANs, national ids, and <a href="../zendesk-remove-attachment-from-ticket/">attachments</a>. The app's redaction packs check card numbers with Luhn and IBANs with mod 97 so a random number is not touched, preview every string masked before replacing it, and keep the longest match when two packs overlap so nothing is left half-visible. One limit: the app uses Zendesk's older redaction endpoints, which <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_comments/#redact-string-in-comment" rel="noopener">refuse closed tickets</a>. Redact those in the ticket itself, where Zendesk allows it for tickets that came in by email, web form or API.</p>
 
       <h2>6. Keep evidence</h2>
       <p>For every run: who, when, the query, the guard, the cap, how many were deleted, how many failed and why, and the ids. Data Custodian records this automatically as an event, exportable as CSV or a printable report, and on Business and up also as records of a custom object inside your account so it survives the admin's browser.</p>
 
       <h2>Doing it with Zendesk alone</h2>
       <ul>
-        <li>Views can bulk-delete 100 tickets at a time from the agent interface; no dry run, no evidence beyond the audit log on Enterprise.</li>
+        <li>Views can <a href="../zendesk-bulk-delete-tickets/">bulk-delete 100 tickets at a time</a> from the agent interface, but not closed ones; no dry run, no evidence beyond the audit log on Enterprise.</li>
         <li>Deletion schedules (a policy that runs on its own) are included in every Zendesk plan, with one active schedule of each kind; the Advanced Data Privacy and Protection add-on, priced per agent, allows several active schedules, more conditions and redaction inside the ticket. <a href="../zendesk-storage-limit/">How the schedules work</a> · <a href="../zendesk-adpp-alternative/">the add-on compared</a>.</li>
-        <li>The API: <code>DELETE /api/v2/tickets/destroy_many.json?ids=…</code> in batches of 100 as background jobs, then <code>DELETE /api/v2/deleted_tickets/destroy_many.json</code> for permanent deletion, <code>PUT /api/v2/tickets/{t}/comments/{c}/redact.json</code> with the exact string for redaction. Works, needs code, a token, a ledger so a crashed script does not repeat batches, and your own evidence file.</li>
+        <li>The API: <code>DELETE /api/v2/tickets/destroy_many.json?ids=…</code> in batches of 100 as background jobs, then <code>DELETE /api/v2/deleted_tickets/destroy_many.json</code> for permanent deletion, <code>PUT /api/v2/tickets/{t}/comments/{c}/redact.json</code> with the exact string for redaction (closed tickets need <code>PUT /api/v2/comment_redactions/{c}</code>). Works, needs code, a token, a ledger so a crashed script does not repeat batches, and your own evidence file.</li>
       </ul>
 
       <h2>Doing it with Data Custodian</h2>
@@ -91,7 +93,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div>© 2026 Help Center Doctor · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>

@@ -40,6 +40,7 @@
         <li><a href="../features/">Features</a></li>
         <li><a href="../pricing/">Pricing</a></li>
         <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
         <li><a href="../compare/">Compare</a></li>
         <li><a href="../support/">Support</a></li>
         <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
@@ -51,7 +52,7 @@
 <main id="main">
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Guide · updated 5 December 2026</span>
+      <span class="eyebrow">Guide · updated 2 January 2027</span>
       <h1>Zendesk help center themes move to Templating API v4: dates, what breaks and a post-upgrade check</h1>
       <p class="lead">Every Zendesk help center theme is built on a version of the Templating API: the Curlybars templates, CSS, JavaScript and manifest that render your help center. Zendesk is removing versions 1, 2 and 3. If your custom theme still uses one of them, you can upgrade it yourself or let Zendesk upgrade it automatically, and Zendesk's developer documentation warns that after the automatic upgrade custom styling and functionality may be affected. This guide covers the dates, how to see your version, what v4 changes, and a check of both the theme and the articles after the switch.</p>
       <p class="days-left">Remaining old themes are upgraded to v4 automatically on 31 July 2027.</p>
@@ -66,7 +67,7 @@
         <thead><tr><th>Date</th><th>What happens</th><th>Source</th></tr></thead>
         <tbody>
           <tr><td>14 September 2026</td><td>New accounts can no longer import v1, v2 or v3 themes.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Zendesk announcement</a></td></tr>
-          <tr><td>25 November 2026 or January 2027</td><td>An upgrade tool in ZCLI, Zendesk's command line interface, for developers. The announcement gives both dates. On 5 December 2026 Zendesk's <a href="https://developer.zendesk.com/api-reference/help_center/help-center-templates/theme-migration/" rel="noopener">ZCLI documentation</a> describes <code>zcli themes:migrate</code> as an early beta that upgrades v1 and v2 themes to v3, with support for v4 still to come; on a v3 or v4 theme it returns an error.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Zendesk announcement</a>, <a href="https://developer.zendesk.com/api-reference/help_center/help-center-templates/theme-migration/" rel="noopener">ZCLI guide</a></td></tr>
+          <tr><td>January 2027</td><td>An upgrade tool in ZCLI, Zendesk's command line interface, for developers. On 2 January 2027 Zendesk's <a href="https://developer.zendesk.com/api-reference/help_center/help-center-templates/theme-migration/" rel="noopener">ZCLI documentation</a> still describes <code>zcli themes:migrate</code> as an early beta that upgrades v1 and v2 themes to v3, with support for v4 still to come; on a v3 or v4 theme it returns an error.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Zendesk announcement</a>, <a href="https://developer.zendesk.com/api-reference/help_center/help-center-templates/theme-migration/" rel="noopener">ZCLI guide</a></td></tr>
           <tr><td>1 March 2027</td><td>An upgrade tool inside the product, which Zendesk describes as a few clicks plus a manual QA check. From this date importing v1, v2 and v3 themes is blocked for all accounts.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Zendesk announcement</a></td></tr>
           <tr><td>31 July 2027</td><td>All remaining legacy themes are upgraded to v4 automatically, and v1, v2 and v3 are removed. Zendesk's developer changelog and its upgrade pages give 3 August 2027 for the same step; plan for the earlier date.</td><td><a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Zendesk announcement</a>, <a href="https://developer.zendesk.com/api-reference/changelog/changelog/" rel="noopener">developer changelog</a></td></tr>
         </tbody>
@@ -147,7 +148,7 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <div>© 2026 Help Center Doctor · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
   </div>
 </footer>
 <script src="../assets/site.js"></script>

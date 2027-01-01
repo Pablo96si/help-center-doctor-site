@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to remove an attachment from a Zendesk ticket (even closed) | Help Center Doctor</title>
+<meta name="description" content="How to remove an attachment from a Zendesk ticket: the redaction steps, who can do it, closed and archived tickets, bulk deletion, and what stays behind.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-remove-attachment-from-ticket/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to remove an attachment from a Zendesk ticket, open, closed or archived">
+<meta property="og:description" content="Redact one file or several, in open, closed and archived tickets, in side conversations and through the API. Who can do it, what stays visible and what Zendesk records. Checked against Zendesk's own pages.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-remove-attachment-from-ticket/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Can I remove an attachment from a closed Zendesk ticket?","acceptedAnswer":{"@type":"Answer","text":"Yes, if the ticket came in by email, web form or API: open it in the Agent Workspace and redact the file as usual. Closed live chat tickets cannot be redacted, but an attachment deletion schedule can remove their files once they are archived."}},
+{"@type":"Question","name":"Can a redacted attachment be recovered?","acceptedAnswer":{"@type":"Answer","text":"No. Zendesk says redaction cannot be reversed, and the same goes for files removed by a deletion schedule. Download a copy first if you may need it."}},
+{"@type":"Question","name":"Does redacting an attachment remove it from the customer's email?","acceptedAnswer":{"@type":"Answer","text":"No. Redaction removes the file from Zendesk only. An email that was already delivered keeps its copy, and so do apps such as WhatsApp or Messenger."}},
+{"@type":"Question","name":"Can I delete Zendesk attachments in bulk?","acceptedAnswer":{"@type":"Answer","text":"Yes, on archived tickets. An attachment deletion schedule is included in every plan and deletes up to 24,000 files per account per day. In the ticket itself you redact one message at a time."}},
+{"@type":"Question","name":"Does removing attachments free up Zendesk storage?","acceptedAnswer":{"@type":"Answer","text":"Yes. Files that you remove stop counting towards file storage. The storage dashboard can take up to 24 hours to show the change."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guide · 2 January 2027</span>
+      <h1>How to remove an attachment from a Zendesk ticket, open, closed or archived</h1>
+      <p class="lead">To remove an attachment from a Zendesk ticket, open the ticket, hover over the message that holds the file, choose <strong>Mark text for redaction</strong> in its options menu, select the file, click <strong>Mark for redaction</strong> and then <strong>Redact</strong>. The file is deleted for good, the rest of the message stays, and it also works on closed and archived tickets that came in by email, web form or API. For thousands of old files, Zendesk includes a deletion schedule in every plan.</p>
+      <p class="days-left">Redaction cannot be undone. Save a copy first if you may need the file.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+      <h2 id="which-way">Which way to remove an attachment from a Zendesk ticket</h2>
+      <p>All of these are built into Zendesk. The sources are its articles on <a href="https://support.zendesk.com/hc/en-us/articles/4408846470170-Redacting-ticket-content" rel="noopener">redacting ticket content</a> and <a href="https://support.zendesk.com/hc/en-us/articles/9783945525658-Creating-attachment-deletion-schedules" rel="noopener">attachment deletion schedules</a>.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Where the file is</th><th>Way to remove it</th><th>What to know</th></tr></thead>
+        <tbody>
+          <tr><td>A ticket that is not closed yet</td><td><a href="#steps">Redact it in the ticket</a> or <a href="#api">through the API</a></td><td>One message at a time, up to 75 files</td></tr>
+          <tr><td>A closed or archived ticket from email, web form or API</td><td>The same steps, or the <a href="#api">comment redaction endpoint</a></td><td>The older API endpoint refuses closed tickets</td></tr>
+          <tr><td>A closed or archived messaging ticket</td><td>Try it in the ticket, or use a <a href="#schedule">deletion schedule</a> once it is archived</td><td>Zendesk's pages <a href="#closed">contradict each other</a> on redaction here</td></tr>
+          <tr><td>A closed live chat ticket, or an SMS</td><td>A deletion schedule, once it is archived</td><td>Redaction does not support them</td></tr>
+          <tr><td>A side conversation</td><td><a href="#side-conversations">Redact it there</a>; Slack only through the API</td><td>Suite Professional and above</td></tr>
+          <tr><td>Thousands of old tickets</td><td>A <a href="#schedule">deletion schedule</a></td><td>Archived tickets only, up to 24,000 files a day</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. Zendesk's pages linked here are the authority for what redaction covers; check them before you delete anything.</p>
+      </div>
+
+      <h2 id="steps">Remove one attachment, step by step</h2>
+      <ol>
+        <li>Open the ticket in the Agent Workspace and scroll to the message with the file.</li>
+        <li>Hover over the message and click the options menu icon that appears.</li>
+        <li>Select <strong>Mark text for redaction</strong>. The label says text, but it covers files too, and images pasted into the text.</li>
+        <li>Select the attachment and click <strong>Mark for redaction</strong>. Repeat for other files in the same message. If you picked the wrong one, click it and choose <strong>Unmark for redaction</strong>.</li>
+        <li>Click <strong>Redact</strong>.</li>
+      </ol>
+      <p>Zendesk adds the tag <code>redacted_content</code> to the ticket, and the message can lose its text formatting. The redaction counts as a ticket update, so a trigger that looks for updates can fire.</p>
+      <p><strong>If you see Redaction failed,</strong> a live chat may still be active, or an app or browser extension may be in the way. Add <code style="white-space:nowrap">?noapps</code> to the end of the ticket's address and <a href="https://support.zendesk.com/hc/en-us/articles/9551631492250-Error-Redaction-failed-wait-a-moment-then-try-again" rel="noopener">try again</a>. A message with more than 800 HTML elements needs Zendesk's support team.</p>
+      <p><strong>What cannot be redacted:</strong> SMS, translated messages, messages with a bot, messages from the Mobile SDK or Slack Business Connect, and <a href="https://support.zendesk.com/hc/en-us/articles/5705900543898-Can-I-manually-redact-information-in-a-messaging-ticket" rel="noopener">messaging tickets from before April 2022</a>. Zendesk's redaction article has the full list.</p>
+
+      <h2 id="permissions">Who can redact an attachment in Zendesk</h2>
+      <ul>
+        <li><strong>Team, Growth and Professional:</strong> admins, and agents if an admin selects <strong>Agents can delete tickets and redact content</strong> in Admin Center → Workspaces → Agent tools → Agent interface → Ticket deletion. It is one switch, so those agents can also <a href="https://support.zendesk.com/hc/en-us/articles/4408832689818-Allowing-agents-to-delete-tickets" rel="noopener">delete whole tickets</a>.</li>
+        <li><strong>Enterprise:</strong> admins, and agents whose custom role has <a href="https://support.zendesk.com/hc/en-us/articles/6306407480730-My-agents-in-the-Zendesk-Agent-Workspace-are-unable-to-redact-ticket-content" rel="noopener"><strong>Redact ticket content</strong></a>, in Admin Center → People → Team → Roles.</li>
+      </ul>
+      <p>Chat and messaging conversations need a chat role as well. Redaction needs the Agent Workspace; without it, chat files are <a href="https://support.zendesk.com/hc/en-us/articles/4408882994714-Permanently-deleting-chats-and-attachments" rel="noopener">deleted in the Chat dashboard</a>, under History.</p>
+
+      <h2 id="trace">What stays visible, and the trace each way leaves</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th>Way</th><th>What the ticket shows</th><th>What is recorded</th></tr></thead>
+        <tbody>
+          <tr><td>Redact in the ticket</td><td>The message, with an <a href="https://support.zendesk.com/hc/en-us/articles/10474374743450" rel="noopener">"Attachment redacted"</a> placeholder</td><td>The ticket's events, and the tag</td></tr>
+          <tr><td>API, ticket not closed</td><td>An empty file, <code>redacted.txt</code></td><td>An <a href="https://developer.zendesk.com/documentation/ticketing/reference-guides/ticket-audit-events-reference/" rel="noopener"><code>Attachment<wbr>Redaction<wbr>Event</code></a> in the ticket's audits, with the author and the time</td></tr>
+          <tr><td>API, closed ticket</td><td>"Attachment redacted", in <a href="https://support.zendesk.com/hc/en-us/articles/8288769629210-How-can-I-redact-attachments-on-closed-tickets-with-the-API" rel="noopener">Zendesk's example</a></td><td>The reference names no event, so check the ticket's audits</td></tr>
+          <tr><td>Deletion schedule</td><td>A <a href="https://support.zendesk.com/hc/en-us/articles/11475804198554-Announcing-expanded-attachment-deletion-schedules-for-messaging-and-Chat-tickets" rel="noopener">placeholder</a>; the messages stay</td><td>The account's audit log, activity type Deleted</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul>
+        <li><strong>The event stores ID numbers, not the file name.</strong> If you may have to explain the removal later, write an internal note first.</li>
+        <li><strong>The account's audit log is only for <a href="https://support.zendesk.com/hc/en-us/articles/4408828001434-Viewing-the-audit-log-for-changes-to-your-account" rel="noopener">Enterprise plans</a>.</strong> On other plans, export the list of matching tickets before you activate a schedule: we found no other list of what it deleted.</li>
+        <li><strong>The original email is no longer viewable.</strong> <a href="https://support.zendesk.com/hc/en-us/articles/4408832876442-Viewing-the-HTML-and-original-source-for-incoming-tickets" rel="noopener">One redaction</a> switches off that view for every message in the ticket.</li>
+        <li><strong>The customer keeps a file</strong> that <a href="https://support.zendesk.com/hc/en-us/articles/11393060509210-Can-I-hide-or-remove-an-attachment-I-accidentally-sent-to-a-customer-in-a-ticket-comment" rel="noopener">already reached their inbox</a>. In web and mobile messaging, the whole message disappears for them.</li>
+      </ul>
+
+      <h2 id="text-or-file">Redacting text is not the same as deleting a file</h2>
+      <p>Redacted text is replaced with ▇ characters, only where you marked it. A file is removed whole: Zendesk cannot black out one line of a PDF. To keep a clean version, download the file, remove the sensitive part, attach the clean copy to an internal note and then redact the original.</p>
+      <p>None of these removes a file: making the comment internal, <a href="https://support.zendesk.com/hc/en-us/articles/11348969859994-Configuring-attachment-security" rel="noopener">attachment expiration or secure downloads</a>, <a href="https://support.zendesk.com/hc/en-us/articles/4408822124314-Automatically-redacting-credit-card-numbers-from-tickets" rel="noopener">automatic credit card redaction</a>, or the <a href="https://support.zendesk.com/hc/en-us/articles/6669399593882" rel="noopener">redaction triggers</a> of the Advanced Data Privacy and Protection add-on.</p>
+
+      <h2 id="side-conversations">Merged tickets and side conversations</h2>
+      <ul>
+        <li><strong>Merged tickets.</strong> Redact before you merge. Zendesk cannot redact the internal note that a merge creates.</li>
+        <li><strong>Side conversations</strong> by email, Microsoft Teams or child ticket can be redacted from the ticket. A child ticket keeps its own copy, so redact it there too.</li>
+        <li><strong>Slack side conversations</strong> need the API, which has a <a href="https://developer.zendesk.com/api-reference/ticketing/side_conversation/side_conversation_attachment/#redact-side-conversation-attachment" rel="noopener">separate endpoint</a> for admins.</li>
+      </ul>
+
+      <h2 id="closed">Remove attachments from closed and archived tickets</h2>
+      <p>In the Agent Workspace, redaction works the same after an email, web form or API ticket closes. For messaging tickets, Zendesk's pages contradict each other. The <a href="https://support.zendesk.com/hc/en-us/articles/4408846470170-Redacting-ticket-content" rel="noopener">redaction article</a> (edited on 24 November 2026) lists messaging among the closed and archived tickets it supports. The <a href="https://support.zendesk.com/hc/en-us/articles/8288769629210-How-can-I-redact-attachments-on-closed-tickets-with-the-API" rel="noopener">API article</a> (20 October 2026) says it does not work there. Test one ticket before you promise a deletion to a customer.</p>
+      <h3 id="schedule">Set up an attachment deletion schedule</h3>
+      <p>Admins, and agents whose custom role allows it, can <a href="https://support.zendesk.com/hc/en-us/articles/9783945525658-Creating-attachment-deletion-schedules" rel="noopener">create one</a> on any plan. The files it deletes cannot be restored.</p>
+      <ol>
+        <li>Go to Admin Center → Account → Security → Deletion schedules and click <strong>Create deletion schedule → Attachments</strong>.</li>
+        <li>Give it a name and choose <strong>Created</strong> or <strong>Last updated</strong>, with the age you want.</li>
+        <li>Add conditions such as group, brand, form, tags or organization. There is none for file size. Leave out what must stay, for example tickets with a legal hold tag.</li>
+        <li>Click <strong>Preview</strong>. It shows an approximate number of tickets, not of files.</li>
+        <li>Click <strong>Create</strong>, then activate it. New schedules start inactive.</li>
+      </ol>
+      <p>The schedule only acts on <a href="../zendesk-ticket-archiving/">archived tickets</a>, usually 120 days after they close. It starts within 72 hours and keeps running until you stop it. You can save 10 and run one; the Advanced Data Privacy and Protection add-on can run 10. Since <a href="https://support.zendesk.com/hc/en-us/articles/11475804198554-Announcing-expanded-attachment-deletion-schedules-for-messaging-and-Chat-tickets" rel="noopener">6 November 2026</a> it also deletes files in messaging and live chat tickets, even if you activated it before that date. Side conversations stay out.</p>
+
+      <h2 id="api">Redact an attachment through the API</h2>
+      <p>First get the IDs. This call lists the comments of ticket 123 with their attachments, inline images included:</p>
+<pre><code>API="https://yoursubdomain.zendesk.com/api/v2"
+TOKEN="your OAuth access token"
+
+curl "$API/tickets/123/comments?include_inline_images=true" \
+  -H "Authorization: Bearer $TOKEN"</code></pre>
+      <p><strong>If the ticket is not closed</strong>, use <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/ticket-attachments/#redact-comment-attachment" rel="noopener">Redact Comment Attachment</a>. Here the comment is 456 and the attachment 789:</p>
+<pre><code>curl -X PUT "$API/tickets/123/comments/456/attachments/789/redact" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" -d '{}'</code></pre>
+      <p><strong>If it is closed or archived</strong>, send the file's <code>content_url</code> to <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_comments/#redact-ticket-comment-in-agent-workspace" rel="noopener">Redact Ticket Comment in Agent Workspace</a>. Read it just before you send it, because the address of a private attachment <a href="https://support.zendesk.com/hc/en-us/articles/4408821088282-How-can-I-download-all-attachments-in-a-ticket" rel="noopener">expires soon</a>:</p>
+<pre><code>curl -X PUT "$API/comment_redactions/456" \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"ticket_id": 123, "external_attachment_urls": ["CONTENT_URL"]}'</code></pre>
+      <ul>
+        <li><strong>Access.</strong> The user needs the redaction permission above. The OAuth scopes are <code>ticket_attachments:write</code> for the first endpoint and <code>tickets:write</code> for the second. API tokens stop working on 30 April 2027, so write new scripts <a href="../zendesk-api-token-removal/">with OAuth</a>.</li>
+        <li><strong>Speed.</strong> The second endpoint can have its own limit for the whole account: up to 400 requests at once, refilled at 9 per second. An archived ticket takes one redaction at a time; a second one gets a 409 and waits up to 30 seconds.</li>
+        <li><strong>Inline images in closed tickets</strong> go in <code>html_body</code>, with the <code>redact</code> attribute on the image tag.</li>
+        <li><strong>Error 400 on some files.</strong> Several admins report it on closed tickets and suspect spaces in the file name. The <a href="https://community.zendesk.com/platform-and-developer-18/closed-ticket-attachment-redaction-when-filename-has-spaces-8373" rel="noopener">community thread</a> has no published fix. Try those files in the ticket itself.</li>
+      </ul>
+
+      <h2 id="many">Remove attachments from many tickets at once</h2>
+      <p>Zendesk states that bulk redaction is not supported. That leaves the schedule for archived tickets, and a script or an app for the rest.</p>
+      <ul>
+        <li><strong>Find them.</strong> Search for <code>type:ticket has_attachment:true</code> and add dates, tags or a group. Zendesk <a href="https://support.zendesk.com/hc/en-us/articles/6437444082842-How-can-I-identify-tickets-with-large-attachments" rel="noopener">cannot list tickets by file size</a>.</li>
+        <li><strong>Keep copies.</strong> The interface has <a href="https://support.zendesk.com/hc/en-us/articles/4408821088282-How-can-I-download-all-attachments-in-a-ticket" rel="noopener">no bulk download</a>, and the JSON account export holds links, not files. A free app, <a href="https://www.zendesk.com/marketplace/apps/support/102131/download-all-attachments/" rel="noopener">Download All Attachments</a> (1,104 installs), saves the files of one ticket.</li>
+        <li><strong>If the goal is space,</strong> follow the order in our <a href="../zendesk-storage-limit/">storage limit guide</a>.</li>
+      </ul>
+      <p>Zendesk's own Attachment Manager app <a href="https://support.zendesk.com/hc/en-us/articles/10479808424986-Announcing-the-discontinuation-of-select-Built-by-Zendesk-apps" rel="noopener">stopped working on 21 October 2026</a>. The <a href="https://community.zendesk.com/ai-24/recipe-attachment-manager-app-for-app-builder-21450" rel="noopener">App Builder recipe</a> that replaces it works one ticket at a time, does not reach closed tickets, and needs <a href="https://support.zendesk.com/hc/en-us/articles/9034700691866-Using-App-Builder" rel="noopener">a Professional plan or above</a>.</p>
+      <p>Several Marketplace apps remove files in bulk. Four examples, with their installs as of 24 December 2026: <a href="https://www.zendesk.com/marketplace/apps/support/200668/gdpr-compliance/" rel="noopener">GDPR Compliance</a> by Growthdot (361), <a href="https://www.zendesk.com/marketplace/apps/support/921677/auto-remove-attachments/" rel="noopener">Auto Remove Attachments</a> by Swifteq (276) and <a href="https://www.zendesk.com/marketplace/apps/support/1123502/remove-attachments/" rel="noopener">Remove Attachments</a> by Knots (18) are billed by their vendors; <a href="https://www.zendesk.com/marketplace/apps/support/1221635/attachment-redaction-tool/" rel="noopener">Attachment Redaction Tool</a> by MotoPress (15) is free, for closed tickets within a date range. We have not tested them.</p>
+
+      <h2 id="our-app">Where our app fits, and where it does not</h2>
+      <p>For one ticket you do not need an app, and for archived tickets Zendesk's schedule is included. <a href="../data-custodian/">Data Custodian</a>, which is ours, covers the gap: many tickets that are <strong>not closed yet</strong>. An admin finds them with a search, sees how many files they hold, ticks the attachments box and types REDACT. The app records who did it, when and on which tickets. This needs the Business plan, $199 per account per month as of 24 December 2026. The free plan only counts and lists the tickets.</p>
+      <ul>
+        <li><strong>Check the text box first.</strong> The same window offers to redact personal data in the messages, and that box starts ticked. Clear it if only the files must go.</li>
+        <li><strong>It does not reach</strong> closed tickets, because it uses Zendesk's older endpoint, or pictures pasted into the text.</li>
+        <li><strong>It is all or nothing:</strong> it removes every attached file on the tickets you choose. It cannot restore one, and nothing runs unattended.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <p><strong>Can I remove an attachment from a closed Zendesk ticket?</strong> Yes, if the ticket came in by email, web form or API: open it in the Agent Workspace and redact the file as usual. Closed live chat tickets cannot be redacted, but an attachment deletion schedule can remove their files once they are archived.</p>
+      <p><strong>Can a redacted attachment be recovered?</strong> No. Zendesk says redaction cannot be reversed, and the same goes for files removed by a deletion schedule. Download a copy first if you may need it.</p>
+      <p><strong>Does redacting an attachment remove it from the customer's email?</strong> No. Redaction removes the file from Zendesk only. An email that was already delivered keeps its copy, and so do apps such as WhatsApp or Messenger.</p>
+      <p><strong>Can I delete Zendesk attachments in bulk?</strong> Yes, on archived tickets. An attachment deletion schedule is included in every plan and deletes up to 24,000 files per account per day. In the ticket itself you redact one message at a time.</p>
+      <p><strong>Does removing attachments free up Zendesk storage?</strong> Yes. Files that you remove stop counting towards file storage. The storage dashboard can take up to 24 hours to show the change.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian, the app of ours named on this page. The steps above work without it. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Find the tickets that hold files before you remove any</h2>
+      <p>Data Custodian runs inside Zendesk Support with your own session. The free plan counts the tickets with attachments; paid plans start with a 14-day trial and are billed by Zendesk.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../data-custodian/">Data Custodian</a>
+        <a class="btn btn-secondary btn-lg" href="../zendesk-ticket-archiving/">Ticket archiving guide</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

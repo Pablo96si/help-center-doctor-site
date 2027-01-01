@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zendesk guides: 2027 changes, tickets, help center, security | Help Center Doctor</title>
+<meta name="description" content="Free Zendesk guides for admins: what changes in 2027 and when, exporting and deleting tickets, help center checks, security and discontinued apps.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/guides/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zendesk guides">
+<meta property="og:description" content="Free guides for Zendesk admins: the changes of 2027 with their dates, tickets and data, help center, security and configuration, and the apps Zendesk switched off.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/guides/">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/" aria-current="page">Guides</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guides</span>
+      <h1>Zendesk guides</h1>
+      <p class="lead">Free guides for Zendesk admins: what changes in 2027 and on which date, how to export, archive and delete tickets, how to keep a help center in order, and what to use in place of the apps that Zendesk switched off.</p>
+      <p>Jump to <a href="#changes-2027">changes in 2027</a>, <a href="#tickets">tickets and data</a>, <a href="#help-center">help center</a>, <a href="#security">security and configuration</a> or <a href="#discontinued">discontinued apps</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="changes-2027">
+    <div class="container">
+      <div class="section-head">
+        <h2>Dates and changes in 2027</h2>
+        <p>In order of date. We compared the dates with Zendesk's announcements on 2 January 2027.</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Date</th><th>What changes and what the guide covers</th></tr></thead>
+          <tbody>
+            <tr><td><strong>From 6 January 2027</strong></td><td><strong><a href="../zendesk-ai-agent-help-center-check/">Older AI agents and autoreplies with articles are removed</a></strong><br>The dates for each feature, and what to check in your help center before the upgraded AI agent answers from it. Automatic upgrades start on 1 February. Source: <a href="https://support.zendesk.com/hc/en-us/articles/10904648529690" rel="noopener">Zendesk announcement</a>.</td></tr>
+            <tr><td><strong>By 19 January 2027</strong></td><td><strong><a href="../zendesk-incremental-export-api-19-january-2027/">Third-party apps lose the incremental export API</a></strong><br>How to find the apps and BI connectors that depend on it, what data can go missing, and how to ask for 60 more days. Source: <a href="https://support.zendesk.com/hc/en-us/articles/11275429993498-Announcing-end-of-availability-of-Incremental-APIs-for-third-party-developers" rel="noopener">Zendesk announcement</a>.</td></tr>
+            <tr><td><strong>1 March 2027</strong></td><td><strong><a href="../zendesk-legacy-ccs-migration/">Legacy CCs end</a></strong><br>Accounts that still use them are moved to CCs and followers. What to review in your triggers, automations and macros before and after. Source: <a href="https://support.zendesk.com/hc/en-us/articles/10297348315418-Announcing-the-required-migration-of-Support-accounts-to-the-CCs-and-followers-experience" rel="noopener">Zendesk announcement</a>.</td></tr>
+            <tr><td><strong>30 April 2027</strong></td><td><strong><a href="../zendesk-api-token-removal/">API tokens stop working</a></strong><br>How to find every token, see what uses it, and move your scripts to OAuth before they fail. Source: <a href="https://support.zendesk.com/hc/en-us/articles/10851263566234-Announcing-the-removal-of-API-tokens-as-an-authentication-method-for-API-requests" rel="noopener">Zendesk announcement</a>.</td></tr>
+            <tr><td><strong>31 July 2027</strong></td><td><strong><a href="../zendesk-templating-api-v4-upgrade/">Old help center themes are upgraded to Templating API v4</a></strong><br>How to see the version of your theme, what v4 changes, and a list of pages to test after the switch. Source: <a href="https://support.zendesk.com/hc/en-us/articles/11250206987162-Announcing-the-removal-of-help-center-templating-APIs-v1-v2-and-v3" rel="noopener">Zendesk announcement</a>.</td></tr>
+            <tr><td><strong>Six months to adjust</strong></td><td><strong><a href="../zendesk-storage-limit/">Storage is counted in a new way</a></strong><br>The new figures are in Admin Center since 19 October 2026. What counts, how to read your usage, and what to clean up first. Zendesk has not published the day on which the six months end. Source: <a href="https://support.zendesk.com/hc/en-us/articles/11225293764506-Announcing-change-in-storage-usage-reporting" rel="noopener">Zendesk announcement</a>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>One more date for help center admins: from 22 March 2027 Zendesk <a href="https://support.zendesk.com/hc/en-us/articles/11604830685850-Announcing-an-18-month-retention-period-for-archived-articles-in-Zendesk-Knowledge" rel="noopener">permanently deletes articles that have been archived for 18 months or longer</a>. Restore the ones you need before that day. Zendesk's list of all the features it removes, with dates, is <a href="https://support.zendesk.com/hc/en-us/articles/4408843026714" rel="noopener">What is being removed</a>.</p>
+      <div class="callout">
+        <p>These guides are written by an independent developer of Zendesk Marketplace apps and are not affiliated with or endorsed by Zendesk. Zendesk's own pages are the authority for dates, limits and plans; check them before you plan. If you find a mistake in a guide, write to <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="tickets">
+    <div class="container">
+      <div class="section-head">
+        <h2>Tickets and data</h2>
+        <p>Get tickets out, find the old ones, and remove what you should not keep.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3><a href="../export-zendesk-tickets-with-comments/">Export tickets to Excel or CSV, with comments</a></h3>
+          <p>Every way compared: which plans have it, which files include the comments, and how to open the result in Excel.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-bulk-delete-tickets/">Bulk delete tickets, including closed ones</a></h3>
+          <p>Up to 100 at a time from a view or a search, closed tickets with a schedule or the API, and how long you can undo it.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-ticket-archiving/">Ticket archiving, 120 days after closing</a></h3>
+          <p>What still works on an archived ticket, what does not, and how to find, export and delete archived tickets.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-remove-attachment-from-ticket/">Remove an attachment from a ticket</a></h3>
+          <p>The steps for open, closed and archived tickets, the schedule for thousands of old files, and what stays behind.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-gdpr-ticket-deletion/">Delete tickets for GDPR retention</a></h3>
+          <p>A procedure with written criteria, a dry run, a limit for each run, and a record of what was deleted.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-adpp-alternative/">The Advanced Data Privacy and Protection add-on</a></h3>
+          <p>What Zendesk's paid add-on does, when you need it, and when an app that runs inside Support is enough.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-access-temporarily-restricted-activity-limit/">"Access temporarily restricted": the activity limit</a></h3>
+          <p>What the message means, how long to wait, and what an admin can check when several agents see it.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="help-center">
+    <div class="container">
+      <div class="section-head">
+        <h2>Help center</h2>
+        <p>Find what is broken or out of date in your articles, and change many of them at once.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3><a href="../zendesk-help-center-checker/">Free help center checker</a></h3>
+          <p>Enter the address of a public help center and get a score and a list of what to fix. Nothing to install.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-help-center-audit-checklist/">Audit checklist: 34 checks</a></h3>
+          <p>Links, images, accessibility, stale content, structure and languages, with the way to do each check by hand.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-broken-links/">Find and fix broken links</a></h3>
+          <p>Why Zendesk does not tell you when a link in an article stops working, and how to find and fix them all.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-find-and-replace/">Find and replace across every article</a></h3>
+          <p>How to change a product name, a domain or a phone number in all articles and see each change first.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-bulk-update-articles/">Bulk update articles</a></h3>
+          <p>What the bulk actions of Guide can do, when you need the API, and four mistakes that cost an afternoon.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../export-zendesk-articles-to-pdf/">Export articles to PDF, Word and Markdown</a></h3>
+          <p>How to turn an article, a section or the whole help center into one document for a customer or for your records.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-article-templates/">Article templates</a></h3>
+          <p>How to start release notes, how-to guides and policies from a template in place of a blank page.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="security">
+    <div class="container">
+      <div class="section-head">
+        <h2>Security and configuration</h2>
+        <p>What an auditor asks about, and a copy of your rules before somebody changes them.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3><a href="../zendesk-soc2-evidence-checklist/">SOC 2 evidence checklist: 40 controls</a></h3>
+          <p>How to check each security setting by hand, how to fix it, and which evidence to keep for the auditor.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-account-assumption/">Account assumption</a></h3>
+          <p>The setting that lets Zendesk's own staff enter your account: how to turn it on or off, what is recorded, and what to show an auditor.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-configuration-backup/">Back up and restore the configuration</a></h3>
+          <p>How to keep a copy of triggers, macros, views and fields, and how to restore them without breaking your queue.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="discontinued">
+    <div class="container">
+      <div class="section-head">
+        <h2>Discontinued apps</h2>
+        <p>Zendesk <a href="https://support.zendesk.com/hc/en-us/articles/10479808424986-Announcing-the-discontinuation-of-select-Built-by-Zendesk-apps" rel="noopener">switched off seven of its own apps</a> on 21 October 2026.</p>
+      </div>
+      <div class="grid grid-3">
+        <article class="card">
+          <h3><a href="../zendesk-discontinued-apps-2026/">The seven apps and what replaces each one</a></h3>
+          <p>A feature of Zendesk, an App Builder recipe or another app for each of them, and how to notice the next removal early.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../print-ticket-history-alternatives/">Print Ticket History alternatives</a></h3>
+          <p>Three ways to print or export tickets today, and a checklist for the switch.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-proactive-tickets-app-discontinued/">Proactive Tickets: what to use instead</a></h3>
+          <p>What stopped, what still works, and the options side by side with their prices.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../migrate-from-zendesk-proactive-tickets/">Move from Proactive Tickets in 20 minutes</a></h3>
+          <p>Six steps to recover your audiences and messages and carry on with Proactive Outreach, our app.</p>
+        </article>
+        <article class="card">
+          <h3><a href="../zendesk-assignment-control-app-alternatives/">Assignment Control alternatives</a></h3>
+          <p>How to hide or limit groups and agents in the assignee field: settings by plan, an App Builder recipe and other apps.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Apps for the work in these guides</h2>
+      <p>Our apps run inside your own Zendesk account. The price is per account, not per agent, and Zendesk bills it.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../apps/">See the apps</a>
+        <a class="btn btn-secondary btn-lg" href="../zendesk-help-center-checker/">Check a help center for free</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
