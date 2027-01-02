@@ -11,6 +11,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Zendesk ADPP add-on: what it does and an alternative inside Support">
 <meta property="og:description" content="A factual comparison of the Advanced Data Privacy and Protection add-on with Data Custodian, an app that runs inside Zendesk Support without a server.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
 <meta property="og:url" content="https://helpcenterdoctor.app/zendesk-adpp-alternative/">
 <meta name="twitter:card" content="summary">
 </head>
@@ -42,7 +43,7 @@
 <main id="main">
   <section class="page-hero">
     <div class="container">
-      <span class="eyebrow">Guide · updated September 2026</span>
+      <span class="eyebrow">Guide · updated 2 January 2027</span>
       <h1>Zendesk's Advanced Data Privacy and Protection add-on, and an alternative that runs inside Support</h1>
       <p class="lead">Disclosure first: we make <a href="../data-custodian/">Data Custodian</a>, one of the alternatives below. The facts about the add-on come from Zendesk's own documentation and pricing pages as of September 2026; check them before deciding, because both products change.</p>
     </div>
@@ -66,26 +67,26 @@
       <table>
         <thead><tr><th>Need</th><th>ADPP add-on</th><th>Data Custodian</th></tr></thead>
         <tbody>
-          <tr><td>Find every ticket matching criteria, with the exact count</td><td>Zendesk views and search (1,000-result cap on search)</td><td>Search on the export endpoint: exact counts for the whole account, relative dates, saved searches</td></tr>
+          <tr><td>Find every ticket matching criteria, with the exact count</td><td>Zendesk views and search (1,000-result cap on search)</td><td>Search on the export endpoint: exact counts of everything you can see in Zendesk, relative dates, saved searches</td></tr>
           <tr><td>Export tickets with comments</td><td>Zendesk's data export (account level, no comment rows)</td><td>CSV, Excel or JSON with chosen columns; comments as one row per comment; built in the browser</td></tr>
           <tr><td>Change thousands of tickets safely</td><td>Bulk update in views (100 at a time, no undo)</td><td>Bulk change with review, sample, typed confirmation, batches, per-ticket results and undo</td></tr>
           <tr><td>Delete on a policy</td><td>Several active deletion schedules (every plan includes one of each kind)</td><td>Retention rules with a dry run, an update guard, a cap per run and evidence; nothing runs unattended</td></tr>
-          <tr><td>Redact personal data</td><td>Redaction suggestions and redaction in the ticket</td><td>Redaction packs (e-mail, phone, cards with Luhn, IBANs with mod 97, national ids, your patterns) across many tickets, preview of every string, attachment redaction</td></tr>
+          <tr><td>Redact personal data</td><td>Redaction suggestions and redaction in the ticket</td><td>Redaction packs (e-mail, phone, cards with Luhn, IBANs with mod 97, national ids, your patterns) across many tickets that are not closed yet, a preview before you confirm, attachment redaction</td></tr>
           <tr><td>Answer an access request</td><td>Manual</td><td>DSAR pack as a ZIP: printable report, tickets, comments, attachment links, raw JSON</td></tr>
-          <tr><td>Erase a person</td><td>User deletion, redaction per ticket</td><td>Forget sequence: redact in every ticket, anonymise the profile, delete or permanently delete, with one evidence event</td></tr>
+          <tr><td>Erase a person</td><td>User deletion, redaction per ticket</td><td>Forget sequence: redact in the tickets that are not closed yet, anonymise the profile, delete or permanently delete, with evidence of each step</td></tr>
           <tr><td>Mask fields from agents</td><td>✓ data masking</td><td>— (not an app-level capability)</td></tr>
           <tr><td>Log who viewed a ticket</td><td>✓ access log</td><td>— (the app records its own actions, not views)</td></tr>
-          <tr><td>Evidence of destructive actions</td><td>Audit log (Enterprise)</td><td>Every action: actor, time, criteria, counts, ids; CSV and printable report; on Business and up also written inside the account as custom object records</td></tr>
+          <tr><td>Evidence of destructive actions</td><td>Audit log (Enterprise)</td><td>Every finished action: actor, time, criteria, counts, ids; CSV and printable report; on Business and up also written inside the account as custom object records, when an admin has switched it on</td></tr>
           <tr><td>Pricing</td><td>Per agent per month, on top of the plan</td><td>Per account per month: Free, Pro $99, Business $199, Enterprise $349; 14-day trial</td></tr>
         </tbody>
       </table>
 
       <h2>When to choose which</h2>
       <p><strong>Choose the add-on</strong> if you need agents to be unable to see certain data (masking) or an access log of views, or if your compliance framework requires the capability to be a Zendesk product feature rather than an app.</p>
-      <p><strong>Choose Data Custodian</strong> if the work is done by admins, in bulk, and you need exact-count search, exports with comments, bulk changes with undo, redaction with a preview, DSAR packs, retention with a dry run and evidence you can hand over, at a per-account price. Many accounts use both: the add-on for masking, the app for the bulk work.</p>
+      <p><strong>Choose Data Custodian</strong> if the work is done by admins, in bulk, and you need exact-count search, exports with comments, bulk changes with undo, redaction with a preview, DSAR packs, retention with a dry run and evidence you can hand over, at a per-account price. You can also use both: the add-on for masking, the app for the bulk work.</p>
 
-      <h2>Try it without installing</h2>
-      <p>The <a href="../demo/index.html?hcd_mock=1">demo</a> runs the real app against a simulated account with three years of tickets, personal data in comments and attachments; every module works, nothing is real. To install it, open the <a href="https://www.zendesk.com/marketplace/apps/support/1293126/data-custodian/" rel="noopener">Data Custodian listing on the Zendesk Marketplace</a>.</p>
+      <h2>Try it</h2>
+      <p>Data Custodian has a free plan: search with exact counts, and 500 exported rows a month. Paid plans start with 14 free days. <a href="../data-custodian/">The page of the app</a> has pictures and all plans. To install it, open the <a href="https://www.zendesk.com/marketplace/apps/support/1293126/data-custodian/" rel="noopener">Data Custodian listing on the Zendesk Marketplace</a>.</p>
       <p>Related guides: <a href="../export-zendesk-tickets-with-comments/">how to export Zendesk tickets with comments</a>, <a href="../zendesk-bulk-delete-tickets/">how to bulk delete tickets, closed ones included</a>, and <a href="../zendesk-gdpr-ticket-deletion/">how to delete Zendesk tickets for GDPR with evidence</a>.</p>
       <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>.</p>
     </div>

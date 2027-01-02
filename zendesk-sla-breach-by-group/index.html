@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which group breached the SLA in Zendesk? | Help Center Doctor</title>
+<meta name="description" content="Explore shows which tickets breached an SLA and the group that has them now. How to find the group at the time of the breach: by hand, in Explore or with the API.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-sla-breach-by-group/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Which group breached the SLA in Zendesk? What Explore shows and what it does not">
+<meta property="og:description" content="How to find the group that had a ticket when its SLA was breached: with the events of the ticket, two Explore reports, an automation or the API. Checked against Zendesk's own pages.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-sla-breach-by-group/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does Explore show the group at the time of the SLA breach?","acceptedAnswer":{"@type":"Answer","text":"No. The SLAs dataset has Ticket group, the group the ticket is assigned to. Zendesk's list of attributes has none for the group at the breach."}},
+{"@type":"Question","name":"Can I see in the ticket when the SLA was breached?","acceptedAnswer":{"@type":"Answer","text":"Not as an event. The events of the ticket say when a target was applied, changed or removed. Zendesk's app SLA Event Tracker shows the breach, and the metric events of the API have its time."}},
+{"@type":"Question","name":"Why does a ticket count as met when nobody replied?","acceptedAnswer":{"@type":"Answer","text":"Because it was solved before the deadline. Zendesk fulfils every open SLA target when a ticket is solved."}},
+{"@type":"Question","name":"Does a breach move to another group when I reassign the ticket?","acceptedAnswer":{"@type":"Answer","text":"In a report by Ticket group, yes. The breach itself and its time do not change."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guide · 2 January 2027</span>
+      <h1>Which group breached the SLA in Zendesk? What Explore shows and what it does not</h1>
+      <p class="lead">Explore tells you which tickets breached an SLA and which group has them now. It has no attribute for the group that had the ticket at the moment of the breach. To find that group, you compare the time of the breach with the changes of group in the ticket's history. For a few tickets you can do it by hand, for a month you need Explore and a spreadsheet, or the API.</p>
+      <p class="days-left">Ticket group in Explore is the group of today, not the group of the breach.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+      <h2 id="why">Why the wrong group gets the breach</h2>
+      <p>An example. The first reply target is one hour.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Time</th><th scope="col">What happens</th><th scope="col">Group</th></tr></thead>
+        <tbody>
+          <tr><td>9:00</td><td>The ticket arrives</td><td>Front Desk</td></tr>
+          <tr><td>10:00</td><td>The target runs out without a reply. <strong>This is the breach.</strong></td><td>Front Desk</td></tr>
+          <tr><td>11:00</td><td>Somebody moves the ticket</td><td>Billing</td></tr>
+          <tr><td>11:10</td><td>Billing answers after ten minutes</td><td>Billing</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>In a report with SLA breaches by ticket group, this breach counts for Billing. The more tickets your teams hand over, the less such a report says about where tickets wait.</p>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. We read the linked pages of Zendesk on 2 January 2027. They are the authority, and they can change.</p>
+      </div>
+
+      <h2 id="explore">What each Explore dataset knows</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Dataset</th><th scope="col">What it has</th><th scope="col">What is missing</th></tr></thead>
+        <tbody>
+          <tr><td>Support - SLAs</td><td>Breached SLA tickets, SLA metric, SLA policy name, how long the breach lasted, and Ticket group</td><td>The group at the breach</td></tr>
+          <tr><td>Support - Updates history</td><td>Every change of group with the group before, the group after and its time, and Update ticket group: the group at the end of an update</td><td>The SLA breaches</td></tr>
+          <tr><td>Support - Tickets</td><td>The ticket as it is now</td><td>Both</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>The sources are Zendesk's list of <a href="https://support.zendesk.com/hc/en-us/articles/4408827693594" rel="noopener">metrics and attributes for Support</a>, updated on 13 November 2026, and its article about <a href="https://support.zendesk.com/hc/en-us/articles/5881583252506" rel="noopener">Ticket group and Update ticket group</a>. The SLAs dataset appears only when you have tickets with an SLA policy.</p>
+      <p><strong>And the new agentic analytics?</strong> Its <a href="https://support.zendesk.com/hc/en-us/articles/10468674410906" rel="noopener">ready-made datasets</a>, as Zendesk described them on 29 December 2026, show tickets in their current state, and no dataset for SLAs is among them. Its dataset builder can join data, but the list of what you can add names neither SLA events nor changes of group.</p>
+
+      <h2 id="one">For one ticket: its events and a free app of Zendesk</h2>
+      <p>Zendesk's own app <a href="https://support.zendesk.com/hc/en-us/articles/4409148550554" rel="noopener">SLA Event Tracker</a> shows beside a ticket when its SLA targets were applied, fulfilled or breached. With it the work is short:</p>
+      <ol>
+        <li>Open the ticket and click <a href="https://support.zendesk.com/hc/en-us/articles/4408829602970" rel="noopener">Conversations, then Events</a>.</li>
+        <li>Read the time of the breach in SLA Event Tracker.</li>
+        <li>In the events, look for the last change of group before that time. It names the group. If there is none, it is the group the ticket was created with.</li>
+      </ol>
+      <p>Without that app you have to work out the time yourself, from the event that applied the target, because <a href="https://support.zendesk.com/hc/en-us/articles/4408832852122" rel="noopener">no event appears</a> in the ticket when an SLA is breached or fulfilled. For a target in business hours you also need the schedule and the holidays.</p>
+
+      <h2 id="month">For a month: two Explore reports and a spreadsheet</h2>
+      <p>You need Explore Professional or Enterprise, or Suite Professional and above, to make your own reports.</p>
+      <ol>
+        <li><strong>The breached tickets.</strong> In Explore, make a new report with the dataset <strong>Support - SLAs</strong>. Add the metric <strong>Breached SLA tickets</strong> and the filter <strong>SLA metric</strong> with First Reply Time. Zendesk's recipe <a href="https://support.zendesk.com/hc/en-us/articles/4408835960602" rel="noopener">Reviewing SLA performance</a> shows where these are. Put <strong>Ticket ID</strong> and <strong>Ticket group</strong> in the rows, and filter by the date the ticket was created. Export it.</li>
+        <li><strong>The changes of group.</strong> Make a second report with <strong>Support - Updates history</strong>. The recipe <a href="https://support.zendesk.com/hc/en-us/articles/4408835929882" rel="noopener">Tracking ticket assigns across groups</a> shows the formula: the field name of the change is <code>group_id</code>, with the ID number of the group before and after. Put the ticket ID and the time of the update in the rows. Export it for the same tickets.</li>
+        <li><strong>Put them together.</strong> A breached ticket without any change of group needs no more work: its ticket group is the right one. For the others, find the time of the breach, for example with SLA Event Tracker, and the last change of group before it.</li>
+      </ol>
+      <p>Two limits to know before you start:</p>
+      <ul>
+        <li><strong>One Explore report will not do it all.</strong> <a href="https://support.zendesk.com/hc/en-us/articles/11469117752474" rel="noopener">Data blending</a> can put results of saved reports next to each other in a table, when they share the same rows. It matches rows with equal values. It does not look for the last change before a certain time.</li>
+        <li><strong>Waiting time per group</strong> has its own recipe, <a href="https://support.zendesk.com/hc/en-us/articles/4408831024922" rel="noopener">Reporting on the duration of fields</a>. It measures how long tickets were in a group before they moved on. It does not know when the SLA ran out.</li>
+      </ul>
+
+      <h2 id="automations">From today on: a tag for each group</h2>
+      <p>If you only need future breaches, an automation can write down the group soon after the breach. Make one for each group:</p>
+      <ul>
+        <li><strong>Conditions:</strong> the group is Front Desk, <strong>Hours since last SLA breach</strong> is less than 2, and the tags contain none of your breach tags.</li>
+        <li><strong>Action:</strong> add a tag like <code>breached_in_front_desk</code>.</li>
+      </ul>
+      <p>Then you can report on the tag. Test it with one group first, and know its limits:</p>
+      <ul>
+        <li><a href="https://support.zendesk.com/hc/en-us/articles/4408832701850" rel="noopener">Automations run once an hour</a>, so a ticket that moves soon after the breach gets the tag of the new group. Each one acts on at most 1,000 tickets an hour.</li>
+        <li>The condition means any SLA metric, not only the first reply.</li>
+        <li><a href="https://support.zendesk.com/hc/en-us/articles/5604663490458" rel="noopener">Triggers cannot react</a> to an SLA breach, so there is no faster way with Zendesk's own rules.</li>
+      </ul>
+
+      <h2 id="api">With the API: exact, one ticket at a time</h2>
+      <p>Two requests have everything:</p>
+      <ol>
+        <li><a href="https://developer.zendesk.com/documentation/ticketing/reference-guides/ticket-metric-event-types-reference/" rel="noopener"><code>GET /api/v2/tickets/{ticket_id}/metric_events</code></a> has the SLA events. Look at <code>reply_time</code> with <code>instance_id</code> 1, which is the first reply. An event of the type <code>breach</code> has the time of the breach.</li>
+        <li><a href="https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_audits/" rel="noopener"><code>GET /api/v2/tickets/{ticket_id}/audits</code></a> has every change. Take the last change of <code>group_id</code> before the breach.</li>
+      </ol>
+      <p>Four traps that change the result:</p>
+      <ul>
+        <li><strong>A breach event is not always a breach.</strong> Zendesk <a href="https://developer.zendesk.com/documentation/ticketing/reference-guides/ticket-metric-event-types-reference/" rel="noopener">records it before the breach</a>. If its time is in the future, or the reply came first, the ticket has not breached.</li>
+        <li><strong>A target can come too late.</strong> If somebody sets or shortens a target after it has run out, Zendesk records the breach <a href="https://support.zendesk.com/hc/en-us/articles/5600997516058" rel="noopener">at the time of the update</a>. The group of that moment did nothing wrong. Count these tickets apart.</li>
+        <li><strong>Solved is enough.</strong> A ticket that is <a href="https://support.zendesk.com/hc/en-us/articles/5600997516058" rel="noopener">set to Solved fulfils</a> every open target, also when nobody answered.</li>
+        <li><strong>The first group is in the first audit.</strong> It is part of the creation of the ticket, not a change.</li>
+      </ul>
+
+      <h2 id="group-slas">Are group SLAs the answer?</h2>
+      <p>They answer another question. A <a href="https://support.zendesk.com/hc/en-us/articles/5322445643802" rel="noopener">group SLA</a> measures how long one group has a ticket before it passes it on, with a target of its own. It is the right tool if you want each team to keep to its own time. It needs an Enterprise plan, and it does not say who had the ticket when the promise to the customer, the first reply SLA, was broken.</p>
+
+      <h2 id="choose">Which way fits</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">You want to know</th><th scope="col">Use</th></tr></thead>
+        <tbody>
+          <tr><td>How many tickets breached</td><td>Explore, dataset Support - SLAs</td></tr>
+          <tr><td>Who had this one ticket</td><td>The events of the ticket and SLA Event Tracker</td></tr>
+          <tr><td>Who had the breached tickets of last month</td><td>Two Explore reports and a spreadsheet, or the API</td></tr>
+          <tr><td>Roughly, for future breaches</td><td>An automation with a tag for each group</td></tr>
+          <tr><td>How long each group keeps a ticket</td><td>Group SLAs on Enterprise, or the recipe for the duration of fields</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h2 id="our-app">Where our app fits</h2>
+      <p>We make <a href="../sla-breach-report/">SLA Breach Report for First Reply Time</a>, which does the work of the two API requests for up to 100 tickets in a review on the free plan and up to 2,000 on the largest one. It only reads. It covers the first reply SLA and no other. It is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it.</p>
+
+      <h2>Questions</h2>
+      <p><strong>Does Explore show the group at the time of the SLA breach?</strong> No. The SLAs dataset has Ticket group, the group the ticket is assigned to. Zendesk's list of attributes has none for the group at the breach.</p>
+      <p><strong>Can I see in the ticket when the SLA was breached?</strong> Not as an event. The events of the ticket say when a target was applied, changed or removed. Zendesk's app SLA Event Tracker shows the breach, and the metric events of the API have its time.</p>
+      <p><strong>Why does a ticket count as met when nobody replied?</strong> Because it was solved before the deadline. Zendesk fulfils every open SLA target when a ticket is solved.</p>
+      <p><strong>Does a breach move to another group when I reassign the ticket?</strong> In a report by Ticket group, yes. The breach itself and its time do not change.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds SLA Breach Report, the app named on this page. Everything else here works without it. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within two business days.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>See where your breached tickets were</h2>
+      <p>SLA Breach Report reads the SLA events and the history of each ticket and names the group at the deadline. Every plan has every function, and reviews of up to 100 tickets are free.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../sla-breach-report/">SLA Breach Report</a>
+        <a class="btn btn-secondary btn-lg" href="../docs/sla-breach-report/">Read its guide</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

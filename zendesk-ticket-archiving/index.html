@@ -110,9 +110,9 @@
 
       <h2 id="find">How to find archived tickets</h2>
       <p>Zendesk has no view and no search filter for them, so search for what they have in common: closed, and not updated for 120 days.</p>
-<pre><code>type:ticket status:closed updated&lt;2026-09-04</code></pre>
+<pre class="wrap"><code>type:ticket status:closed updated&lt;2026-09-04</code></pre>
       <p>4 September 2026 is 120 days before the date of this guide, so change it to yours. The filter uses the last update, not the closing date: an archived ticket whose attachment was redacted last week will not match. To include those, search by solved date. A ticket solved more than 148 days ago has passed both limits:</p>
-<pre><code>type:ticket status:closed solved&lt;2026-08-07</code></pre>
+<pre class="wrap"><code>type:ticket status:closed solved&lt;2026-08-07</code></pre>
       <ul>
         <li><strong>Narrow it down</strong> with <code>tags:</code>, <code>group:</code>, <code>requester:</code> or <code>organization:</code>. All the operators are in Zendesk's <a href="https://support.zendesk.com/hc/en-us/articles/4408882086298-Search-reference-for-tickets" rel="noopener">search reference</a>.</li>
         <li><strong>Without searching,</strong> use the list of tickets in the user's or the organization's profile, or the ticket's normal address, which keeps working.</li>
@@ -122,7 +122,7 @@
       <h2 id="export">How to export or print archived tickets</h2>
       <ul>
         <li><strong>Not from a view.</strong> The CSV of a view only has <a href="https://support.zendesk.com/hc/en-us/articles/4408886501786-Can-I-export-a-select-group-of-tickets-to-a-CSV-file" rel="noopener">tickets that are not archived</a>, and no comments.</li>
-        <li><strong>The account export</strong> includes them: Admin Center → Account → Tools → Reports. It needs Suite Growth or Support Professional, or above, and it is off until the account owner asks Zendesk Customer Support for it. The JSON file has the comments, except for tickets with more than 1 MB of data. The CSV has none. See <a href="https://support.zendesk.com/hc/en-us/articles/4408886165402-Exporting-ticket-user-or-organization-data-from-your-account" rel="noopener">Zendesk's export article</a>.</li>
+        <li><strong>The account export</strong> includes them: Admin Center → Account → Tools → Reports. It needs Suite Growth or Support Professional, or above, and it is off until the account owner asks Zendesk Customer Support for it. The JSON file has the comments, except for tickets with more than 1 MB of data, and our free page <a href="../zendesk-json-export-to-excel/">turns it into Excel or CSV</a>. The CSV has none. See <a href="https://support.zendesk.com/hc/en-us/articles/4408886165402-Exporting-ticket-user-or-organization-data-from-your-account" rel="noopener">Zendesk's export article</a>.</li>
         <li><strong>The API</strong> works on every plan. Our guide on <a href="../export-zendesk-tickets-with-comments/">exporting tickets with comments</a> has the calls.</li>
         <li><strong>The files</strong> are not in any of these exports. The JSON holds <a href="https://support.zendesk.com/hc/en-us/articles/4408821088282-How-can-I-download-all-attachments-in-a-ticket" rel="noopener">links to the attachments</a>, so download what you must keep.</li>
         <li><strong>To print one,</strong> open the ticket, click the ticket options menu and choose <strong>Print ticket</strong>, then save it as PDF. Zendesk <a href="https://support.zendesk.com/hc/en-us/articles/4408836523930-Printing-tickets" rel="noopener">prints one ticket at a time</a>.</li>
@@ -164,10 +164,11 @@
       <p>Archived <em>help center articles</em> are a different thing: from <a href="https://support.zendesk.com/hc/en-us/articles/11604830685850-Announcing-an-18-month-retention-period-for-archived-articles-in-Zendesk-Knowledge" rel="noopener">22 March 2027</a> Zendesk will delete those archived for 18 months or longer.</p>
 
       <h2 id="our-apps">Where our apps fit</h2>
-      <p>Both are ours, and neither can stop archiving or bring a ticket back into a view.</p>
+      <p>All three are ours, and none of them can stop archiving or bring a ticket back into a view.</p>
       <ul>
-        <li><a href="../data-custodian/">Data Custodian</a> searches the whole account, archived tickets included, with an exact count on every plan. The free plan exports 500 rows a month with comments. Deleting by retention rule, with a dry run and a record of each run, is on the Business plan. For a rule that runs on its own, use Zendesk's schedule.</li>
+        <li><a href="../data-custodian/">Data Custodian</a> searches every ticket you can see in Zendesk, archived tickets included, with an exact count on every plan. The free plan exports 500 rows a month with comments. Deleting by retention rule, with a dry run and a record of each run, is on the Business plan. For a rule that runs on its own, use Zendesk's schedule.</li>
         <li><a href="../ticket-print-pdf/">Ticket Print &amp; PDF</a> turns many old tickets into one PDF from a search or a list of ticket numbers, up to 500 per document on Pro and 5,000 per run on Business. The free plan prints one ticket at a time. Attachments appear as links.</li>
+        <li><a href="../ticket-export/">Ticket Export</a> saves the tickets of a search as CSV, Excel or JSON, archived ones included, with their comments if you want. It is free for 1,000 rows a month. It is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it.</li>
       </ul>
 
       <h2>Questions</h2>
@@ -176,8 +177,8 @@
       <p><strong>Can an archived ticket be reopened?</strong> No. Closed tickets cannot be reopened, archived or not. When someone replies to one, Zendesk creates a follow-up ticket that refers to the old ticket.</p>
       <p><strong>Why does a view show fewer tickets than a search?</strong> Because views leave out archived tickets and search includes them.</p>
       <p><strong>Do archived tickets count towards Zendesk storage?</strong> Yes. Archived tickets and their attachments count, and deleted tickets do not. Archiving makes views faster, but it frees no space.</p>
-      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian and Ticket Print &amp; PDF, the apps named on this page. Everything else here works without them. Not affiliated with or endorsed by Zendesk.</p>
-      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds the three apps named on this page. Everything else here works without them. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within two business days.</p>
     </div>
   </div>
 

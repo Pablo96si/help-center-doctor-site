@@ -100,17 +100,17 @@
       <table>
         <thead><tr><th>Data</th><th>Endpoint that closes</th><th>What Zendesk suggests instead</th></tr></thead>
         <tbody>
-          <tr><td>Tickets</td><td><code>/api/v2/incremental/tickets</code> and <code>…/tickets/cursor</code></td><td><code>/api/v2/tickets</code></td></tr>
-          <tr><td>Ticket events, with comments</td><td><code>/api/v2/incremental/ticket_events</code></td><td><code>/api/v2/ticket_audits</code></td></tr>
-          <tr><td>Ticket metric events</td><td><code>/api/v2/incremental/ticket_metric_events</code></td><td><code>/api/v2/tickets?include=metric_events</code></td></tr>
-          <tr><td>Users</td><td><code>/api/v2/incremental/users</code> and <code>…/users/cursor</code></td><td><code>/api/v2/users</code></td></tr>
-          <tr><td>Organizations</td><td><code>/api/v2/incremental/organizations</code></td><td><code>/api/v2/organizations</code></td></tr>
-          <tr><td>Skills-based routing</td><td><code>/api/v2/incremental/routing/…</code></td><td>The skills-based routing API</td></tr>
-          <tr><td>Custom objects</td><td><code>/api/v2/incremental/custom_objects</code></td><td><code>/api/v2/custom_objects</code></td></tr>
-          <tr><td>Help center articles</td><td><code>/api/v2/help_center/incremental/articles</code></td><td><code>/api/v2/help_center/articles</code></td></tr>
-          <tr><td>Chats</td><td><code>/api/v2/chat/incremental/chats</code> and <code>/api/v2/incremental/chats</code></td><td><code>/api/v2/chat/chats</code></td></tr>
-          <tr><td>Calls and call legs</td><td><code>/api/v2/channels/voice/stats/incremental/calls</code> and <code>…/legs</code></td><td>Nothing</td></tr>
-          <tr><td>Chat agent timeline, conversions, agent and department events</td><td><code>/api/v2/chat/incremental/…</code></td><td>Nothing</td></tr>
+          <tr><td>Tickets</td><td><code>/api/v2/<wbr>incremental/<wbr>tickets</code> and <code>…/tickets/cursor</code></td><td><code>/api/v2/<wbr>tickets</code></td></tr>
+          <tr><td>Ticket events, with comments</td><td><code>/api/v2/<wbr>incremental/<wbr>ticket_events</code></td><td><code>/api/v2/<wbr>ticket_audits</code></td></tr>
+          <tr><td>Ticket metric events</td><td><code>/api/v2/<wbr>incremental/<wbr>ticket_metric_events</code></td><td><code>/api/v2/<wbr>tickets<wbr>?include=metric_events</code></td></tr>
+          <tr><td>Users</td><td><code>/api/v2/<wbr>incremental/<wbr>users</code> and <code>…/users/cursor</code></td><td><code>/api/v2/<wbr>users</code></td></tr>
+          <tr><td>Organizations</td><td><code>/api/v2/<wbr>incremental/<wbr>organizations</code></td><td><code>/api/v2/<wbr>organizations</code></td></tr>
+          <tr><td>Skills-based routing</td><td><code>/api/v2/<wbr>incremental/<wbr>routing/<wbr>…</code></td><td>The skills-based routing API</td></tr>
+          <tr><td>Custom objects</td><td><code>/api/v2/<wbr>incremental/<wbr>custom_objects</code></td><td><code>/api/v2/<wbr>custom_objects</code></td></tr>
+          <tr><td>Help center articles</td><td><code>/api/v2/<wbr>help_center/<wbr>incremental/<wbr>articles</code></td><td><code>/api/v2/<wbr>help_center/<wbr>articles</code></td></tr>
+          <tr><td>Chats</td><td><code>/api/v2/<wbr>chat/<wbr>incremental/<wbr>chats</code> and <code>/api/v2/<wbr>incremental/<wbr>chats</code></td><td><code>/api/v2/<wbr>chat/<wbr>chats</code></td></tr>
+          <tr><td>Calls and call legs</td><td><code>/api/v2/<wbr>channels/<wbr>voice/<wbr>stats/<wbr>incremental/<wbr>calls</code> and <code>…/legs</code></td><td>Nothing</td></tr>
+          <tr><td>Chat agent timeline, conversions, agent and department events</td><td><code>/api/v2/<wbr>chat/<wbr>incremental/<wbr>…</code></td><td>Nothing</td></tr>
         </tbody>
       </table>
       </div>
@@ -191,7 +191,7 @@
       <p><strong>How do I request the 60-day extension?</strong> An account admin goes to Admin Center, Apps and integrations, APIs, API Configuration, selects the vendor in the drop-down list and saves the request. Zendesk does not say from which day the 60 days count.</p>
       <p><strong>What replaces the incremental ticket export for third-party apps?</strong> Zendesk suggests the normal list of tickets, which leaves out archived tickets. The search export endpoint returns them and is not on the list of endpoints that close, but the vendor should ask Zendesk whether it stays open to third parties.</p>
       <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian and Ticket Print &amp; PDF. The rest of this guide applies whatever tools you use. Not affiliated with or endorsed by Zendesk.</p>
-      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within two business days.</p>
     </div>
   </div>
 

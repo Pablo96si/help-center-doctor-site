@@ -82,17 +82,17 @@
       </ul>
     </div>
 
-    <figure class="shot-frame" style="margin: 8px 0 32px;"><img src="../assets/shots/proactive-outreach/setup.png" alt="Proactive Outreach Delivery setup screen: the notification trigger check, the STOP replies trigger and the sending permissions" loading="lazy"><figcaption class="muted" style="padding: 10px 14px;">Delivery setup: each check has a one-click fix that you can undo.</figcaption></figure>
+    <figure class="shot-frame" style="margin: 8px 0 32px;"><img src="../assets/shots/proactive-outreach/setup.png" alt="Proactive Outreach Delivery setup screen: the notification trigger check, the STOP replies trigger and the sending permissions" loading="lazy" width="1280" height="800"><figcaption class="muted" style="padding: 10px 14px;">Delivery setup: each check has a one-click fix that you can undo.</figcaption></figure>
 
     <div class="prose">
       <h2>Step 4 · Build the first campaign and send yourself a test ticket (5 minutes)</h2>
       <p><strong>Audience.</strong> Add one or more sources: users by filter (tags, organizations, language, creation dates, free text), a whole organization, the requesters of tickets matching a search, or a CSV file. People are deduplicated by e-mail; agents, admins, suspended users and anyone with an opt-out tag are excluded before you see the count. You can also skip anyone contacted in the last N days and paste an exclusion list.</p>
     </div>
-    <figure class="shot-frame" style="margin: 8px 0 32px;"><img src="../assets/shots/proactive-outreach/audience.png" alt="Proactive Outreach audience step with the four sources, the exclusions and the count of people who will receive a ticket" loading="lazy"><figcaption class="muted" style="padding: 10px 14px;">The audience step shows the final count and the first recipients before you write a word.</figcaption></figure>
+    <figure class="shot-frame" style="margin: 8px 0 32px;"><img src="../assets/shots/proactive-outreach/audience.png" alt="Proactive Outreach audience step with the four sources, the exclusions and the count of people who will receive a ticket" loading="lazy" width="1280" height="800"><figcaption class="muted" style="padding: 10px 14px;">The audience step shows the final count and the first recipients before you write a word.</figcaption></figure>
     <div class="prose">
       <p><strong>Message.</strong> Paste the subject and body from step 1. Placeholders such as <code>{{ user.first_name | there }}</code> take a fallback after the pipe; the preview on the right renders the message for real recipients, and the app refuses to continue while a placeholder has no value and no fallback. A macro can be used as a template; on Pro you can add a variant per language.</p>
     </div>
-    <figure class="shot-frame" style="margin: 8px 0 32px;"><img src="../assets/shots/proactive-outreach/message.png" alt="Proactive Outreach message step with the HTML editor, the placeholder menu and the live preview for a real recipient" loading="lazy"><figcaption class="muted" style="padding: 10px 14px;">The preview uses a real recipient's data, so a wrong placeholder is visible before sending.</figcaption></figure>
+    <figure class="shot-frame" style="margin: 8px 0 32px;"><img src="../assets/shots/proactive-outreach/message.png" alt="Proactive Outreach message step with the HTML editor, the placeholder menu and the live preview for a real recipient" loading="lazy" width="1280" height="800"><figcaption class="muted" style="padding: 10px 14px;">The preview uses a real recipient's data, so a wrong placeholder is visible before sending.</figcaption></figure>
     <div class="prose">
       <p><strong>Review.</strong> The review step lists who receives it, how the ticket will look (status, tags, sender address) and three checks: the plan limit, the notification trigger and a <strong>test ticket</strong>. Click "Send me a test ticket": a ticket arrives in your own inbox with the first recipient's data, so you can read the e-mail exactly as customers will. Tick the consent box (a service message to people you have a relationship with, not marketing) and the Send button unlocks.</p>
 
@@ -100,7 +100,7 @@
       <p>For the first real campaign keep the audience under 100 people. The app creates the tickets in batches through Zendesk's bulk-create API, respects the rate limit you set, and can be paused or resumed; if the tab closes, reopening the campaign resumes it and nobody gets two tickets. Keep the tab open while it sends.</p>
       <p>The report shows created, failed, replied, solved, open and opted-out counts, and a table with every recipient, the ticket number and its status. "Check replies in comments" reads the tickets that changed and marks the ones where the customer answered. Failures can be retried; the report downloads as CSV.</p>
     </div>
-    <figure class="shot-frame" style="margin: 8px 0 32px;"><img src="../assets/shots/proactive-outreach/report.png" alt="Proactive Outreach report with the six counters and the recipient table" loading="lazy"><figcaption class="muted" style="padding: 10px 14px;">The report after a campaign: the numbers you need to answer "did it go out and who answered".</figcaption></figure>
+    <figure class="shot-frame" style="margin: 8px 0 32px;"><img src="../assets/shots/proactive-outreach/report.png" alt="Proactive Outreach report with the six counters and the recipient table" loading="lazy" width="1280" height="800"><figcaption class="muted" style="padding: 10px 14px;">The report after a campaign: the numbers you need to answer "did it go out and who answered".</figcaption></figure>
 
     <div class="prose">
       <h2>Step 6 · Save what you will reuse (5 minutes)</h2>
@@ -124,7 +124,7 @@
       </ul>
 
       <h2>If something is unclear</h2>
-      <p>Write to <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>; we answer within one business day, and during the migration window we answer the same day.</p>
+      <p>Write to <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. We answer within two business days. On paid plans, within one business day, and before the others.</p>
     </div>
   </div>
 

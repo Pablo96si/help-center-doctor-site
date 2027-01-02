@@ -55,7 +55,7 @@
 
   <div class="container">
     <div class="prose" style="padding: 40px 0 0;">
-      <p><img src="../assets/shots/proactive-outreach/report.png" alt="A campaign report: tickets created, failed, replied and opted out as cards, the sending timeline, and a table with one row per recipient linking to each ticket" width="1280" height="800" loading="lazy" style="border:1px solid #d8dcde;border-radius:8px;max-width:100%;height:auto"></p>
+      <p><img src="../assets/shots/proactive-outreach/report.png" alt="A campaign report: tickets created, failed, replied and opted out as cards, and a table with one row per recipient linking to each ticket" width="1280" height="800" loading="lazy" style="border:1px solid #d8dcde;border-radius:8px;max-width:100%;height:auto"></p>
 
       <h2>How it works</h2>
       <ol>
@@ -82,7 +82,7 @@
       <p><img src="../assets/shots/proactive-outreach/setup.png" alt="The Delivery setup screen: the notification trigger detected, the STOP trigger created by the app, who may send, and the guard-rail settings" width="1280" height="800" loading="lazy" style="border:1px solid #d8dcde;border-radius:8px;max-width:100%;height:auto"></p>
 
       <h2>Plans</h2>
-      <table>
+      <table class="table-plans table-plans-4">
         <thead><tr><th></th><th>Free</th><th>Starter · $19</th><th>Pro · $49</th><th>Business · $99</th></tr></thead>
         <tbody>
           <tr><td>Outreach tickets per month</td><td>200</td><td>1,000</td><td>10,000</td><td>50,000</td></tr>
@@ -94,11 +94,11 @@
           <tr><td>Reports with CSV export, retry, opt-out tagging</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
           <tr><td>One message variant per language</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
           <tr><td>A Zendesk view per campaign</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
-          <tr><td>Priority support (one business day)</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
-          <tr><td>Free trial</td><td></td><td>14 days</td><td>14 days</td><td>14 days</td></tr>
+          <tr><td>Support by e-mail</td><td>Within two business days</td><td>Within one business day, before the others</td><td>Within one business day, before the others</td><td>Within one business day, before the others</td></tr>
+          <tr><td>Free trial</td><td>Not needed</td><td>14 days</td><td>14 days</td><td>14 days</td></tr>
         </tbody>
       </table>
-      <p>Prices are per month per Zendesk account, not per agent, billed through the Zendesk Marketplace and cancellable from Admin Center at any time. The monthly counter is the number of tickets carrying the <code>outreach</code> tag created on your account that month, so several agents share one quota.</p>
+      <p>Prices are in US dollars per month, before taxes, for the whole Zendesk account, not per agent. Zendesk bills them through its Marketplace. An administrator can change the plan or cancel at any time in Admin Center: <a href="../support/#plans">how to do it</a>. The monthly counter is the number of tickets carrying the <code>outreach</code> tag created on your account that month, so several agents share one quota.</p>
 
       <h2>Compared with the alternatives</h2>
       <table>
@@ -115,7 +115,7 @@
       <p>Competitor details are from their public listings in September 2026 and may change; check their pages before deciding.</p>
 
       <h2>Privacy</h2>
-      <p>The app has no server. It reads users, organizations, tickets, groups, brands, forms, macros, triggers and views through the Zendesk API with the signed-in agent's session, and writes only what you ask for: the tickets of a campaign when you click Send, the two triggers and the views it offers to create, the opt-out tag on users, and its shared settings as a setting of its own installation. Campaigns, audiences, templates and the delivery ledger live in the browser's local storage on the agent's computer and can be cleared from Settings. Nothing is sent to the developer or to any third party; there are no analytics, cookies or AI services. The same <a href="../privacy/">privacy policy</a> and <a href="../terms/">terms</a> as Help Center Doctor apply.</p>
+      <p>The app has no server. It reads users, organizations, tickets, groups, brands, forms, macros, triggers and views through the Zendesk API with the signed-in agent's session, and writes only what you ask for: the tickets of a campaign when you click Send, the two triggers and the views it offers to create, the opt-out tag on users, and, as a setting of its own installation, the shared library: who may send, the opt-out tags, audiences, templates and the list of campaigns with their figures. Recipients, drafts and the delivery ledger stay in the browser's local storage on the agent's computer. Clear local data removes what is in the browser. The shared library stays in Zendesk. Nothing is sent to the developer or to any third party; there are no analytics, cookies or AI services. The same <a href="../privacy/">privacy policy</a> and <a href="../terms/">terms</a> as Help Center Doctor apply.</p>
 
       <h2>Install</h2>
       <ol>
@@ -131,7 +131,7 @@
       <p><strong>Does it track opens or clicks?</strong> No, and by design: there are no tracking pixels or rewritten links. The report counts what Zendesk knows, which is tickets, replies and opt-outs.</p>
       <p><strong>What happened to Zendesk's Proactive Tickets app?</strong> Zendesk <a href="https://support.zendesk.com/hc/en-us/articles/10479808424986-Announcing-the-discontinuation-of-select-Built-by-Zendesk-apps" rel="noopener">announced</a> that it was no longer downloadable from 7 April 2026, unsupported after 30 June 2026 and stopped functioning after 21 October 2026. It was one of <a href="../zendesk-discontinued-apps-2026/">seven apps that Zendesk switched off</a>. Tickets it created stay in your account. <a href="../zendesk-proactive-tickets-app-discontinued/">Our migration guide</a> covers what to check and how to run your first campaign here.</p>
       <p><strong>Also from the same developer:</strong> <a href="../data-custodian/">Data Custodian</a> searches, exports, changes, deletes and redacts tickets and people with evidence; <a href="../">Help Center Doctor</a> finds and fixes broken links, missing images, stale content and structure problems; <a href="../find-replace/">Help Center Find &amp; Replace</a> changes text, links and images across every article; <a href="../print-export/">Help Center Print &amp; Export</a> turns articles into PDF, Word, HTML, Markdown, ZIP and CSV; <a href="../article-templates/">Help Center Article Templates</a> drafts articles from templates; <a href="../link-checker/">Help Center Link Checker</a> is the free link checker.</p>
-      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. We answer within two business days. On paid plans, within one business day, and before the others.</p>
     </div>
   </div>
 </main>

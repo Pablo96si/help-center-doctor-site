@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src blob:; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Convert a Zendesk JSON export to Excel or CSV | Help Center Doctor</title>
+<meta name="description" content="Turn the JSON export of your Zendesk account into an Excel workbook or CSV files, with one row per ticket and one row per comment. Free, and your file is not uploaded: everything happens in your browser.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="converter.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-json-export-to-excel/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Convert a Zendesk JSON export to Excel or CSV">
+<meta property="og:description" content="Drop the .zip from Zendesk and get a table: one row per ticket, one row per comment. Runs in your browser, nothing is uploaded.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-json-export-to-excel/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Zendesk JSON export to Excel or CSV","url":"https://helpcenterdoctor.app/zendesk-json-export-to-excel/","description":"Turns the JSON export of a Zendesk account into an Excel workbook or CSV files: one row per ticket, one row per comment, with users and organizations. The file is read in the browser and is not uploaded.","applicationCategory":"BusinessApplication","operatingSystem":"Any","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Pablo Simón"},"publisher":{"@type":"Organization","name":"Help Center Doctor","url":"https://helpcenterdoctor.app/"}}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is my Zendesk data uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The page reads the file in your browser tab and writes the result there. After it has loaded it makes no request to any server, and its own security policy tells the browser to refuse any connection its code might open. You can switch off the internet before you add the file, and the conversion still works."}},
+{"@type":"Question","name":"Why do other JSON tools reject the Zendesk export?","acceptedAnswer":{"@type":"Answer","text":"Because the file as a whole is not one JSON document. Zendesk writes one record per line, a format called NDJSON, so a tool that expects a single document stops at the second line. This page reads the file line by line."}},
+{"@type":"Question","name":"Can Zendesk export ticket comments to CSV?","acceptedAnswer":{"@type":"Answer","text":"No. Zendesk's CSV export leaves out comments and descriptions, and the CSV of a view has only what the view shows. The JSON export has the comments inside each ticket. This page turns them into a table with one row per comment, as CSV or Excel."}},
+{"@type":"Question","name":"Why are the comments of some tickets missing?","acceptedAnswer":{"@type":"Answer","text":"Zendesk leaves the comments out when a single ticket has more than 1 MB of data, and adds a second file with those tickets and an error message. This page lists their numbers and marks them in the column Export note, so that you can look them up in Zendesk or read them through the API."}},
+{"@type":"Question","name":"Which Zendesk plans have the JSON export?","acceptedAnswer":{"@type":"Answer","text":"Suite Growth, Professional, Enterprise and Enterprise Plus, and Support Professional and Enterprise. It is switched off at first: the account owner has to ask Zendesk Customer Support for it. Team plans do not have it, but every plan can use the Zendesk API."}},
+{"@type":"Question","name":"How large can the file be?","acceptedAnswer":{"@type":"Answer","text":"The largest export we have tried had 980 MB of JSON, with 236,000 tickets and 1,125,000 comments. On a laptop with 16 GB of memory it took 23 seconds to read, 19 seconds to write as CSV and 62 seconds as Excel. The page reads a file in small pieces and never loads it as a whole, so a larger one may work too."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Free tool · 2 January 2027</span>
+      <h1>Convert a Zendesk JSON export to Excel or CSV</h1>
+      <p class="lead">Zendesk's account export gives you the comments of your tickets as JSON, and there is nothing in Zendesk to turn that file into a table. This free page does it: one row per ticket and one row per comment, in an Excel workbook or in CSV files. It works inside your browser, and your file is not uploaded.</p>
+    </div>
+  </section>
+
+  <section class="tool" id="cv-tool" aria-labelledby="cv-h">
+    <div class="container">
+      <div class="tool-card" id="cv-add">
+        <h2 id="cv-h">Add your export</h2>
+        <div class="drop" id="cv-drop">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+          <p class="drop-main">Drop the .zip from Zendesk here</p>
+          <p class="hint">Or the .json files inside it, or the unzipped folder. Several at once are fine.</p>
+          <div class="btn-group">
+            <button type="button" class="btn btn-primary" id="cv-choose">Choose files</button>
+            <button type="button" class="btn btn-secondary" id="cv-sample">Try it with sample data</button>
+          </div>
+          <input type="file" id="cv-files" multiple hidden aria-label="Files of the export" tabindex="-1">
+        </div>
+        <div id="cv-error" class="form-error" role="alert" hidden></div>
+        <div id="cv-reading" hidden></div>
+        <noscript><p class="callout callout-warning">The converter runs in your browser and needs JavaScript.</p></noscript>
+        <p class="tool-privacy"><strong>Your file stays on your device.</strong> Once this page has loaded it makes no request to any server, so it also works with the internet switched off. Nothing is kept when you close the tab.</p>
+      </div>
+      <div id="cv-report" hidden></div>
+      <p id="cv-live" class="sr-only" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <div class="container below">
+    <div class="prose">
+      <h2 id="result">What you get</h2>
+      <table>
+        <thead><tr><th>Table</th><th>Columns that are selected at first</th></tr></thead>
+        <tbody>
+          <tr><td>Tickets, one row each</td><td>Number, subject, status, priority, type, channel, requester, organization, assignee, group, tags, dates, satisfaction, every custom field in use, and the number of public comments and internal notes</td></tr>
+          <tr><td>Comments, one row each</td><td>Ticket number and subject, date, author, public or internal, channel, the full text, names and links of the attachments</td></tr>
+          <tr><td>Users</td><td>Name, email, role, phone, organization, tags and dates, if you add the users export</td></tr>
+          <tr><td>Organizations</td><td>Name, domains, tags, details, notes and dates, if you add the organizations export</td></tr>
+        </tbody>
+      </table>
+      <p>Everything else in the file is in the list of columns as well, switched off until you want it. Nothing is dropped without telling you: the page counts the lines it could not read, the records that came twice and the tickets without comments, and it names the files and lists it did not use.</p>
+      <p>Customers can write anything, and a spreadsheet may run a text that starts with =, +, - or @ as a formula. OWASP calls this <a href="https://community.owasp.org/attacks/CSV_Injection" rel="noopener">CSV injection</a>. Here such a text is written so that it stays text.</p>
+
+      <h2 id="export">How to get the JSON export from Zendesk</h2>
+      <p>The steps come from Zendesk's article <a href="https://support.zendesk.com/hc/en-us/articles/4408886165402-Exporting-ticket-user-or-organization-data-from-your-account" rel="noopener">Exporting ticket, user, or organization data from your account</a>, read on 2 January 2027.</p>
+      <ol>
+        <li><strong>Check your plan.</strong> The export is part of Suite Growth, Professional, Enterprise and Enterprise Plus, and of Support Professional and Enterprise. Team plans do not have it, and sandboxes have no JSON export.</li>
+        <li><strong>Have it switched on.</strong> Exports are off in every account at first. The account owner has to ask Zendesk Customer Support for them and name the subdomain. After that, admins and agents whose <a href="https://support.zendesk.com/hc/en-us/articles/4408827353370-Where-is-the-data-export-option" rel="noopener">custom role allows it</a> can export, at first only those with an email address on the account owner's domain (<a href="https://support.zendesk.com/hc/en-us/articles/5388932900250-Restricting-account-data-exports" rel="noopener">where to change that</a>).</li>
+        <li><strong>Run it.</strong> In Admin Center go to Account → Tools → Reports and open the Export tab. Under JSON export choose a date range and then tickets, users or organizations, and click <strong>Export</strong>. Export the users too if you want every author by name: the tickets name the requester and the assignee, other people only have a number there.</li>
+        <li><strong>Wait for the email.</strong> It brings a link to a .zip file that works for at least three days. Zendesk says the export can take from a few minutes to a day or more.</li>
+        <li><strong>Add the .zip to this page</strong> as it is. The tickets and the users can go in together.</li>
+      </ol>
+
+      <h2 id="contents">What the file contains, and what it leaves out</h2>
+      <ul>
+        <li><strong>One record per line.</strong> The format is NDJSON. Zendesk explains that <a href="https://support.zendesk.com/hc/en-us/articles/4951317624346-Why-is-my-full-JSON-export-not-valid-JSON" rel="noopener">the file as a whole is not valid JSON</a> and that a large one can crash a text editor.</li>
+        <li><strong>Dates of the last change.</strong> The date range normally goes by the last update of a ticket, not by its creation, so an old ticket can be in a recent export, and the same ticket in two of them. This page keeps the latest copy that has the comments. Times are in UTC. Accounts with more than one million tickets get 31 days at a time.</li>
+        <li><strong>Tickets over 1 MB come without comments.</strong> A second file in the .zip repeats them with an error message. This page gives you their numbers and marks them in the column "Export note".</li>
+        <li><strong>Attachments are links, not files.</strong> A link that ends in <code>.json</code> opens <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/ticket-attachments/#show-attachment" rel="noopener">a small record</a> for agents who are signed in to Zendesk, and the address of the file is in it under <code>content_url</code>. In some accounts <a href="https://support.zendesk.com/hc/en-us/articles/4408821088282-How-can-I-download-all-attachments-in-a-ticket" rel="noopener">attachments are private</a>: their links only work for people who are signed in, and can expire.</li>
+        <li><strong>Custom fields have numbers, not names.</strong> To get the names, open <code>https://yoursubdomain.zendesk.com/api/v2/ticket_fields.json</code> in a tab where you are signed in to Zendesk, save the page as <code>ticket_fields.json</code> and add it together with the export.</li>
+        <li><strong>Messaging conversations</strong> are stored differently from email. Their transcript <a href="https://support.zendesk.com/hc/en-us/articles/7513261399706-How-to-export-messaging-ticket-comments-with-author-information" rel="noopener">has no author ID</a>, so the author can be empty there.</li>
+        <li><strong>Not in the export:</strong> tickets of AI agents, anything that changed in the last six minutes before you asked for it, and any email address of a user except the primary one.</li>
+      </ul>
+
+      <h2 id="excel">Opening the CSV in Excel</h2>
+      <p>If the file is for somebody who works in Excel, choose Excel above and skip this part: there, dates are dates, number fields are numbers, long IDs keep every digit and 00123 stays 00123. With a CSV, Excel decides by itself what each value is:</p>
+      <ul>
+        <li><strong>Accents</strong> come out right with a double click, because the file starts with the mark that <a href="https://support.microsoft.com/en-us/excel/opening-csv-utf-8-files-correctly-in-excel" rel="noopener">tells Excel it is UTF-8</a>.</li>
+        <li><strong>Long numbers.</strong> Excel shows an ID such as 360012345678901 as 3.6E+14, <a href="https://support.microsoft.com/en-us/excel/keeping-leading-zeros-and-large-numbers" rel="noopener">keeps only 15 digits and removes leading zeros</a>. To prevent that, import the file with Data → From Text/CSV → Transform Data and set those columns to Text.</li>
+        <li><strong>Everything in one column</strong> means the wrong separator. Excel follows the region of the computer: choose Semicolon above where numbers have a decimal comma.</li>
+        <li><strong>Dates</strong> such as 2026-07-15T15:48:42Z stay text in Excel. With "My time zone" they are written as 2026-07-15 17:48:42, which Excel reads as a date.</li>
+      </ul>
+
+      <h2 id="without">Without the account export</h2>
+      <ul>
+        <li><strong>A few tickets, on any plan.</strong> While you are signed in to Zendesk as an agent, open <code>https://yoursubdomain.zendesk.com/api/v2/tickets/1234/comments.json</code> with the number of your ticket, save the page and add it here. You get the comments of that ticket as a table, up to 100 from one page, with numbers instead of names for the authors. The page does not say which ticket it is, so put the ticket number in the name of the file: the table has a column with that name.</li>
+        <li><strong>Many tickets, on any plan.</strong> Use a script with the Zendesk API, or an app. We compare the ways in <a href="../export-zendesk-tickets-with-comments/">exporting Zendesk tickets with comments</a>.</li>
+        <li><strong>A view as CSV</strong> <a href="https://support.zendesk.com/hc/en-us/articles/5521220496154-Exporting-a-view-of-tickets-to-a-CSV-file" rel="noopener">works on every plan</a>, but <a href="https://support.zendesk.com/hc/en-us/articles/4408886501786-Can-I-export-a-select-group-of-tickets-to-a-CSV-file" rel="noopener">contains only what the view shows</a>: no comments, and no archived tickets.</li>
+        <li><strong>The XML export</strong> has comments, but it ends at 500 MB or about 200,000 tickets and leaves out custom ticket fields. This page does not read XML.</li>
+      </ul>
+
+      <h2 id="app">When our app is the better way, and when it is not</h2>
+      <p>We make an app for this job, <a href="../data-custodian/">Data Custodian</a>. It runs inside Zendesk Support with your own sign-in. You search by status, dates, tags, organization or custom fields, see the exact number of tickets, and export them with their comments to CSV, Excel or JSON. Like here, you get one row per comment, and attachments by name and link. It needs neither the account export nor an API token. The free plan includes 500 exported rows a month, the paid plans have no limit and start with a 14-day trial.</p>
+      <p>We have also built a smaller app that does only the export, <a href="../ticket-export/">Ticket Export</a>: a view or a search as CSV, Excel or JSON, with every comment as a row of its own if you want. It is free for 1,000 exported rows a month. It is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it.</p>
+      <p>An app is the better way for a selection of tickets, for an export you repeat, or when the account export is not available. For one complete copy of a large account, take Zendesk's own export and convert it on this page. That costs nothing.</p>
+
+      <h2 id="limits">Limits</h2>
+      <p>Measured on 2 January 2027 with invented exports, in Chromium 151, on a laptop with 16 GB of memory that was busy with other programs as well:</p>
+      <table class="limits">
+        <thead><tr><th>Export</th><th>Reading</th><th>CSV</th><th>Excel</th></tr></thead>
+        <tbody>
+          <tr><td>130 MB of JSON in a .zip of 12 MB: 60,000 tickets, 76,000 comments</td><td>4 s</td><td>4 s</td><td>9 s</td></tr>
+          <tr><td>490 MB of JSON in a .zip of 40 MB: 118,000 tickets, 560,000 comments</td><td>10 s</td><td>10 s</td><td>26 s</td></tr>
+          <tr><td>980 MB of JSON in a .zip of 80 MB: 236,000 tickets, 1,125,000 comments</td><td>23 s</td><td>19 s</td><td>62 s</td></tr>
+        </tbody>
+      </table>
+      <p>The page reads the file in small pieces, so it is never in memory as a whole: with the largest one the browser used less than 1 GB of memory. We have not tried a larger export. The finished file also has to find room in the browser. If it does not, the page says so, and CSV, fewer columns or one file at a time will help.</p>
+      <ul>
+        <li><strong>Excel</strong> has room for <a href="https://support.microsoft.com/en-us/excel/excel-specifications-and-limits" rel="noopener">1,048,576 rows on a sheet and 32,767 characters in a cell</a>. A longer table continues on the next sheet, which we tried with 1.1 million comments. A longer text is cut in its cell and complete on a sheet of its own. The page tells you when either happens.</li>
+        <li><strong>Browsers.</strong> Reading a .zip and writing Excel needs Chrome or Edge 103, Firefox 113, Safari 16.4 or anything newer. We have tried it in Chromium 151, which Chrome and Edge are built on, in Firefox 153 and in WebKit 26.5, the engine of Safari.</li>
+        <li><strong>Phones</strong> are fine for small files. Use a computer for a whole account.</li>
+      </ul>
+
+      <h2 id="privacy">Privacy</h2>
+      <p>No server receives your file. The page reads it inside the browser tab and makes the result there too. Its security policy tells the browser to refuse any connection its code might open (<code>connect-src 'none'</code>, visible in its source). To see it for yourself, load this page, switch off the internet and convert a file. No cookies, no analytics. See the <a href="../privacy/#site">privacy policy</a>.</p>
+      <p>The result is a file full of customer data, like the export itself. Keep it where you would keep the export, and delete it when the job is done.</p>
+
+      <h2 id="faq">Questions</h2>
+    </div>
+    <div class="faq prose">
+      <details>
+        <summary>Is my Zendesk data uploaded anywhere?</summary>
+        <div><p>No. The page reads the file in your browser tab and writes the result there. After it has loaded it makes no request to any server, and its own security policy tells the browser to refuse any connection its code might open. You can switch off the internet before you add the file, and the conversion still works.</p></div>
+      </details>
+      <details>
+        <summary>Why do other JSON tools reject the Zendesk export?</summary>
+        <div><p>Because the file as a whole is not one JSON document. Zendesk writes one record per line, a format called NDJSON, so a tool that expects a single document stops at the second line. This page reads the file line by line.</p></div>
+      </details>
+      <details>
+        <summary>Can Zendesk export ticket comments to CSV?</summary>
+        <div><p>No. Zendesk's CSV export leaves out comments and descriptions, and the CSV of a view has only what the view shows. The JSON export has the comments inside each ticket. This page turns them into a table with one row per comment, as CSV or Excel.</p></div>
+      </details>
+      <details>
+        <summary>Why are the comments of some tickets missing?</summary>
+        <div><p>Zendesk leaves the comments out when a single ticket has more than 1 MB of data, and adds a second file with those tickets and an error message. This page lists their numbers and marks them in the column Export note, so that you can look them up in Zendesk or read them through the API.</p></div>
+      </details>
+      <details>
+        <summary>Which Zendesk plans have the JSON export?</summary>
+        <div><p>Suite Growth, Professional, Enterprise and Enterprise Plus, and Support Professional and Enterprise. It is switched off at first: the account owner has to ask Zendesk Customer Support for it. Team plans do not have it, but every plan can use the Zendesk API.</p></div>
+      </details>
+      <details>
+        <summary>How large can the file be?</summary>
+        <div><p>The largest export we have tried had 980 MB of JSON, with 236,000 tickets and 1,125,000 comments. On a laptop with 16 GB of memory it took 23 seconds to read, 19 seconds to write as CSV and 62 seconds as Excel. The page reads a file in small pieces and never loads it as a whole, so a larger one may work too.</p></div>
+      </details>
+    </div>
+    <div class="prose">
+      <div class="callout">
+        <p>This page is made by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. For plans and limits, Zendesk's pages linked above are the authority.</p>
+      </div>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian and Ticket Export, the apps named on this page. The converter is free and works without them.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within two business days. If a file does not convert, write what the page says. Please do not send the file: it contains your customers' data.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>Only some tickets, or every month?</h2>
+      <p>Data Custodian exports the tickets you search for, with their comments, from inside Zendesk Support. The free plan includes 500 exported rows a month.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../data-custodian/">Data Custodian</a>
+        <a class="btn btn-secondary btn-lg" href="../export-zendesk-tickets-with-comments/">Compare the ways to export</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+<script src="converter.js" defer></script>
+</body>
+</html>

@@ -63,11 +63,14 @@
             <li><a href="#article-templates">Help Center Article Templates</a></li>
             <li><a href="#proactive-outreach">Proactive Outreach</a></li>
             <li><a href="#data-custodian">Data Custodian</a></li>
-            <li><a href="#ticket-export">Ticket Export</a></li>
             <li><a href="#ticket-print-pdf">Ticket Print &amp; PDF</a></li>
             <li><a href="#security-audit">Security Audit &amp; Evidence</a></li>
             <li><a href="#config-guardian">Config Guardian</a></li>
             <li><a href="#assignment-control">Assignment Control for Groups &amp; Agents</a></li>
+            <li><a href="#ticket-export">Ticket Export</a></li>
+            <li><a href="#client-reports">Client Reports &amp; Ticket Reporting</a></li>
+            <li><a href="#sla-breach-report">SLA Breach Report for First Reply Time</a></li>
+            <li><a href="#ticket-qa-scorecards">Ticket QA Scorecards &amp; Agent Coaching</a></li>
           </ul>
         </li>
         <li><a href="#links">Links and pictures on other websites</a></li>
@@ -85,21 +88,21 @@
 
       <h2 id="who">1. Who we are and what this covers</h2>
       <p>The apps and this website are made by Pablo Simón, an independent software developer based in Ireland ("we", "us"). You can write to us at <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. We are not part of Zendesk, Inc., and Zendesk does not endorse our apps.</p>
-      <p>This policy covers the twelve apps in the list above, from the Free plan to the largest one, and this website with its demo.</p>
+      <p>This policy covers all the apps in the list above, from the Free plan to the largest one, and this website with its demo.</p>
 
       <h2 id="what">2. What all our apps have in common</h2>
       <p>You install an app from the Zendesk Marketplace. It runs in the browser of the person who opens it, inside Zendesk, with that person's own permissions: it cannot see or change more than Zendesk lets that person see or change. No server of ours takes part.</p>
 
       <h3 id="reads">What every app reads when it opens</h3>
-      <p>The name of your Zendesk account (its subdomain), your Zendesk plan, your plan of the app, and your own Zendesk profile, such as your name, e-mail address, role, groups and language. What else an app reads is in <a href="#apps">section 3</a>.</p>
+      <p>The name of your Zendesk account (its subdomain), your Zendesk plan, your plan of the app and the number of its installation, and your own Zendesk profile, such as your name, e-mail address, role, groups and language. What else an app reads is in <a href="#apps">section 3</a>.</p>
 
       <h3 id="writes">When an app writes to Zendesk</h3>
       <p>Only after somebody in your team does something in the app that asks for it. What each app can write is in <a href="#apps">section 3</a>. An app that nobody has open does nothing.</p>
 
       <h3 id="stores">Where data is kept</h3>
       <ul>
-        <li><strong>In your browser.</strong> Each app keeps its settings and working data in the storage of the browser (IndexedDB), apart from the other apps and apart for each Zendesk account. It stays on that computer, without an end date, until you clear it. People who share a browser also share this data. Most apps keep an activity list there, with the last few hundred things done in the app. Every app also keeps a small note about each person who uses it there, so that it does not keep asking for a review: when they started, how often the app did its work for them, and what they answered.</li>
-        <li><strong>In the settings of the app, inside Zendesk.</strong> Some apps have settings that the whole account shares. Zendesk stores them together with the installation of the app, with the name of the administrator who saved them last and the date. Only administrators can change them. Agents can read them through Zendesk's API, so do not write anything confidential there. The app keeps a copy of them in the browser.</li>
+        <li><strong>In your browser.</strong> Each app keeps its settings and working data in the storage of the browser, apart from the other apps and apart for each Zendesk account. It stays on that computer, without an end date, until you clear it. People who share a browser also share this data. Most apps keep an activity list there, with the last few hundred things done in the app. Every app also keeps a small note about each person who uses it there, so that it does not keep asking for a review: when they started, how often the app did its work for them, and what they answered. In Ticket QA Scorecards the note is only the date on which the app asked.</li>
+        <li><strong>In the settings of the app, inside Zendesk.</strong> Some apps have settings that the whole account shares. Zendesk stores them together with the installation of the app, in most apps with the name of the administrator who saved them last and the date. Only administrators can change them. Agents can read them through Zendesk's API, so do not write anything confidential there. The app keeps a copy of them in the browser.</li>
         <li><strong>In records inside your Zendesk.</strong> Data Custodian, Security Audit &amp; Evidence and Config Guardian can keep records in custom objects of your own account. They do so only after an administrator switches it on.</li>
         <li><strong>In files</strong> that you save on your computer: see <a href="#files">section 5</a>.</li>
       </ul>
@@ -122,7 +125,7 @@
       <dl class="kv">
         <dt>Reads</dt><dd>The same as Help Center Doctor.</dd>
         <dt>Writes</dt><dd>Nothing.</dd>
-        <dt>In the browser</dt><dd>The last scan, with the text of the articles and the names and roles of their authors, the results of the link check, your settings and the activity list.</dd>
+        <dt>In the browser</dt><dd>The last scan, with the text of the articles and the names and roles of their authors, the results of the link check, your settings, the findings you hid and the activity list.</dd>
         <dt>Clear local data</dt><dd>The same as in Help Center Doctor, also for other brands.</dd>
       </dl>
 
@@ -169,15 +172,6 @@
         <dt>Clear local data</dt><dd>Removes what is in the browser, except the number of rows exported this month. The shared settings and the evidence records stay in Zendesk.</dd>
       </dl>
 
-      <h3 id="ticket-export">Ticket Export (on the Marketplace: Export Tickets to CSV, Excel, JSON)</h3>
-      <dl class="kv">
-        <dt>Reads</dt><dd>When it opens: your agents and administrators with their Zendesk profiles, groups, brands, ticket forms, fields, statuses and languages. When you choose to export a view: the list of your views. When you search, load a view or export: the tickets with their metrics, their comments if you ask for them, and the people and organizations on them. You can also search people and organizations.</dd>
-        <dt>Writes</dt><dd>Only the searches that an administrator shares with the team. It cannot change or delete a ticket, a person or an organization.</dd>
-        <dt>In the browser</dt><dd>Your settings and searches, the history of exports (who made each file and when, its name, the number of rows, what was missing in it, and the search and the columns behind it), the profiles of your agents, the structure of your account and the number of rows exported this month. No tickets, no comments and no activity list.</dd>
-        <dt>In Zendesk</dt><dd>The shared searches.</dd>
-        <dt>Clear local data</dt><dd>Removes what is in the browser, except the number of rows exported this month, because that limit belongs to the plan. The shared searches stay in Zendesk.</dd>
-      </dl>
-
       <h3 id="ticket-print-pdf">Ticket Print &amp; PDF</h3>
       <dl class="kv">
         <dt>Reads</dt><dd>When it opens: your agents and administrators with their Zendesk profiles, groups, brands, ticket forms, ticket fields and views. In the panel beside a ticket, it reads that ticket with its comments as soon as the panel opens. Otherwise it reads the tickets that you choose, with their comments, metrics, the names of their attachments, and the people and organizations on them.</dd>
@@ -207,12 +201,49 @@
 
       <h3 id="assignment-control">Assignment Control for Groups &amp; Agents</h3>
       <dl class="kv">
-        <dt>Reads</dt><dd>In every ticket that an agent opens: who is signed in (name, role, groups, tags, organizations and language), the assignee, the brand, the ticket form and the choices of the assignee field. When somebody opens the list of what is hidden, the names of the agents in it. When a rule shows only certain agents, whether those agents can still get tickets. It reads neither the messages nor who sent them. In the page for administrators: groups, agents and administrators (name, e-mail address, role, tags, organizations and groups), custom roles, the names of the organizations that you search or that are in your rules, brands, ticket forms, active triggers, numbers of unsolved tickets, and the list of installed apps with the settings of Zendesk's old Assignment Control.</dd>
+        <dt>Reads</dt><dd>In every ticket that an agent opens: who is signed in (name, role, groups, tags, organizations and language), the assignee, the brand, the ticket form and the choices of the assignee field. When somebody opens the list of what is hidden, the names of the agents in it. When a rule shows only certain agents, whether those agents can still get tickets. It reads neither the messages nor who sent them. In the page of the app in the left bar: groups, agents and administrators (name, e-mail address, role, tags, organizations and groups), custom roles, the names of the organizations that you search or that are in your rules, brands, ticket forms and numbers of unsolved tickets. For administrators also the active triggers, and the list of installed apps with the settings of Zendesk's old Assignment Control.</dd>
         <dt>Writes</dt><dd>The rules, when an administrator saves them. Tickets that are open at that moment then get a signal that says only when the rules were saved. It changes no tickets, groups or agents.</dd>
         <dt>In the browser</dt><dd>Changes that you have not saved yet, your language and small notes, such as a hint you closed. Each browser tab also keeps, until you close the tab, a copy of the rules, without the names of the people who changed them, and of your plan, and which of the agents in the rules can no longer get tickets.</dd>
         <dt>In Zendesk</dt><dd>The rules, with the name of the administrator who saved them and the date. On Pro also the last 20 changes, with the names of groups and agents. Agents can read all this through Zendesk's API, and the app can show them the names of hidden groups and agents.</dd>
         <dt>Clear local data</dt><dd>Removes what is in the browser. Another open tab keeps its copy of the rules until you close it. The rules stay in Zendesk.</dd>
       </dl>
+
+      <h3 id="ticket-export">Ticket Export (full name: Export Tickets to CSV, Excel, JSON)</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>When it opens: your agents and administrators with their Zendesk profiles, groups, brands, ticket forms, fields and statuses. When you choose to export a view: the list of your views. When you search, load a view or export: the tickets with their metrics, their comments if you ask for them, and the people and organizations on them. You can also search people and organizations.</dd>
+        <dt>Writes</dt><dd>Only the searches that an administrator shares with the team. It cannot change or delete a ticket, a person or an organization.</dd>
+        <dt>In the browser</dt><dd>Your settings and searches, the history of exports (who made each file and when, its name, the number of rows, what was missing in it, and the search and the columns behind it), the names and e-mail addresses of your agents, the structure of your account and the number of rows exported this month. No tickets, no comments and no activity list.</dd>
+        <dt>In Zendesk</dt><dd>The shared searches.</dd>
+        <dt>Clear local data</dt><dd>Removes what is in the browser, except the number of rows exported this month, because that limit belongs to the plan. The shared searches stay in Zendesk.</dd>
+      </dl>
+
+      <h3 id="client-reports">Client Reports &amp; Ticket Reporting</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>When it opens: your role, your time zone and your ID number in Zendesk and, if you are an administrator, your organizations (name, ID number and domains), your drop-down ticket fields and the list of clients that it keeps in Zendesk. When an administrator clicks Read tickets: all the tickets that were created in the chosen dates and in the earlier periods for the comparison, also those of clients that were not chosen, because the app checks which organization each ticket belongs to. It uses their number, organization, creation date, status, priority, type and rating, the times of reply and solution, whether only an AI agent handled them, and one drop-down field if you choose one. In the same answer Zendesk sends the whole ticket, also its subject, its first message and, when it came by e-mail, the name and address of the sender. The app does not use, show or keep them. For an agent it reads no organizations and no tickets.</dd>
+        <dt>Writes</dt><dd>It changes no tickets, organizations or people. On Free and Pro, after an administrator has saved reports, it writes down which clients were saved this month.</dd>
+        <dt>In the browser</dt><dd>The options of your reports, with your company name, logo, colour and time zone. The ID numbers of the clients that you chose or left out, with the language of their reports. Your notes for clients, until you close the browser tab. On Free and Pro also a copy of the list of clients saved this month. The small note about asking for a review that every app keeps. No tickets and no names of clients.</dd>
+        <dt>In Zendesk</dt><dd>On Free and Pro: the month, and the ID numbers of the clients whose reports were saved in it, to count what the plan includes. No name of a person is in it. A new month replaces the old one. On Business: nothing.</dd>
+        <dt>Clear local data</dt><dd>Removes what is in the browser. The list in Zendesk stays, because it belongs to the plan of the account.</dd>
+      </dl>
+
+      <h3 id="sla-breach-report">SLA Breach Report for First Reply Time</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>When it opens: your ID number, role, language and time zone in Zendesk and, if you are an administrator, the names of your views and how many tickets there are in the days or the view on the first screen. When an administrator chooses other tickets: how many there are. When an administrator starts a review: these tickets and, for a comparison, those of the days before, with their number, group, assignee, status, priority, channel, subject, the dates of creation and last update, the ID number of the customer, and whether the ticket was merged; their SLA events; their history, of which it uses the changes of group, assignee and schedule, and of each comment the time, the ID number of its author and whether it is public; and your groups, schedules with holidays, and the names of the agents who were assigned. In the same answers Zendesk sends the whole ticket with its comments, also internal notes, and the names and addresses in them. The app does not use, show or keep the rest of it. For an agent it reads no tickets.</dd>
+        <dt>Writes</dt><dd>Nothing. The app only reads.</dd>
+        <dt>In the browser</dt><dd>The totals of up to 24 reviews, with groups and handoffs as ID numbers, and the name of the view or the dates. Your last choices on the first screen. The actions that you write down or take from the report, which can have names of groups, with the name of a person if you add one. The small note about asking for a review that every app keeps. No tickets, no subjects and no customers.</dd>
+        <dt>In files</dt><dd>The report and the CSV files have ticket numbers, groups, SLA policies and times. They have no subjects, customers or agents. The report also has your open actions.</dd>
+        <dt>Clear local data</dt><dd>Removes all of this from the browser. Files that you saved stay where you saved them.</dd>
+      </dl>
+
+      <h3 id="ticket-qa-scorecards">Ticket QA Scorecards &amp; Agent Coaching</h3>
+      <dl class="kv">
+        <dt>Reads</dt><dd>When it opens: your name, role, language, time zone and ID number in Zendesk, and your plan of the app. In the form for a new review: the people on your team (name, e-mail address, role) and their groups. When somebody draws a sample: the tickets solved in the chosen dates that belong to the chosen people, with their number, subject, channel, dates, tags, requester and assignee, and the conversations of the tickets that it checks, to see who replied. In the same answers Zendesk sends the whole ticket, also its first message and, when it came by e-mail, the name and address of the sender. The app does not keep them. When a ticket is open for scoring: its whole conversation, with internal notes, calls, chats and the names of the people in it.</dd>
+        <dt>Writes</dt><dd>Nothing. The app only reads.</dd>
+        <dt>In the browser</dt><dd>For each Zendesk account and each user: the number, subject, creation date and channel of the tickets in the reviews, and which members of the team replied to them. The ID numbers and channels of more tickets that could still be drawn, up to 1,000 for each person and channel. The names and ID numbers of the people who are reviewed, and the filters of each review. What the reviewers write about these people: scores, causes, notes, agreements, summaries of one-to-ones and calibrations, with the name of the person who scored. The scorecards. The date of your last backup, the language that you choose in the app, and the date on which the app asked you for a review on the Marketplace, which it does once. Until you close the browser tab, the page of the app that was open. No conversations, and no names of customers, unless they are in the subject of a ticket or somebody writes them in a note. No browser promises to keep this data for ever, and Safari may delete it when it is closed, so save a backup regularly.</dd>
+        <dt>In files</dt><dd>Only when somebody saves them. Reports have the name of the person, ticket numbers, scores and notes, and the subjects of the tickets if that is switched on. A backup has everything that is in the browser. It is not encrypted unless you give it a passphrase. A calibration file has ticket numbers, the names of agents and of the person who sends it, the name and dates of the review, and the scorecard. The one that comes back also has the scores and notes of the colleague.</dd>
+        <dt>Clear local data</dt><dd>It is in the page Backup and data. It removes everything that the app keeps in this browser for this Zendesk account and this user, also what was saved while the account had another address. Safari may not show the app what is under an earlier address, so there you delete the data of the website in the settings of Safari. Files that you saved stay where you saved them.</dd>
+      </dl>
+      <p><strong>Your staff.</strong> This app holds what a supervisor thinks of the work of colleagues. Nobody sees it in Zendesk, and it never reaches us. Your organization is responsible for telling the people who are reviewed about it, for a good reason to do it, for who may read the scores and for how long they are kept, as the law of your country asks. Anyone who can use the same browser, or who has a backup without a passphrase, can read the notes.</p>
 
       <h2 id="links">4. Links and pictures on other websites</h2>
       <p>Articles, messages and tickets can contain links and pictures that are on other websites. Those websites get a request in three cases:</p>
@@ -247,6 +278,7 @@
       <h2 id="delete">10. Deleting data</h2>
       <ul>
         <li><strong>In the browser.</strong> Open the app, go to Settings and choose <strong>Clear local data</strong>. It works for that app, in that browser, for the Zendesk account you are in. If you used the app in other browsers too, do it there as well.</li>
+        <li>In Ticket QA Scorecards &amp; Agent Coaching, <strong>Clear local data</strong> is in the page Backup and data. It works for the person who is signed in.</li>
         <li><strong>If the app is already uninstalled,</strong> or if you scanned other brands with Help Center Doctor or Help Center Link Checker, go to the settings of your browser and delete the data of the websites whose address ends in <code>apps.zdusercontent.com</code>. Zendesk serves its apps from there, so this also removes what other Zendesk apps keep in that browser.</li>
         <li><strong>In Zendesk.</strong> When you uninstall an app, its installation is removed from Zendesk, and with it the settings that were stored there. If you want to keep them, export them or write them down first. What was made in your Zendesk with an app stays until you delete it: articles, tickets, tags, triggers, views and the records in custom objects.</li>
         <li><strong>Files</strong> on your computer are deleted like any other file.</li>
@@ -260,7 +292,9 @@
 
       <h2 id="site">12. This website and the demo</h2>
       <p>This website is made of plain pages, without cookies and without analytics. It is hosted on GitHub Pages, and GitHub records the IP address of visitors for security, as it <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">explains in its documentation</a>.</p>
-      <p>The demo runs an app with made-up data in your browser. It does not connect to any Zendesk account, and what you do in it stays in your browser. The free <a href="../zendesk-help-center-checker/">help center checker</a> also runs in your browser: it asks the public Help Center API of the address you type, directly and without cookies. Neither the address nor the results are sent to us or kept.</p>
+      <p>The demo runs an app with made-up data in your browser. It does not connect to any Zendesk account, and what you do in it stays in your browser. The free <a href="../zendesk-help-center-checker/">help center checker</a> also runs in your browser: it asks the public Help Center API of the address you type, directly and without cookies. Neither the address nor the results are sent to us or kept. The free <a href="../zendesk-json-export-to-excel/">converter for Zendesk's JSON export</a> works inside your browser as well: the file that you add is never sent anywhere, and nothing is stored.</p>
+
+      <p>The page of the demo loads the App Framework from Zendesk, as every app inside Zendesk does, so Zendesk sees the IP address of its visitors.</p>
 
       <h2 id="changes">13. Changes to this policy</h2>
       <p>This policy replaces the one of 5 September 2026, which only described Help Center Doctor. If an app starts to read, keep or send something that is not in this page, we change the page and its date before that version of the app is released, and say so in the <a href="../changelog/">changelog</a>.</p>

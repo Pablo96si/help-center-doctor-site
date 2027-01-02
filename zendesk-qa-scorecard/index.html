@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zendesk QA scorecard: review tickets fairly | Help Center Doctor</title>
+<meta name="description" content="A QA scorecard to copy for Zendesk tickets, how many tickets to review for each agent, how to draw them at random with Explore, search or a view, and how to calibrate two reviewers.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/zendesk-qa-scorecard/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Zendesk QA scorecard: how to review tickets fairly">
+<meta property="og:description" content="A scorecard to copy, how many tickets for each agent, how to draw them at random with Zendesk's own tools, and a calibration that takes an hour.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/zendesk-qa-scorecard/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many tickets should I review for each agent?","acceptedAnswer":{"@type":"Answer","text":"Five a week are enough to have something to talk about. For a statement about how good somebody is, add up at least twenty."}},
+{"@type":"Question","name":"Can Zendesk pick random tickets?","acceptedAnswer":{"@type":"Answer","text":"Yes, in Explore, with a calculated metric and the formula RANDOM(). Views and the search cannot sort at random."}},
+{"@type":"Question","name":"Should I review tickets with a bad satisfaction rating?","acceptedAnswer":{"@type":"Answer","text":"Yes, but apart from the random sample. They show what went wrong, not how somebody usually works."}},
+{"@type":"Question","name":"Who should the score go to when two agents worked on a ticket?","acceptedAnswer":{"@type":"Answer","text":"To the one who wrote most of the public replies, or to nobody. Decide it once and write it into your rules."}}
+]}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Guide · 2 January 2027</span>
+      <h1>Zendesk QA scorecard: how to review tickets fairly</h1>
+      <p class="lead">A fair ticket review needs three things: a short scorecard that everybody knows, tickets that nobody chose, and two reviewers who would give about the same score. This page has a scorecard to copy, the number of tickets for each agent, three ways to draw them at random with Zendesk's own tools, and a calibration that takes an hour.</p>
+      <p class="days-left">Start with six criteria, five random tickets for each agent and one conversation.</p>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+      <h2 id="scorecard">A scorecard to copy</h2>
+      <p>Six criteria are enough for e-mail and web tickets. Copy the table into a spreadsheet and change the words until they fit your team.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Criterion</th><th scope="col">Weight</th><th scope="col">What to look for</th><th scope="col">Ratings</th></tr></thead>
+        <tbody>
+          <tr><td>Understood the request</td><td>20</td><td>The reply is about what the customer asked. Nobody asks for something that is already in the ticket.</td><td>Not met, Partly, Met</td></tr>
+          <tr><td>Gave a correct solution</td><td>30</td><td>The answer is right and complete. The customer can act on it.</td><td>Not met, Partly, Met</td></tr>
+          <tr><td>Explained the next steps</td><td>15</td><td>The customer knows what happens now, who does it and by when.</td><td>Not met, Partly, Met, or N/A</td></tr>
+          <tr><td>Clear and considerate tone</td><td>20</td><td>Short sentences, no jargon, and a tone that fits the situation of the customer.</td><td>1 to 5</td></tr>
+          <tr><td>Followed the process</td><td>15</td><td>Right fields, right team, and the steps that your team has for this kind of ticket.</td><td>No, Yes, or N/A</td></tr>
+          <tr><td><strong>Protected customer data</strong></td><td>Critical</td><td>No data of another customer, and the identity was checked where your rules ask for it.</td><td>No, Yes, or N/A</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p><strong>How to work out the score.</strong> The best rating gives the whole weight, Partly gives half, and the worst gives nothing. On the scale from 1 to 5, each step is a quarter. Leave out what does not apply and divide by the weights that are left. If a critical criterion fails, the whole ticket gets 0 percent.</p>
+      <p>An example: the request was understood (20 of 20), the solution was only partly right (15 of 30), the tone was a 4 (15 of 20), the process was followed (15 of 15), and there were no next steps to explain. That is 65 of 85, or 76 percent.</p>
+      <p>A few rules that save arguments:</p>
+      <ul>
+        <li><strong>Score what you can see in the ticket.</strong> "Was motivated" cannot be seen. "Said by when" can.</li>
+        <li><strong>One thing in each criterion.</strong> If you want to write "friendly and correct", make two.</li>
+        <li><strong>One or two critical points, no more.</strong> They are for what must never happen, not for what annoys you.</li>
+        <li><strong>A note with every rating that is not the best.</strong> Without it the agent sees a number and learns nothing.</li>
+        <li><strong>Choose a pass mark and keep it.</strong> 80 percent is a usual start. It is also the <a href="https://support.zendesk.com/hc/en-us/articles/7043668650266" rel="noopener">baseline that Zendesk QA begins with</a>.</li>
+      </ul>
+      <div class="callout">
+        <p>This guide is written by an independent developer of Zendesk Marketplace apps and is not affiliated with or endorsed by Zendesk. We read the linked pages of Zendesk on 2 January 2027. They are the authority, and they can change.</p>
+      </div>
+
+      <h2 id="how-many">How many tickets for each agent</h2>
+      <p>For a talk about the work, five tickets a week are a good start. For a judgement about a person they are far too few. This is what chance alone does. Take two agents who both handle 9 of 10 tickets well:</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Tickets for each agent</th><th scope="col">A bad ticket is in the sample of one agent</th><th scope="col">The two agents are 20 points or more apart</th></tr></thead>
+        <tbody>
+          <tr><td>5</td><td>41 of 100 times</td><td>54 of 100 times</td></tr>
+          <tr><td>10</td><td>65 of 100 times</td><td>24 of 100 times</td></tr>
+          <tr><td>20</td><td>88 of 100 times</td><td>6 of 100 times</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="small muted">Our own calculation with the binomial distribution, for the share of good tickets.</p>
+      <p>So with five tickets, two equally good agents look clearly different in every second week. What follows from that:</p>
+      <ul>
+        <li>Use a small sample to find something to talk about, not to rank people.</li>
+        <li>Before you say that somebody got better or worse, add up several weeks. Four weeks with five tickets are twenty tickets.</li>
+        <li>Take the same number for everybody, and the same number from each channel.</li>
+        <li>Do not add the bad tickets that you already know. Talk about them separately, or they make the average worse than it is.</li>
+      </ul>
+      <p>How much time does it take? Measure it with your first ten tickets. If you need six minutes for a ticket, ten agents with five tickets each are five hours a week.</p>
+
+      <h2 id="explore">Draw at random in Explore</h2>
+      <p>Zendesk has <a href="https://support.zendesk.com/hc/en-us/articles/4409693231514-Explore-recipe-Auditing-a-random-selection-of-tickets" rel="noopener">a recipe for this</a>. You need Explore Professional or Enterprise, which Suite Professional and the plans above it have, and permission to make reports.</p>
+      <ol>
+        <li>Make a new report with the dataset <strong>Support - Tickets</strong>.</li>
+        <li>Under Calculations, add a <strong>Standard calculated metric</strong>. Name it Random, with the formula <code>RANDOM()</code>, and add it to Metrics.</li>
+        <li>Filter by date, and by group or channel if you need it.</li>
+        <li>Add <strong>Assignee name</strong> to Rows, and filter <strong>Assignee role</strong> by Agent and Admin.</li>
+        <li>Under Result manipulation choose <strong>Top/bottom</strong>. In Top write 5, and as Strategy take <strong>Per block on rows</strong>.</li>
+        <li>Now add <strong>Ticket ID</strong> to Rows. You have five random tickets for each person. Export them as CSV or Excel.</li>
+      </ol>
+      <p>Three things to know:</p>
+      <ul>
+        <li>The tickets stay the same until the data is refreshed. After that you get others, and any metric or attribute that you add changes them too. So export the list on the day of the draw.</li>
+        <li>The report goes by the assignee. If a colleague wrote the answer, the ticket is still in the list of the assignee. Look at who replied before you score.</li>
+        <li>It does not know which tickets you reviewed last week. Keep your old lists and compare.</li>
+      </ul>
+
+      <h2 id="search">Draw at random with the search or a view</h2>
+      <p>Without Explore you need a list and a spreadsheet. Neither <a href="https://support.zendesk.com/hc/en-us/articles/4408882086298" rel="noopener">the search</a> nor <a href="https://support.zendesk.com/hc/en-us/articles/4408888828570" rel="noopener">a view</a> can sort at random.</p>
+      <p><strong>With the search,</strong> for a few agents:</p>
+      <ol>
+        <li>Search for the solved tickets of one agent in one week, here from 21 to 27 December:
+<pre class="wrap"><code>assignee:"Ana Example" solved&gt;=2026-12-21 solved&lt;2026-12-28</code></pre>
+          With <code>commenter:"Ana Example"</code> you find the tickets in which Ana wrote something, also those of her colleagues. That includes internal notes.</li>
+        <li>Look at how many tickets were found, for example 84.</li>
+        <li>In a spreadsheet, write <code>=RANDBETWEEN(1,84)</code> into five cells. If you get 7, 31, 32, 58 and 80, take the tickets in these places of the list. If a number comes twice, draw one more. Keep the first draw, also when you do not like the tickets. Otherwise it is a choice again.</li>
+      </ol>
+      <p><strong>With a view,</strong> for a whole team:</p>
+      <ol>
+        <li>Make a view with the conditions <strong>Status category is Solved</strong> and <strong>Hours since status category solved</strong> less than 168, which is one week. Add the assignee as a column.</li>
+        <li><a href="https://support.zendesk.com/hc/en-us/articles/5521220496154" rel="noopener">Export the view to CSV</a>. Zendesk sends you a link by e-mail. On Enterprise plans your role needs permission for it.</li>
+        <li>In the spreadsheet, add a column with <code>=RAND()</code>. Copy it and paste it as values, or it changes with every click. Sort by the assignee and then by this column, and take the first five of each person.</li>
+      </ol>
+      <p>Tickets that are closed already are missing in such a view. If your account closes tickets within the week, allow the category Closed as well. A view has no <a href="https://support.zendesk.com/hc/en-us/articles/4408887617050" rel="noopener">archived tickets</a>, which are those that were closed 120 days ago. The search finds them.</p>
+
+      <h2 id="before">Before you score a ticket</h2>
+      <p>Some tickets say nothing about the agent. Decide on the rules once, for everybody, and replace such a ticket by the next one of the draw:</p>
+      <ul>
+        <li>spam, tests, and tickets that were closed by a merge,</li>
+        <li>tickets that only a bot or a trigger answered,</li>
+        <li>tickets in which a colleague did most of the work. Score them for the colleague or leave them out,</li>
+        <li>tickets in which you took part yourself. Give them to another reviewer.</li>
+      </ul>
+
+      <h2 id="calibration">Calibrate two reviewers in an hour</h2>
+      <p>If two reviewers read a criterion differently, the score depends on who reviews. Zendesk <a href="https://support.zendesk.com/hc/en-us/articles/7043724530842" rel="noopener">describes calibration</a> as having all reviewers rate the same conversations and compare their scores. You can do it with two copies of a spreadsheet:</p>
+      <ol>
+        <li>Draw ten tickets at random. Both score them alone, without talking about them.</li>
+        <li>Put the ratings next to each other and count, for each criterion, how often both gave the same one.</li>
+        <li>Begin with the criterion that has the most differences. Read one of the tickets together, and each says what they saw.</li>
+        <li>Write one sentence into the scorecard that decides it from now on, such as "A link without an explanation is Partly".</li>
+        <li>Do it again after a month, and whenever a new reviewer starts.</li>
+      </ol>
+      <p>Do not take the average of the two scores. The aim is a clearer scorecard, not a score in the middle.</p>
+
+      <h2 id="talk">The talk, and what to tell your team</h2>
+      <p>Show the scorecard to your team before the first review. Say who reads the scores and how long you keep them. In many countries the law asks for that, and in some also for an agreement with the representatives of the staff. Ask whoever advises your company.</p>
+      <p>In the one-to-one, start with something that went well and read it in the ticket together. Then take one thing to change, not five. Write it down with a date, and look for it in the next sample.</p>
+
+      <h2 id="zendesk-qa">When Zendesk QA is the better choice</h2>
+      <p>Zendesk sells a product for this as <a href="https://support.zendesk.com/hc/en-us/articles/4408834152730" rel="noopener">an add-on</a>. Its <a href="https://support.zendesk.com/hc/en-us/articles/7043760215194" rel="noopener">scorecards</a> have weights from 0 to 100, critical categories and root causes. <a href="https://support.zendesk.com/hc/en-us/articles/7043747327770" rel="noopener">Assignments</a> give reviewers their conversations every day, week or month, and <a href="https://support.zendesk.com/hc/en-us/articles/7043712922522" rel="noopener">some categories</a> can be rated automatically. Look at it if many reviewers share the work, or if you want every conversation rated and not a sample.</p>
+
+      <h2 id="our-app">Where our app fits</h2>
+      <p>We make <a href="../ticket-qa-scorecards/">Ticket QA Scorecards &amp; Agent Coaching</a>. It draws the sample by who really replied, keeps the scorecard beside the conversation and makes the reports. A person gives every score. It is free for reviews of up to 3 people. It is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it.</p>
+
+      <h2>Questions</h2>
+      <p><strong>How many tickets should I review for each agent?</strong> Five a week are enough to have something to talk about. For a statement about how good somebody is, add up at least twenty.</p>
+      <p><strong>Can Zendesk pick random tickets?</strong> Yes, in Explore, with a calculated metric and the formula RANDOM(). Views and the search cannot sort at random.</p>
+      <p><strong>Should I review tickets with a bad satisfaction rating?</strong> Yes, but apart from the random sample. They show what went wrong, not how somebody usually works.</p>
+      <p><strong>Who should the score go to when two agents worked on a ticket?</strong> To the one who wrote most of the public replies, or to nobody. Decide it once and write it into your rules.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds the app named on this page. Everything else here works without it. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within two business days.</p>
+    </div>
+  </div>
+
+  <section class="cta-band">
+    <div class="container">
+      <h2>More guides for Zendesk admins</h2>
+      <p>Tickets, help center, security and the dates of 2027, each with what Zendesk can do by itself.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="../guides/">All guides</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

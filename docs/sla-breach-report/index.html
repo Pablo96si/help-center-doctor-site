@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SLA Breach Report for First Reply Time: guide | Help Center Doctor docs</title>
+<meta name="description" content="How to read the SLA Breach Report: first steps, what each figure means, breaches without a group, why a number can differ from Explore, business hours, printing.">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/docs/sla-breach-report/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SLA Breach Report for First Reply Time: guide">
+<meta property="og:description" content="First steps, what each figure means, breached tickets without a group, and why a number can differ from Explore.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/docs/sla-breach-report/">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../apps/">Apps</a></li>
+        <li><a href="../../features/">Features</a></li>
+        <li><a href="../../pricing/">Pricing</a></li>
+        <li><a href="../../docs/">Docs</a></li>
+        <li><a href="../../guides/">Guides</a></li>
+        <li><a href="../../compare/">Compare</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container docs-layout">
+    <nav class="docs-side" aria-label="Documentation">
+      <h2>SLA Breach Report</h2>
+      <ul>
+        <li><a href="../../sla-breach-report/">What the app does</a></li>
+        <li><a href="#start">First steps</a></li>
+        <li><a href="#tickets">Dates, view or list</a></li>
+        <li><a href="#reading">While the app reads</a></li>
+        <li><a href="#outcomes">What the outcomes mean</a></li>
+        <li><a href="#without-group">Breaches without a group</a></li>
+        <li><a href="#explore">Why Explore can differ</a></li>
+        <li><a href="#figures">What the figures mean</a></li>
+        <li><a href="#hours">Business and calendar time</a></li>
+        <li><a href="#large">Large periods</a></li>
+        <li><a href="#compare">Comparing with the days before</a></li>
+        <li><a href="#print">Printing and files</a></li>
+        <li><a href="#cases">Testing it with your own cases</a></li>
+        <li><a href="#plans">Plans</a></li>
+        <li><a href="#settings">What is kept, and where</a></li>
+        <li><a href="#problems">When something is wrong</a></li>
+      </ul>
+      <h2>Other guides</h2>
+      <ul>
+        <li><a href="../">Help Center Doctor</a></li>
+        <li><a href="../assignment-control/">Assignment Control</a></li>
+        <li><a href="../client-reports/">Client Reports</a></li>
+        <li><a href="../config-guardian/">Config Guardian</a></li>
+        <li><a href="../ticket-qa-scorecards/">Ticket QA Scorecards</a></li>
+      </ul>
+    </nav>
+    <article class="prose" style="min-width: 0;">
+      <h1>SLA Breach Report for First Reply Time</h1>
+      <p class="lead">The report shows which group held each ticket when its first reply SLA ran out. This guide starts with the first report and then explains what each figure means and where it comes from.</p>
+      <div class="callout callout-warning"><p>The app is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it.</p></div>
+
+      <h2 id="start">First steps</h2>
+      <ol>
+        <li>When the app is in the Zendesk Marketplace, install it there as an admin and choose a plan. On the installation screen you can restrict the app to the role Administrator, because only administrators can review tickets.</li>
+        <li>Reload Zendesk Support once and open <strong>SLA Breach Report</strong> in the left navigation bar. The icon shows two horizontal bars crossed by a vertical one. If you do not see it there, look under <strong>More</strong>.</li>
+        <li>To see a finished report first, click <strong>Open sample data</strong>. It shows an invented account. <strong>Back to my account</strong> takes you back.</li>
+        <li>Choose <strong>Dates</strong>, <strong>View</strong> or <strong>Ticket list</strong>. The app says how many tickets there are and how long it will take.</li>
+        <li>Click <strong>Start review</strong>.</li>
+        <li>Read the first sentence of the result. Then open <strong>Tickets</strong> and click a ticket to see its path and the proof.</li>
+      </ol>
+      <p>You need an SLA policy with a target for <strong>First reply time</strong>. Zendesk gives an SLA only to tickets that have a priority.</p>
+
+      <h2 id="tickets">Dates, view or list</h2>
+      <ul>
+        <li><strong>Dates.</strong> All tickets created on these days, archived ones included. Both dates are included. A day begins and ends in the time zone of your Zendesk profile.</li>
+        <li><strong>View.</strong> The tickets that are in the view now. Zendesk leaves archived tickets out of views.</li>
+        <li><strong>Ticket list.</strong> Paste ticket numbers or links, or load a CSV file with a column of ticket numbers. Use this for the tickets of an Explore report.</li>
+      </ul>
+
+      <h2 id="reading">While the app reads</h2>
+      <p>The app asks Zendesk for the SLA events and the history of each ticket, one after the other. It makes at most 95 requests in any 60 seconds, so that your other apps can go on working.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Tickets with a first reply SLA</th><th scope="col">Time</th></tr></thead>
+        <tbody>
+          <tr><td>100</td><td>About 3 minutes</td></tr>
+          <tr><td>500</td><td>About 11 minutes</td></tr>
+          <tr><td>2,000</td><td>About 43 minutes</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <ul>
+        <li>Tickets without a first reply SLA need half the time. Comparing with the days before takes about as long again.</li>
+        <li>You can use another page of Zendesk in the same browser tab meanwhile. The review goes on, and it is there when you come back to the app. Do not close or reload the tab.</li>
+        <li>When Zendesk makes the app wait, the app says so and goes on by itself.</li>
+        <li>If you stop, or the connection breaks, what was read stays. You can read the remaining tickets from there.</li>
+      </ul>
+
+      <h2 id="outcomes">What the outcomes mean</h2>
+      <p>The app does not calculate its own breaches. It takes the outcome from the SLA events that Zendesk records for each ticket.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Outcome</th><th scope="col">What it means</th><th scope="col">In the breach rate?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Breached</strong></td><td>Zendesk recorded a breach of the first reply SLA before there was a reply.</td><td>Yes</td></tr>
+          <tr><td><strong>Met</strong></td><td>Zendesk marked the first reply as done before the deadline.</td><td>Yes</td></tr>
+          <tr><td><strong>Still running</strong></td><td>There is no reply yet, and the deadline has not passed.</td><td>No</td></tr>
+          <tr><td><strong>No first reply SLA</strong></td><td>No policy gave the ticket a first reply target, or the target was taken away before it ran out.</td><td>No</td></tr>
+          <tr><td><strong>Undetermined</strong></td><td>The events of the ticket are missing or contradict each other. The usual reason is that the ticket was imported from another system. The app names the reason and does not guess.</td><td>No</td></tr>
+          <tr><td><strong>Could not be read</strong></td><td>The ticket was deleted, or Zendesk did not give it to the app. The other tickets are not affected.</td><td>No</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>The <strong>breach rate</strong> is the breached tickets divided by the breached and the met ones. Some cases that raise questions:</p>
+      <ul>
+        <li><strong>Solved without a reply.</strong> Zendesk <a href="https://support.zendesk.com/hc/en-us/articles/5600997516058" rel="noopener">ends every open SLA target</a> when a ticket is solved. Before the deadline the ticket is met, with the note "Solved without a reply". After the deadline it is breached. <strong>Coverage</strong> says how many met tickets were closed without an answer.</li>
+        <li><strong>Merged into another ticket.</strong> The same rule, with the note "Merged".</li>
+        <li><strong>The policy, the priority or the target changed after the breach.</strong> The first breach stays, with the policy of that moment.</li>
+        <li><strong>The ticket was breached again</strong> after such a change. It is still one breached ticket.</li>
+        <li><strong>The ticket breached and was answered later.</strong> It is breached. The ticket shows how late the answer was.</li>
+        <li><strong>The group that answers also passes the ticket on</strong> in the same update. The reply belongs to the group that wrote it.</li>
+      </ul>
+
+      <h2 id="without-group">Breached tickets without a group</h2>
+      <p>A breach belongs to the group that held the ticket just before the deadline. For some breached tickets no group can be named. They are in the breach rate and have a line of their own next to the groups, so that the sum is right. They are in no group and in no route.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Reason</th><th scope="col">What happened</th></tr></thead>
+        <tbody>
+          <tr><td>The target came too late</td><td>The target was set or shortened after it had already run out, for example because somebody gave an old ticket a priority. Zendesk then records the breach <a href="https://support.zendesk.com/hc/en-us/articles/5600997516058" rel="noopener">at the time of the update</a>. No group could have met that deadline.</td></tr>
+          <tr><td>A move at the deadline</td><td>The ticket changed group within a second of the deadline. The ticket names both groups.</td></tr>
+          <tr><td>The history has a gap</td><td>A change of group is missing, so the app cannot say who had the ticket.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>This is not the same as a ticket that was in no group at the deadline. That one is in the row <strong>No group</strong>, because its history is complete and says so. Many of them mean that new tickets wait before somebody sorts them.</p>
+
+      <h2 id="explore">Why a number can differ from Explore</h2>
+      <p>Both use what Zendesk recorded. If you compare them, use the dataset <strong>Support - SLAs</strong>, filter <strong>SLA metric</strong> to First Reply Time, and take tickets with the same creation dates. When the figures still differ, it is usually for one of these reasons:</p>
+      <ul>
+        <li><strong>The group.</strong> Explore counts a breach for the group that has the ticket now. The report counts it for the group at the deadline. The sum of the breached tickets does not change, only how they are divided.</li>
+        <li><strong>The metric.</strong> Without the filter, Explore counts a ticket that breached any target, also next reply or resolution.</li>
+        <li><strong>The date.</strong> The report goes by the day the ticket was created. Explore can also go by the day of the SLA update.</li>
+        <li><strong>The time zone.</strong> A day begins at another hour when Explore has another time zone than your profile.</li>
+        <li><strong>Fresh data.</strong> The report reads the tickets as they are now. Explore <a href="https://support.zendesk.com/hc/en-us/articles/4408823242778" rel="noopener">gets new data later</a>, every hour or once a day, depending on your plan.</li>
+        <li><strong>Deleted tickets.</strong> The SLAs dataset <a href="https://support.zendesk.com/hc/en-us/articles/4408827693594" rel="noopener">includes them</a>. The report cannot read them.</li>
+        <li><strong>Undetermined tickets.</strong> The report leaves them out of the rate and lists them in Coverage. When the app could judge fewer than 80% of the tickets that may have a first reply SLA, it says so right beside the rate. One reason is an import: Zendesk does not support SLAs for imported tickets.</li>
+        <li><strong>A part of the tickets.</strong> If the review read only a part, its rate is an estimate. The title says so.</li>
+      </ul>
+      <p>To find the difference, export the ticket numbers from Explore and load them as a <strong>Ticket list</strong>. If a ticket has another outcome than in Explore and none of these reasons explains it, write to us with the ticket number only.</p>
+
+      <h2 id="figures">What the figures mean</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Screen</th><th scope="col">Figure</th><th scope="col">What it says</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">Overview</td><td>Groups at the deadline</td><td>The breached tickets that each group held when the deadline passed, and the share of its tickets that breached.</td></tr>
+          <tr><td>Waiting time</td><td>How long breached tickets were in each group before the deadline. The part without an assignee is shown apart. Time after the deadline is not in it.</td></tr>
+          <tr><td>What if handoffs came sooner?</td><td>How many breached tickets would have been answered in time if the last handoff had come earlier. It is an estimate: it takes the time that the group really needed for the reply.</td></tr>
+          <tr><td>Routes</td><td>One line for each handoff</td><td>How many tickets took this route before the first reply, how many breached, how long they had waited before, and how much of the target was left when they arrived.</td></tr>
+          <tr><td>Patterns</td><td>When and what</td><td>The breach rate by the weekday and the hour in which tickets arrived, by priority, channel and SLA policy. Few tickets in a box say little.</td></tr>
+          <tr><td>Tickets</td><td>The list</td><td>Every ticket with its outcome, its groups and how late it was. Breached tickets come first.</td></tr>
+          <tr><td>Coverage</td><td>The sum</td><td>How many tickets were chosen, read and counted, and why the others were not.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>A median is the middle value: half of the tickets were faster and half were slower. One ticket that waited for weeks does not spoil it.</p>
+      <p>The report shows where tickets were, not who was at fault. A group can have many breached tickets because they reached it with five minutes left. Look at the route before you draw a conclusion.</p>
+
+      <h2 id="hours">Business and calendar time</h2>
+      <p>An SLA target runs in calendar hours or in business hours. The app follows your policy, so the deadline is always the one of Zendesk. The switch <strong>Calendar time</strong> and <strong>Business time</strong> changes only how waiting times are shown. The app starts with the kind that most of your targets use.</p>
+      <ul>
+        <li>For business time the app takes the schedule that a trigger set for the ticket last, before the deadline or the reply. If none was set, it takes the first schedule of your account.</li>
+        <li>Your holidays are left out of business time. If they cannot be read, the report says so, and business time may be too high.</li>
+        <li>If a schedule cannot be read, the tickets show calendar time only, and the report says how many there are.</li>
+        <li>Zendesk gives an app only the schedule of today. If somebody changed its hours after the breach and business time no longer adds up to the target, the ticket shows calendar time only and says why. The outcome does not change.</li>
+      </ul>
+
+      <h2 id="large">Large periods</h2>
+      <p>The app counts the tickets before it reads them. When there are more than your plan reads in a review, it tells you and waits for your decision:</p>
+      <ul>
+        <li><strong>A shorter period that fits.</strong> The app offers one.</li>
+        <li><strong>Read a part now.</strong> The app reads as many tickets as your plan allows, spread evenly over the whole period, and not only the newest ones. The title, the printed report and the CSV files say how many of how many were read. All rates are then estimates. With 100 tickets they are rough, and with more they get closer. A small group can look better or worse than it is.</li>
+        <li><strong>A larger plan.</strong> No plan reads more than 2,000 tickets in a review. For more, take a week in place of a month, or a view with fewer tickets.</li>
+      </ul>
+
+      <h2 id="compare">Comparing with the days before</h2>
+      <p>With dates, the app can read the same number of days before, in the same review. If this browser still has a complete review of exactly those days, the app takes its totals and tells you from which day they are. <strong>Read it again</strong> gets the tickets anew.</p>
+      <p>The newest days often look better than they are: tickets that are still running can breach tomorrow. Compare a week after it is over.</p>
+      <p>If your plan reads only a part of the tickets, the days before are a part too. The change is then an estimate and may be chance. The app shows it for all tickets together, and not for single groups and routes.</p>
+
+      <h2 id="print">Printing and files</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">In Export</th><th scope="col">What you get</th></tr></thead>
+        <tbody>
+          <tr><td>Print or save as PDF</td><td>The report opens in a window of its own. Choose a printer there, or "Save as PDF".</td></tr>
+          <tr><td>Report (HTML)</td><td>The same report as one file that opens in any browser.</td></tr>
+          <tr><td>Tickets (CSV)</td><td>One line for each ticket: outcome, deadline, group at the deadline, path, times. The times are in the time zone of your Zendesk profile, written like 2026-12-14 09:12:33, and the name of the column has the zone. Decimals and the separator follow the language of your profile.</td></tr>
+          <tr><td>Routes (CSV)</td><td>One line for each handoff from one group to another.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>If no window opens, your browser has blocked it. Allow pop-up windows for your Zendesk address, or save the HTML report and print it from there.</p>
+      <p>The files have ticket numbers and group names, and no subjects, customers or agents. The report also has your open actions and the names you typed next to them. Look at it once before you send it to somebody outside your team.</p>
+
+      <h2 id="cases">Testing it with your own cases</h2>
+      <p>You do not have to trust the app. Take ten breached tickets that you know and write down which group you would name. Save them as a CSV file with two columns, <code>ticket_id</code> and <code>expected_group</code>, and load it under <strong>Ticket list</strong>. The result shows where the app agrees with you and where it does not.</p>
+      <p>For a single ticket, open it in Zendesk and choose <a href="https://support.zendesk.com/hc/en-us/articles/4408829602970" rel="noopener">Conversations, then Events</a>. There are the changes of group and of the SLA target, with their time.</p>
+
+      <h2 id="plans">Plans</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col"><span class="sr-only">What</span></th><th scope="col">Free</th><th scope="col">Pro · $49</th><th scope="col">Business · $99</th></tr></thead>
+        <tbody>
+          <tr><td>Tickets in a review</td><td>100</td><td>500</td><td>2,000</td></tr>
+          <tr><td>Every function, as many reviews as you like</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Support by e-mail</td><td>Within two business days</td><td>Within one business day, before the others</td><td>Within one business day, before the others</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Every ticket of the period, the view or the list counts, also one without an SLA, because the app finds that out only by reading it. The days before, when you compare, have the same limit of their own.</p>
+      <p>Prices are in US dollars per month, before taxes, for the whole Zendesk account. Pro and Business start with a 14-day free trial. Zendesk asks for a card when it starts, and if you cancel before it ends, you pay nothing. An account can start one trial of the same app every 90 days. Free has no time limit.</p>
+      <p><strong>To change the plan,</strong> open <strong>Plans</strong> in the app and click the button of the plan. Admin Center opens the page of this app in a new tab. Under <strong>Select your plan</strong>, mark the plan and press <strong>Proceed to payment</strong>. Then reload Zendesk. The way without the button is Admin Center → Apps and integrations → Apps → Zendesk Support apps: point at this app, open its gear menu and choose <strong>Change settings</strong>. To cancel, choose <strong>Uninstall</strong> in that menu: this ends the subscription. A smaller plan has its own limit from then on. The totals and the actions in your browser stay.</p>
+
+      <h2 id="settings">What is kept, and where</h2>
+      <ul>
+        <li><strong>In your browser,</strong> for your user in this account: the totals of up to 24 reviews with groups and routes, the name of the view or the dates, your last choices, the actions you wrote down or took from the report, and a small note so that the app does not keep asking you for a review.</li>
+        <li><strong>In Zendesk:</strong> nothing. The app only reads.</li>
+        <li><strong>Nowhere:</strong> tickets. They are in the memory of the tab, and they are gone when you reload or close it. Save the report if you want to keep it.</li>
+      </ul>
+      <p>Another administrator, or you in another browser, will not see your actions. They are in the printed report.</p>
+      <p><strong>Settings › Clear local data</strong> removes everything that is in the browser. It asks first. The <a href="../../privacy/#sla-breach-report">privacy policy</a> has all the details.</p>
+
+      <h2 id="problems">When something is wrong</h2>
+      <ul>
+        <li><strong>The app is not in the left bar.</strong> Reload Zendesk Support, and look under <strong>More</strong>. Then check the restrictions by role and group of the app in Admin Center.</li>
+        <li><strong>The app says that only administrators can review tickets.</strong> You are signed in as an agent. You can open the sample data.</li>
+        <li><strong>No ticket has a first reply SLA.</strong> In Admin Center → Objects and rules → Business rules → Service level agreements, check that a policy has a target for First reply time that covers these tickets, and that the tickets have a priority. A new policy reaches an old ticket only when the ticket is updated.</li>
+        <li><strong>A group says "(deleted)" or has a number behind its name.</strong> The group was deleted in Zendesk after the tickets were in it, or two groups have the same name. The number tells them apart.</li>
+        <li><strong>The review takes much longer than announced.</strong> Zendesk is making the app wait, usually because other apps read at the same time. It goes on by itself.</li>
+        <li><strong>Something else.</strong> Write to <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a> with what you did and what you saw. Please send no texts of tickets and no names of customers. We answer within two business days. On Pro and Business, within one business day, and before the others.</li>
+      </ul>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../../guides/">Guides</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a> · <a href="../../support/">Support</a> · <a href="../../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

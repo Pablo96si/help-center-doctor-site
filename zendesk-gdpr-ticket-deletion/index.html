@@ -11,6 +11,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Deleting Zendesk tickets for GDPR retention, with evidence">
 <meta property="og:description" content="Dry run, guards, cap, soft then permanent deletion, redaction where deletion is too much, and an evidence file.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
 <meta property="og:url" content="https://helpcenterdoctor.app/zendesk-gdpr-ticket-deletion/">
 <meta name="twitter:card" content="summary">
 </head>
@@ -60,14 +61,14 @@
       <p>Before deleting anything, get the exact count for the whole account (Zendesk's search stops at 1,000; use the export endpoint or the app), look at a sample of ten, and cap the first run (500, then 5,000). The dry run in the app shows four numbers: how many match, how many this run would process, how many the guard skipped, how many wait for later.</p>
 
       <h2>4. Soft delete first</h2>
-      <p>Zendesk keeps deleted tickets for 30 days in the deleted tickets list, restorable by an admin. Delete, wait a week, listen for complaints, then delete permanently. Data Custodian shows the list inside the app with restore and permanent delete, both with typed confirmation.</p>
+      <p>Zendesk keeps deleted tickets for 30 days in the deleted tickets list, restorable by an admin. Delete, wait a week, listen for complaints, then delete permanently. Data Custodian shows the list inside the app with restore, and with permanent delete after a typed confirmation.</p>
       <p><strong>Archived tickets are the exception,</strong> and most retention rules catch them: Zendesk archives a ticket about 120 days after it closes. A deleted archived ticket <a href="https://support.zendesk.com/hc/en-us/articles/4408835089050-Viewing-and-recovering-deleted-tickets" rel="noopener">does not go to the deleted tickets list</a>, in Zendesk or in our app. For 30 days it can only come back through the API, and only if you have its id. So save the list of ids before every run. The details are in <a href="../zendesk-ticket-archiving/#delete">how to delete archived tickets</a>.</p>
 
       <h2>5. Redact where deletion is too much</h2>
-      <p>Some tickets have to stay (warranty, disputes, tax) but the personal data in them does not. Redact instead: e-mail addresses, phone numbers, card numbers, IBANs, national ids, and <a href="../zendesk-remove-attachment-from-ticket/">attachments</a>. The app's redaction packs check card numbers with Luhn and IBANs with mod 97 so a random number is not touched, preview every string masked before replacing it, and keep the longest match when two packs overlap so nothing is left half-visible. One limit: the app uses Zendesk's older redaction endpoints, which <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_comments/#redact-string-in-comment" rel="noopener">refuse closed tickets</a>. Redact those in the ticket itself, where Zendesk allows it for tickets that came in by email, web form or API.</p>
+      <p>Some tickets have to stay (warranty, disputes, tax) but the personal data in them does not. Redact instead: e-mail addresses, phone numbers, card numbers, IBANs, national ids, and <a href="../zendesk-remove-attachment-from-ticket/">attachments</a>. The app's redaction packs check card numbers with Luhn and IBANs with mod 97, and keep the longest match when two packs overlap. The Redact window shows what they found before you confirm. A retention rule shows a sample of ten tickets, not the strings. One limit: the app uses Zendesk's older redaction endpoints, which <a href="https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_comments/#redact-string-in-comment" rel="noopener">refuse closed tickets</a>. Redact those in the ticket itself, where Zendesk allows it for tickets that came in by email, web form or API.</p>
 
       <h2>6. Keep evidence</h2>
-      <p>For every run: who, when, the query, the guard, the cap, how many were deleted, how many failed and why, and the ids. Data Custodian records this automatically as an event, exportable as CSV or a printable report, and on Business and up also as records of a custom object inside your account so it survives the admin's browser.</p>
+      <p>For every run: who, when, the query, the guard, the cap, how many were deleted, how many failed and why, and the ids. Data Custodian records this as an event when the run has ended. You can export it as CSV or a printable report. On Business and up, when an admin has switched it on, it is also kept as records of a custom object inside your account, so it survives the admin's browser.</p>
 
       <h2>Doing it with Zendesk alone</h2>
       <ul>
@@ -78,14 +79,15 @@
 
       <h2>Doing it with Data Custodian</h2>
       <ol>
-        <li><strong>Retention → New rule:</strong> name, criteria (the builder offers status, dates, tags, brands, forms, custom fields), action (delete, delete permanently, redact attachments, anonymise), guard days, maximum per run.</li>
+        <li><strong>Retention → New rule:</strong> name, criteria (the builder offers status, dates, tags, brands, forms, custom fields), action (delete, delete permanently, redact attachments, anonymise), guard days, maximum per run. The last two actions only work on tickets that are not closed yet.</li>
         <li><strong>Dry run:</strong> the four counts and a sample table; the exact query is shown at the bottom.</li>
-        <li><strong>Type "RUN 500"</strong> and the app runs batches of 100 through Zendesk's job endpoints, with pause and stop, per-ticket results and a ledger so a closed tab never repeats a batch.</li>
+        <li><strong>Type "RUN 500"</strong> and the app runs batches of 100 through Zendesk's job endpoints, with pause and stop and per-ticket results. Keep the tab open until the run has ended.</li>
+        <li><strong>Stop and "Delete permanently":</strong> in the current version, Stop does not save the tickets that were already deleted in that run: the app still deletes them for good. Use the action "Delete" first, check the list of deleted tickets, and delete permanently later.</li>
         <li><strong>Audit:</strong> the run is an event with the rule id; export the period's events as CSV or the printable report for the file.</li>
       </ol>
       <p>Retention runs are admin-only and available on the Business and Enterprise plans. Nothing runs unattended: a rule waits for an admin to dry-run and confirm it.</p>
 
-      <p>Related: <a href="../export-zendesk-tickets-with-comments/">exporting tickets with comments before deleting</a> · <a href="../zendesk-adpp-alternative/">the ADPP add-on compared</a> · <a href="../demo/index.html?hcd_mock=1">try the demo</a>.</p>
+      <p>Related: <a href="../export-zendesk-tickets-with-comments/">exporting tickets with comments before deleting</a> · <a href="../zendesk-adpp-alternative/">the ADPP add-on compared</a>.</p>
       <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>.</p>
     </div>
   </div>

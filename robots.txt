@@ -3,5 +3,4 @@ User-agent: *
 Allow: /
 Disallow: /demo/
 
-# Update the host after choosing the final domain.
 Sitemap: https://helpcenterdoctor.app/sitemap.xml

@@ -190,7 +190,7 @@
       </div>
       <h3 id="our-app">Data Custodian, our app</h3>
       <p><a href="../data-custodian/">Data Custodian</a> runs inside Zendesk Support with the admin's own session. You search by status, date, requester or brand and get an exact count for the whole account. Then you export the list, check that only the right tickets are in it, and delete them in batches of 100, with a typed confirmation, a pause button and a record of what was deleted. A retention rule adds a dry run: how many tickets match, how many it would skip because they changed recently, and a sample.</p>
-      <p><strong>Known problem in the current version:</strong> a search for tickets with <em>all</em> of several tags, or with a drop-down ticket field, can also find tickets that do not match. Until the corrected version is in the Marketplace, search by the other conditions or by one tag, and check the exported list before you delete.</p>
+      <p><strong>Known problems in the current version:</strong> a search for tickets with <em>all</em> of several tags, or with a drop-down ticket field, can also find tickets that do not match. Until the corrected version is in the Marketplace, search by the other conditions or by one tag, and check the exported list before you delete. In a retention rule with the action "Delete permanently", Stop does not save the tickets that were already deleted in that run: the app still deletes them for good. Use "Delete" first, check the list of deleted tickets, and delete permanently later.</p>
       <p>Deleting and retention rules are on the Business plan, for admins only. Searching with exact counts is free, so you can measure the job first. It does not run on its own, the browser tab has to stay open, it saves links to attachments instead of the files, and it cannot bring back what was deleted permanently. If a deletion schedule covers your case, use the schedule: it is part of your plan.</p>
 
       <h2>Questions</h2>
@@ -200,7 +200,7 @@
       <p><strong>Why can an agent not see the Delete button?</strong> Because the agent has no permission to delete, or the tickets are closed. On Team, Growth and Professional an admin allows it in Admin Center, under Workspaces, Agent tools, Agent interface. On Enterprise it is in the custom role, which since December 2026 also has a separate Bulk edit tickets permission.</p>
       <p><strong>Can I delete all tickets and start again?</strong> There is no reset button. <a href="https://support.zendesk.com/hc/en-us/articles/11428263151258-Can-I-wipe-or-reset-my-Zendesk-account-to-its-default-state" rel="noopener">Zendesk suggests</a> cancelling the account and opening a new one, testing in a sandbox, or deleting the tickets yourself in bulk or with the API. The data of a cancelled account cannot be recovered, so export it first.</p>
       <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian and Ticket Print &amp; PDF. The rest of this guide works without them. Not affiliated with or endorsed by Zendesk.</p>
-      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within two business days.</p>
     </div>
   </div>
 

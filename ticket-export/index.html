@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ticket Export: export Zendesk tickets and comments to CSV, Excel or JSON | Help Center Doctor</title>
+<meta name="description" content="Ticket Export runs inside Zendesk Support with no server: choose tickets with a search or with one of your views, see how many match, and export them with their comments to CSV, Excel or JSON. Users and organizations too. Free plan with 1,000 rows a month; Pro per account.">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/ticket-export/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ticket Export for Zendesk Support">
+<meta property="og:description" content="Export tickets, comments, users and organizations to CSV, Excel or JSON from inside Zendesk, with exact counts and the columns you choose. No server in between.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/ticket-export/">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../"><img src="../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../features/">Features</a></li>
+        <li><a href="../pricing/">Pricing</a></li>
+        <li><a href="../docs/">Docs</a></li>
+        <li><a href="../guides/">Guides</a></li>
+        <li><a href="../compare/">Compare</a></li>
+        <li><a href="../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">App for Zendesk Support · Free and Pro</span>
+      <h1>Ticket Export</h1>
+      <p class="lead">Export tickets from any view or search in Zendesk Support to CSV, Excel or JSON, with the columns you choose and every comment as its own row, public replies and internal notes alike, with the attachments listed. People and organizations too. Everything happens in the agent's browser with the agent's own session, and the file goes straight to that agent's computer.</p>
+      <p class="lead">Built for support teams that need a clean file for a report, a backup, a migration or an audit, without exporting the whole account and without a server in between. Its full name is <strong>Export Tickets to CSV, Excel, JSON</strong>. An independent app from a third-party developer, not affiliated with or endorsed by Zendesk.</p>
+      <div class="btn-group">
+        <a class="btn btn-primary btn-lg" href="#plans">See the plans</a>
+      </div>
+      <div class="callout callout-warning"><p>The app is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it.</p></div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="prose" style="padding: 40px 0 0;">
+      <p><img src="../assets/shots/ticket-export/search.png" alt="Search results in Ticket Export: criteria on status and age, the exact count, a table with resolved requester and assignee names, four rows selected and the Export button." width="1280" height="800" loading="lazy" style="border:1px solid #d8dcde;border-radius:8px;max-width:100%;height:auto"></p>
+
+      <h2>What it does</h2>
+      <ol>
+        <li><strong>Searches everything you can see in Zendesk, with exact counts.</strong> Tickets, people and organizations by status, dates (absolute or "older than N days"), tags, priority, type, form, channel, requester, assignee, group, organization, brand, satisfaction, custom fields and free text. Days follow the time zone of your Zendesk profile. The count covers every match you can see, and the rows come from Zendesk's export endpoint, not from the search endpoint that stops at 1,000. Rows load in pages and names are resolved.</li>
+        <li><strong>Exports a view.</strong> Pick one of the views you use in Zendesk: it brings its own conditions, and you choose the columns. Zendesk <a href="../zendesk-ticket-archiving/">takes tickets out of views</a> about 120 days after they are closed; a search finds those too.</li>
+        <li><strong>Writes the columns you choose.</strong> CSV, Excel (XLSX) or JSON. Standard fields, custom fields, metrics (first reply and full resolution times, replies, reopens, solved date), satisfaction and links, in the order you set. Selected rows, the rows on screen, or everything that matches. In an Excel file numbers are numbers and dates are dates. CSV comes with commas, or with semicolons for Excel in most of Europe and Latin America; the app remembers your choice. Times in the file are UTC.</li>
+        <li><strong>Comments as one row per comment.</strong> Public replies and internal notes, plain text or HTML, author, date, channel, and the attachments of each comment listed with their links. Ticket columns repeat on every row so the file works in a pivot table.</li>
+        <li><strong>Says when something is missing.</strong> If Zendesk returns fewer tickets than it counted or if the comments of a ticket cannot be read, the app tells you what is missing and how much. If the tickets of a view change while the app reads it, it reads the view again, and says so if they keep changing. These notes stay in the export history. If your role sees only some of the tickets, the app reminds you of it next to the number of results and in the export dialog. If a field is switched off in Zendesk, the app does not write the file: it names the column and offers to remove it.</li>
+        <li><strong>Remembers your searches.</strong> Saved searches live in your browser on both plans; on Pro an admin can share them with the whole team. The export history keeps the criteria and columns of your last 200 files, so a recurring report is "Run again".</li>
+        <li><strong>Finds a person's tickets.</strong> Look a person up by e-mail, name or id, check the profile, and jump to the tickets they requested.</li>
+        <li><strong>Behaves on large accounts.</strong> Results are read page by page within Zendesk's rate limits, and a running export shows its progress and can be stopped. One export covers up to 100,000 results, or 25,000 tickets with their comments; split bigger ones by date.</li>
+        <li><strong>Speaks your language.</strong> The screens, the dates on them and the column titles of CSV and Excel files follow the agent's Zendesk language in English, Español, Deutsch, Français and Português (Brasil). Status, priority, type, satisfaction and role are translated on screen; in the file they keep the values of Zendesk (open, high, question), so a formula or a script works in every language.</li>
+      </ol>
+      <p><img src="../assets/shots/ticket-export/export.png" alt="The export dialog: Excel format, everything that matches, the comments option switched on with internal notes included, the time it takes, and the list of columns." width="1280" height="800" loading="lazy" style="border:1px solid #d8dcde;border-radius:8px;max-width:100%;height:auto"></p>
+
+      <h2>What it does not do</h2>
+      <ul>
+        <li><strong>It never changes a ticket or a person.</strong> No bulk updates, no deletion, no redaction. The only thing the app writes is the saved searches an admin chooses to share, stored in the app's own installation settings inside your Zendesk. If you need bulk changes with undo, deletion, redaction of personal data, access-request packs, retention rules or evidence, <a href="../data-custodian/">Data Custodian</a> from the same developer also searches and exports tickets with their comments, and adds all of that. Exporting from a view and the CSV with semicolons are only in Ticket Export.</li>
+        <li><strong>It does not run on a schedule.</strong> Exports are built when an agent clicks Export, in that agent's browser, and the tab stays open until the file is saved. "Run again" in the history brings back the criteria, the columns and the format of an earlier file.</li>
+        <li><strong>It does not download attachment files.</strong> Attachments are listed with their names and links; the files stay in Zendesk.</li>
+        <li><strong>It does not restore data.</strong> The files are good as a copy; the app does not load them back into Zendesk.</li>
+        <li><strong>It never sends data to us or to anybody else.</strong> No server of ours is involved; the file is built in memory and saved by your browser.</li>
+      </ul>
+      <p><img src="../assets/shots/ticket-export/exports.png" alt="The Exports screen: rows exported this month, the last file with a button to download it again, and the list of previous exports, one of them from a view, with their criteria, format and row counts and a Run again button on each." width="1280" height="800" loading="lazy" style="border:1px solid #d8dcde;border-radius:8px;max-width:100%;height:auto"></p>
+
+      <h2 id="plans">Plans</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Free</th><th>Pro · $29</th></tr></thead>
+        <tbody>
+          <tr><td>Search tickets, people and organizations with exact counts and custom fields</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Export from one of your views</td><td>✓</td><td>✓</td></tr>
+          <tr><td>CSV, Excel and JSON with the columns you choose</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Comments as one row per comment (public and internal, text or HTML, attachments listed)</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Exported rows per month</td><td>1,000</td><td>Unlimited</td></tr>
+          <tr><td>Rows on screen per search</td><td>Up to 2,000</td><td>Up to 100,000</td></tr>
+          <tr><td>Saved searches in the browser</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Saved searches shared with the team</td><td>Not included</td><td>✓</td></tr>
+          <tr><td>Export history with "Run again"</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Support</td><td>Answer within two business days</td><td>Answer within one business day, and before the others</td></tr>
+          <tr><td>Free trial</td><td>Not needed</td><td>14 days</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Prices are in US dollars per month, before taxes, for the whole Zendesk account, not per agent. Zendesk bills them through its Marketplace. Pro starts with 14 free days; Zendesk asks for a card when the trial starts. If you cancel before it ends, you pay nothing. An account can start one trial of the same app every 90 days. An administrator can change the plan or cancel at any time in Admin Center: <a href="../support/#plans">how to do it</a>.</p>
+      <p>A row is a row of the file: with comments, each comment is one.</p>
+
+      <h2>Compared with the alternatives</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Ticket Export</th><th>Zendesk's own export tools</th><th>Data Custodian</th></tr></thead>
+        <tbody>
+          <tr><td>What you get</td><td>A file of exactly the tickets, people or organizations that match your criteria, or the tickets of a view, with the columns you choose</td><td>A CSV of a view, with the columns of the view, or an export of the whole account, which Zendesk switches on when the account owner asks for it</td><td>A file of the tickets, people or organizations that match your criteria, and bulk changes, deletion, redaction, access-request packs, retention and evidence. No export from a view</td></tr>
+          <tr><td>Files</td><td>CSV with commas or semicolons, Excel (XLSX), JSON</td><td>CSV of a view; CSV, JSON or XML of the whole account</td><td>CSV with commas, Excel (XLSX), JSON</td></tr>
+          <tr><td>Comments</td><td>One row per comment, with internal notes and attachments listed</td><td>Not in a CSV. In the JSON and full XML exports of the whole account, as raw records</td><td>One row per comment, with internal notes and attachments listed</td></tr>
+          <tr><td>Filters</td><td>Any combination of conditions, custom fields and text, with an exact count before you export</td><td>The conditions of the view. For the whole account, a date range in JSON and CSV, and none in XML</td><td>The same conditions, with an exact count before you export</td></tr>
+          <tr><td>Where it runs</td><td>In the agent's browser, inside Support, which saves the file</td><td>At Zendesk, which sends an e-mail with a link when the file is ready</td><td>In the agent's browser, inside Support, which saves the file</td></tr>
+          <tr><td>Price</td><td>Free; Pro $29 per account per month</td><td>Included in the Zendesk plans that offer it</td><td>Free; Pro $99, Business $199, Enterprise $349 per account per month</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Details of Zendesk's own tools are taken from Zendesk's public documentation and may change; check their pages before deciding. Our guide <a href="../export-zendesk-tickets-with-comments/">How to export Zendesk tickets to Excel or CSV, with comments</a> has the steps for each of them. If you already have the JSON export of the whole account, our free page <a href="../zendesk-json-export-to-excel/">turns it into Excel or CSV</a> in your browser.</p>
+
+      <h2>Privacy</h2>
+      <p>The app has no server. With the signed-in agent's permissions, it reads that agent's own profile and the account structure, such as groups, agents, brands, forms, fields and statuses, when it opens. It reads the list of views when the agent chooses "A view", and tickets, ticket metrics, comments, attachment names and links, users and organizations only when the agent searches, loads a view, looks up a person or exports. It writes nothing to tickets or people; the only write is a saved search an admin shares with the team, stored in the app's installation settings inside your own Zendesk. The browser keeps the saved searches, the last search, the settings, the monthly count of rows, the account structure with the names and e-mails of agents, the export history (who made each file, its criteria, columns, name, number of rows and notes), and a small note so that the app does not keep asking for a review; it keeps no tickets and no comments. "Clear local data" in Settings removes all of it except the count of the month. Nothing is sent to the developer or to any third party: no analytics, no cookies, no external services. Uninstalling removes the app and its installation settings; what your browser keeps stays there until you clear it. The <a href="../privacy/#ticket-export">privacy policy</a> says the same with every detail.</p>
+
+      <h2 id="install">Install</h2>
+      <ol>
+        <li>When the app is in the Zendesk Marketplace, open its listing, <strong>Export Tickets to CSV, Excel, JSON</strong>, click <strong>Install</strong> and choose a plan. You need to be a Zendesk admin.</li>
+        <li>On the installation screen, restrict the app to the roles or groups that should export, then click <strong>Install</strong>.</li>
+        <li>In Zendesk Support, open the app from the left navigation bar: its icon is a shield with a download arrow, and its name is the one in the <strong>Title</strong> field of the installation screen (<strong>Export Tickets to CSV, Excel, JSON</strong>, unless you change it). When the bar is full it is under <strong>More</strong>. Build a search or choose a view, read the count and click <strong>Export</strong>.</li>
+      </ol>
+      <p>On Zendesk's Enterprise plans, people whose role may manage apps can install it too.</p>
+
+      <h2>Frequently asked questions</h2>
+      <p><strong>Why is the count exact when Zendesk's search stops at 1,000?</strong> The app asks Zendesk to count every match you can see and reads the records through the export endpoint, which pages through all of them. If the two do not agree, the app says how many are missing.</p>
+      <p><strong>Which columns can I export?</strong> The standard fields listed in the Columns dialog, your custom fields, ticket metrics (first reply and full resolution times, wait times, replies, reopens, solved date), satisfaction and the link to the record. Pick and order them in that dialog; the app remembers the choice per record type.</p>
+      <p><strong>How are comments exported?</strong> One row per comment: the ticket columns you chose, then the comment id, author, whether it is public, its date, its channel, its body (plain text or HTML) and the attachments listed with their links. Internal notes are included unless you switch them off.</p>
+      <p><strong>What counts against the 1,000 rows on Free?</strong> Every row written to a file in the calendar month (UTC), in this browser: an export of 300 tickets and one of 700 users use the month up. With comments each comment is a row, so a ticket with 8 comments uses 8. The meter on the left shows where you are. A file that needs more rows than you have left ends at the limit, and the app tells you how many tickets were left out.</p>
+      <p><strong>Can agents use it, or only admins?</strong> Anyone the installation allows. Restrict the app to roles or groups on the installation screen; those agents see it and can export, nobody else sees the icon. Each person finds and exports only the tickets their role can see in Zendesk, so a file of the whole account has to be made by somebody who sees all of it.</p>
+      <p><strong>How does it handle large accounts?</strong> The export endpoint returns up to 1,000 records per page, so an export without comments needs few requests. Metrics take one more request per 100 tickets. Comments take one request per ticket, and Zendesk lets an app send 100 requests a minute for each person: the app stays just below that, which is about 90 tickets a minute on both plans. 1,000 tickets with their comments take about 11 minutes and 10,000 about 1 hour and 50 minutes. The dialog tells you the time before you start and how far the export is; you can work in other tabs meanwhile, and <strong>Stop</strong> ends it without writing a file.</p>
+      <p><strong>Also from the same developer:</strong> <a href="../data-custodian/">Data Custodian</a> adds bulk changes, deletion, redaction and retention with evidence; <a href="../ticket-print-pdf/">Ticket Print &amp; PDF</a> prints tickets as documents; <a href="../">Help Center Doctor</a> keeps the help center healthy.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. We answer within two business days. On Pro, within one business day, and before the others.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../guides/">Guides</a> · <a href="../privacy/">Privacy</a> · <a href="../terms/">Terms</a> · <a href="../support/">Support</a> · <a href="../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

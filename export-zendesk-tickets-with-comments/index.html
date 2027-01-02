@@ -84,7 +84,7 @@
 
       <h2 id="choose">Which one to choose</h2>
       <ul>
-        <li><strong>Every ticket with its comments,</strong> for an audit, a move to another tool or <a href="../zendesk-bulk-delete-tickets/">a bulk delete</a>: the account export in JSON, and then <a href="#json">the script below</a>.</li>
+        <li><strong>Every ticket with its comments,</strong> for an audit, a move to another tool or <a href="../zendesk-bulk-delete-tickets/">a bulk delete</a>: the account export in JSON, and then <a href="#json">our free converter or the script below</a>.</li>
         <li><strong>Some tickets with their comments,</strong> such as one customer or one tag, or any comments on a Team plan: <a href="#apps">an app</a> or <a href="#api">the API</a>. The account export has no filter for that.</li>
         <li><strong>Years of tickets with their fields and times:</strong> the account export in CSV.</li>
         <li><strong>The results of a search, without the messages:</strong> <a href="#apps">Advanced Search</a>, Zendesk's free app.</li>
@@ -124,7 +124,9 @@
       </ul>
 
       <h2 id="json">Turn the JSON export into a spreadsheet with comments</h2>
-      <p>The JSON file has one ticket per line, with its comments inside. This format is called NDJSON, and <a href="https://support.zendesk.com/hc/en-us/articles/4951317624346-Why-is-my-full-JSON-export-not-valid-JSON" rel="noopener">some programs reject it as invalid JSON</a>. Windows can turn it into a CSV with one row per comment, and you do not have to install anything:</p>
+      <p>The JSON file has one ticket per line, with its comments inside. This format is called NDJSON, and <a href="https://support.zendesk.com/hc/en-us/articles/4951317624346-Why-is-my-full-JSON-export-not-valid-JSON" rel="noopener">some programs reject it as invalid JSON</a>. There are two free ways to make a table of it.</p>
+      <p><strong>With our converter.</strong> Open <a href="../zendesk-json-export-to-excel/">Convert a Zendesk JSON export to Excel or CSV</a> and add the .zip as it is. You get one row per ticket and one row per comment. The page works inside your browser, and your file is not uploaded.</p>
+      <p><strong>With Windows alone.</strong> A script turns the file into a CSV with one row per comment, and you do not have to install anything:</p>
       <ol>
         <li>Unzip the export into an empty folder and open that folder in File Explorer.</li>
         <li>Click the address bar, type <code>powershell</code> and press Enter.</li>
@@ -207,7 +209,7 @@ GET /api/v2/users/show_many?ids=101,102,103</code></pre>
       <h2 id="check">Check the export before you rely on it</h2>
       <ul>
         <li><strong>Count the tickets.</strong> While you are <a href="https://support.zendesk.com/hc/en-us/articles/4408827565338-Admin-s-guide-to-the-Zendesk-API" rel="noopener">signed in to Support</a>, open this address in another tab, with your subdomain and your dates. It answers with the number of tickets that match:
-        <pre><code>https://SUBDOMAIN.zendesk.com/api/v2/search/count?query=type:ticket created&gt;=2026-01-01 created&lt;=2026-03-31</code></pre></li>
+        <pre class="wrap"><code>https://SUBDOMAIN.zendesk.com/api/v2/search/count?query=type:ticket created&gt;=2026-01-01 created&lt;=2026-03-31</code></pre></li>
         <li><strong>Look for missing comments.</strong> If a ticket went over 1 MB, the zip has <a href="https://support.zendesk.com/hc/en-us/articles/4408886165402-Exporting-ticket-user-or-organization-data-from-your-account" rel="noopener">a second JSON file</a> that names it.</li>
         <li><strong>Compare three tickets with the screen:</strong> an old one, a long one and a messaging one. If you join several files, remove duplicates first.</li>
       </ul>
@@ -233,9 +235,11 @@ GET /api/v2/users/show_many?ids=101,102,103</code></pre>
       </div>
       <p>Before you install one, ask three things. Are archived tickets in the file? How many rows does the free plan give? Does your data pass through the vendor's server?</p>
 
-      <h3 id="our-app">Data Custodian, our app</h3>
-      <p><a href="../data-custodian/">Data Custodian</a> works inside Zendesk Support with your own session, without an API token and without a server of ours. You search the whole account by status, date or customer, archived tickets included, and see the exact count. Then you choose the columns and export to CSV, Excel or JSON, with one row per comment and the internal notes in or out. The free plan exports 500 rows a month, comments included. Pro has no row limit and costs $99 a month per account, after a 14-day trial.</p>
-      <p>It saves links to the attachments, not the files. It does not run on a schedule or feed a BI tool, and the browser tab has to stay open. If the view export or the account export gives you what you need, use that: it is part of your plan.</p>
+      <h3 id="our-app">Our own apps</h3>
+      <p><a href="../data-custodian/">Data Custodian</a> works inside Zendesk Support with your own session, without an API token and without a server of ours. You search every ticket you can see in Zendesk, archived tickets included, by status, date or customer, and you see the exact count. Then you choose the columns and export to CSV, Excel or JSON, with one row per comment and the internal notes in or out. The free plan exports 500 rows a month, comments included. Pro has no row limit and costs $99 a month per account, after a 14-day trial.</p>
+      <p>It saves links to the attachments, not the files. It does not run on a schedule or feed a BI tool, and the browser tab has to stay open.</p>
+      <p>Two new apps of ours are not in the Zendesk Marketplace yet. They will be there as soon as Zendesk has approved them. <a href="../ticket-export/">Ticket Export</a> does only the export: a view or a search as CSV, Excel or JSON, with every comment as a row of its own if you want. Its free plan has 1,000 rows a month, and Pro costs $29 a month per account, without a monthly limit. <a href="../client-reports/">Client Reports</a> is for another job: it makes one finished PDF report for each of your clients, not a file with the tickets.</p>
+      <p>If the view export or the account export gives you what you need, use that: it is part of your plan.</p>
 
       <h2>Questions</h2>
       <p><strong>Can I export Zendesk tickets directly to Excel?</strong> Of Zendesk's own exports, only Explore gives you an Excel file: a report with up to 50,000 rows and without the comments. The view export and the account export can give you a CSV file, which Excel opens. Some apps also write Excel files.</p>
@@ -243,8 +247,8 @@ GET /api/v2/users/show_many?ids=101,102,103</code></pre>
       <p><strong>Can I export more than 1,000 tickets?</strong> Yes. The limit of 1,000 belongs to the normal search of the API. The account export, an Explore dataset and the search export endpoint go past it. For views, Zendesk only says that large ones can fail.</p>
       <p><strong>Does the export include attachments?</strong> No. The JSON export and the API give you a link to each file, and Zendesk <a href="https://support.zendesk.com/hc/en-us/articles/4408821088282-How-can-I-download-all-attachments-in-a-ticket" rel="noopener">has no bulk download for attachments</a>. If your account uses messaging, or was created since December 2024, those links can expire soon, so download each file right after you get its link.</p>
       <p><strong>How do I export one ticket with its comments?</strong> Open the ticket, click its options menu and choose <a href="https://support.zendesk.com/hc/en-us/articles/4408836523930-Printing-tickets" rel="noopener">Print ticket</a>. You can include the internal notes and save it as a PDF. For the raw data, open https://SUBDOMAIN.zendesk.com/<wbr>api/v2/tickets/<wbr>TICKET_ID/comments.json while you are signed in.</p>
-      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian and Ticket Print &amp; PDF. The rest of this guide works without them. Not affiliated with or endorsed by Zendesk.</p>
-      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+      <p><strong>Disclosure:</strong> this site belongs to Pablo Simón, the independent developer in Ireland who builds Data Custodian, Ticket Export, Client Reports and Ticket Print &amp; PDF. The rest of this guide works without them. Not affiliated with or endorsed by Zendesk.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within two business days.</p>
     </div>
   </div>
 

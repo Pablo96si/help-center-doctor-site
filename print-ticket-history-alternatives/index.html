@@ -11,6 +11,7 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Print Ticket History alternatives for Zendesk">
 <meta property="og:description" content="What Zendesk retired on 21 October 2026, what the Agent Workspace does and does not print, and three ways to print or export tickets in bulk today.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
 <meta property="og:url" content="https://helpcenterdoctor.app/print-ticket-history-alternatives/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
@@ -129,10 +130,10 @@
       <p>The reliable recipe for developers: <code>GET /api/v2/search/export.json?filter[type]=ticket&amp;query=…</code> to list the tickets with an exact count (the plain search endpoint stops at 1,000), <code>GET /api/v2/tickets/{id}/comments.json</code> per ticket, <code>GET /api/v2/users/show_many.json</code> to turn requester and author ids into names, then render HTML and convert to PDF with a headless browser. It works and it is what Ticket Print &amp; PDF does internally; it also takes a few days to write and maintain, and needs an OAuth client that then has to be protected. Do not start a new script with an API token: <a href="../zendesk-api-token-removal/">all API tokens stop working on 30 April 2027</a>.</p>
 
       <h3>3. Ticket Print &amp; PDF (our app, disclosure: we sell it)</h3>
-      <p><a href="../ticket-print-pdf/">Ticket Print &amp; PDF</a> is our <a href="https://www.zendesk.com/marketplace/apps/support/1297164/ticket-print--pdf/" rel="noopener">Zendesk Marketplace app</a>, and this page exists because we built it for exactly this retirement. It runs inside Zendesk Support with the agent's session, no server, no token:</p>
+      <p><a href="../ticket-print-pdf/">Ticket Print &amp; PDF</a> is our <a href="https://www.zendesk.com/marketplace/apps/support/1297164/ticket-print--pdf/" rel="noopener">Zendesk Marketplace app</a>, and this page exists because we built it for exactly this retirement. It runs inside Zendesk Support with the agent's session. It needs no server and no API key:</p>
       <ol>
-        <li>Open a ticket and use the sidebar panel: <strong>Print / PDF</strong>, <strong>HTML</strong> or <strong>Word</strong> for that ticket, free.</li>
-        <li>For batches, open the app from the navigation bar: paste ids or links, pick a view, or build a search (status, dates, requester, group, brand, text) with an exact count for the whole account.</li>
+        <li>Open a ticket and use the sidebar panel: <strong>Print / PDF</strong> or <strong>HTML</strong> for that ticket, free. <strong>Word</strong> is on Pro and Business.</li>
+        <li>For batches, open the app from the navigation bar: paste ids or links, pick a view, or build a search (status, dates, requester, group, brand, text) with an exact count of every ticket you can see in Zendesk.</li>
         <li>Click <strong>Read tickets</strong>: the app reads each ticket, its conversation and the names, with progress, and reports any ticket it could not read without stopping the batch.</li>
         <li>On <strong>Document</strong>, choose internal notes on or off, attachments, metrics, custom fields, a date range, order, cover, contents, page breaks, paper size, logo and footer, and the language of the labels; then Print / Save as PDF, HTML, Word, ZIP (one file per ticket with <code>index.csv</code> and <code>manifest.json</code>) or a CSV index.</li>
       </ol>
@@ -173,7 +174,7 @@
       <p><strong>Are attachments included in the PDF?</strong> Not in the documents of Ticket Print &amp; PDF. It lists them with name, type, size and a link that works for signed-in agents. The files stay in Zendesk.</p>
       <p><strong>Is there a free plan?</strong> Yes: one ticket at a time, Print / PDF and HTML, from the sidebar or by id, without a time limit.</p>
 
-      <p>Related: <a href="../ticket-print-pdf/">Ticket Print &amp; PDF</a> · <a href="../export-zendesk-tickets-with-comments/">exporting tickets with comments to CSV or Excel</a> · <a href="../zendesk-proactive-tickets-app-discontinued/">the Proactive Tickets retirement, same date</a> · <a href="../demo/index.html?hcd_mock=1">try the demo</a>.</p>
+      <p>Related: <a href="../ticket-print-pdf/">Ticket Print &amp; PDF</a> · <a href="../export-zendesk-tickets-with-comments/">exporting tickets with comments to CSV or Excel</a> · <a href="../zendesk-proactive-tickets-app-discontinued/">the Proactive Tickets retirement, same date</a>.</p>
       <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>.</p>
     </div>
   </div>

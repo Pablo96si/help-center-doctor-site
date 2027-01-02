@@ -45,6 +45,7 @@
     <nav class="docs-side" aria-label="Documentation">
       <h2>Config Guardian</h2>
       <ul>
+        <li><a href="../../config-guardian/">What the app does</a></li>
         <li><a href="#snapshots">Snapshots</a></li>
         <li><a href="#compare">Compare</a></li>
         <li><a href="#restore">Restore</a></li>
@@ -53,11 +54,13 @@
         <li><a href="#plans">Plans and Zendesk plan differences</a></li>
         <li><a href="#faq">Questions</a></li>
       </ul>
-      <h2>Other apps</h2>
+      <h2>Other guides</h2>
       <ul>
-        <li><a href="../">Help Center Doctor docs</a></li>
-        <li><a href="../../security-audit/">Security Audit &amp; Evidence</a></li>
-        <li><a href="../../data-custodian/">Data Custodian</a></li>
+        <li><a href="../">Help Center Doctor</a></li>
+        <li><a href="../assignment-control/">Assignment Control</a></li>
+        <li><a href="../client-reports/">Client Reports</a></li>
+        <li><a href="../sla-breach-report/">SLA Breach Report</a></li>
+        <li><a href="../ticket-qa-scorecards/">Ticket QA Scorecards</a></li>
       </ul>
     </nav>
     <article class="prose">
@@ -102,10 +105,11 @@
           <tr><td>Restore with simulation, pre-restore copy and undo</td><td>—</td><td>✓</td><td>✓</td></tr>
           <tr><td>Usage-based health, dependency map, ZIP with hashes</td><td>—</td><td>✓</td><td>✓</td></tr>
           <tr><td>Copies stored in your account</td><td>—</td><td>Last 30</td><td>Unlimited</td></tr>
-          <tr><td>Restore from another account, evidence records, printable change report, priority support</td><td>—</td><td>—</td><td>✓</td></tr>
+          <tr><td>Restore from another account, evidence records, printable change report</td><td>—</td><td>—</td><td>✓</td></tr>
+          <tr><td>Support by e-mail</td><td>Within two business days</td><td>Within one business day, before the others</td><td>Within one business day, before the others</td></tr>
         </tbody>
       </table>
-      <p>Prices are per Zendesk account per month, with a 14-day free trial on paid plans. Zendesk's own plan changes what the app can read: SLA policies and schedules exist on Support Professional and Suite Growth and above; usage counts on the same plans; custom objects on Suite Team (3), Growth (5), Professional (30) and Enterprise (50).</p>
+      <p>Prices are in US dollars per month, before taxes, for the whole Zendesk account, with a 14-day free trial on paid plans. Zendesk's own plan changes what the app can read: SLA policies and schedules exist on Support Professional and Suite Growth and above; usage counts on the same plans; custom objects on Suite Team (3), Growth (5), Professional (30) and Enterprise (50).</p>
 
       <h2 id="faq">Questions</h2>
       <p><strong>Does a restore fire the triggers it touches?</strong> Updating or creating a trigger does not run it on existing tickets; triggers act on future ticket events. With safe mode on they are written inactive anyway.</p>
@@ -114,7 +118,7 @@
       <p><strong>Where are dynamic content changes?</strong> Zendesk lets an item change only its name; its variants are separate operations (created, updated or deleted per language) and the simulation shows them under the item.</p>
       <p><strong>Can agents use it?</strong> No. The app is for administrators; an agent sees an explanation screen. Restrict the app to the admin role on the installation screen.</p>
       <p><strong>How do I verify a downloaded ZIP?</strong> <code>MANIFEST.json</code> lists the SHA-256 of every file; on Windows <code>certutil -hashfile snapshot.json SHA256</code>, on macOS or Linux <code>sha256sum snapshot.json</code> must match. The snapshot's own hash is shown in the app and printed in the README.</p>
-      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. We answer within two business days. On paid plans, within one business day, and before the others.</p>
     </article>
   </div>
 </main>

@@ -11,9 +11,26 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Zendesk SOC 2 evidence checklist: 40 controls">
 <meta property="og:description" content="Where to check each control in Admin Center, how to fix it, and what evidence an auditor accepts. SOC 2, ISO 27001, HIPAA, PCI DSS, GDPR references.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
 <meta property="og:url" content="https://helpcenterdoctor.app/zendesk-soc2-evidence-checklist/">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does this checklist make my Zendesk SOC 2 compliant?","acceptedAnswer":{"@type":"Answer","text":"No. SOC 2 is an attestation of your organisation's controls by an auditor; Zendesk's own SOC 2 report covers Zendesk. This checklist covers the configuration you are responsible for as a customer, and it produces the evidence your auditor asks for on the Zendesk system."}},{"@type":"Question","name":"Which Zendesk plan do I need?","acceptedAnswer":{"@type":"Answer","text":"The security settings, team members, apps, webhooks, tokens, schedules, addresses and brands are readable on every plan. Custom roles and the audit log are Enterprise features and answer 403 elsewhere; a sandbox is an Enterprise feature or the premium sandbox add-on. Those controls are marked as not checkable on other plans."}},{"@type":"Question","name":"Where does the audit log fit?","acceptedAnswer":{"@type":"Answer","text":"The audit log records who changed what, and it is only on Enterprise. On other plans, keep a snapshot of the configuration at each review: the comparison shows what changed between reviews, not who changed it."}},{"@type":"Question","name":"Can I do this without the app?","acceptedAnswer":{"@type":"Answer","text":"Yes: every control above says where to look in Admin Center and which API endpoint answers it. The app runs the 40 checks in about a minute, keeps the snapshots and builds the evidence pack with hashes."}},{"@type":"Question","name":"What does the evidence pack contain?","acceptedAnswer":{"@type":"Answer","text":"A printable report, the snapshot as JSON without any secret, the findings and inventories as CSV, the framework map and a manifest with the SHA-256 of every file so nothing can be altered unnoticed after generation."}}]}</script>
+<style>
+.audit-group { margin: 0 0 36px; }
+.audit-group h2 { margin-bottom: 6px; }
+.audit-group > p { margin-top: 0; color: var(--muted); }
+.audit { list-style: none; padding: 0; margin: 0; }
+.audit li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--border); }
+.audit li:last-child { border-bottom: 1px solid var(--border); }
+.audit .box { width: 18px; height: 18px; border: 2px solid var(--blue-border); border-radius: 4px; margin-top: 3px; }
+.audit h3 { margin: 0 0 4px; font-size: 1.05rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.audit p { margin: 0 0 4px; }
+.audit .fix { color: var(--muted); }
+@media print {
+  .site-header, .site-footer, .cta-band, .nav-toggle, .page-hero .lead, .btn { display: none !important; }
+  .audit li { break-inside: avoid; }
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -238,7 +255,7 @@
           <div>
             <h3>16. Light agents reviewed <span class="badge badge-info">info</span></h3>
             <p><strong>Criterion:</strong> Light agents (view and private comments only) are listed and confirmed as needed.</p>
-            <p><strong>By hand:</strong> Admin Center → People → Team members, filter role Light agent (Enterprise): confirm each one still needs read access to tickets.</p>
+            <p><strong>By hand:</strong> Admin Center → People → Team members, filter role Light agent: confirm each one still needs read access to tickets.</p>
             <p><strong>Evidence an auditor accepts:</strong> The list of light agents with a confirmation per person.</p>
             <p class="fix"><strong>Fix:</strong> Confirm each light agent still needs read access to tickets; remove the others. <span class="muted">(Admin Center → People → Team members (role: Light agent))</span></p>
             <p class="muted" style="font-size:0.85rem">SOC 2 CC6.3 · ISO 27001 A.5.18</p>

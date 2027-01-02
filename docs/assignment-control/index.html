@@ -45,6 +45,7 @@
     <nav class="docs-side" aria-label="Documentation">
       <h2>Assignment Control</h2>
       <ul>
+        <li><a href="../../assignment-control/">What the app does</a></li>
         <li><a href="#start">First steps</a></li>
         <li><a href="#groups">Groups and agents</a></li>
         <li><a href="#rules">Rules</a></li>
@@ -60,21 +61,23 @@
         <li><a href="#check">When a group is still there</a></li>
         <li><a href="#faq">Questions</a></li>
       </ul>
-      <h2>Other apps</h2>
+      <h2>Other guides</h2>
       <ul>
-        <li><a href="../">Help Center Doctor docs</a></li>
+        <li><a href="../">Help Center Doctor</a></li>
+        <li><a href="../client-reports/">Client Reports</a></li>
         <li><a href="../config-guardian/">Config Guardian</a></li>
-        <li><a href="../../ticket-print-pdf/">Ticket Print &amp; PDF</a></li>
+        <li><a href="../sla-breach-report/">SLA Breach Report</a></li>
+        <li><a href="../ticket-qa-scorecards/">Ticket QA Scorecards</a></li>
       </ul>
     </nav>
     <article class="prose">
       <h1>Assignment Control for Groups &amp; Agents</h1>
       <p class="lead">Decide which groups and agents your team finds in the assignee list of a ticket. This guide starts with the first group and goes on to rules, the preview and the limits of the app.</p>
+      <div class="callout callout-warning"><p>The app is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it.</p></div>
 
       <h2 id="start">First steps</h2>
       <ol>
-        <!-- when the listing is public, the first step begins with: Install the app from the <a href="https://www.zendesk.com/marketplace/apps/support/APP-ID/assignment-control-for-groups--agents/" rel="noopener">Zendesk Marketplace</a> as an admin. -->
-        <li>The app is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it. Install it there as an admin. On the installation screen, leave the restrictions by role and by group switched off: an agent who does not have the app sees the complete list.</li>
+        <li>When the app is in the Zendesk Marketplace, install it there as an admin. On the installation screen, leave the restrictions by role and by group switched off: an agent who does not have the app sees the complete list.</li>
         <li>Reload Zendesk Support once and open <strong>Assignment Control</strong> in the left navigation bar. If you do not see it there, look under <strong>More</strong>.</li>
         <li>Switch off a group that nobody should pick and click <strong>Save</strong>.</li>
         <li>Open a ticket that is in another group and click the assignee field. The group is gone. Tickets that were already open change by themselves in a few seconds. Agents who had Zendesk open before you installed the app need to reload it once.</li>
@@ -94,6 +97,7 @@
 
       <h2 id="rules">Rules (Pro)</h2>
       <p>A rule changes the list for some agents or some tickets. It has three parts, and you choose everything by name.</p>
+      <div class="table-wrap">
       <table>
         <thead><tr><th>Part</th><th>What you can choose</th><th>Good to know</th></tr></thead>
         <tbody>
@@ -102,6 +106,7 @@
           <tr><td>What do they see?</td><td>Everything except the groups and agents you choose; only the ones you choose; or only the groups each agent belongs to</td><td>With "only the groups each agent belongs to" you can add groups that everybody keeps, such as Escalations.</td></tr>
         </tbody>
       </table>
+      </div>
       <p>On the right, the app says the rule in one sentence, for example "Agents with the role Contractor see only their own groups and Escalations", with the number of agents and groups it means right now. If the sentence says what you want, the rule is right.</p>
       <p><img src="../../assets/shots/assignment-control/rule.png" alt="The rule editor: all agents, tickets of the brand Acme, only the groups Tier 1, Tier 2, Billing and Escalations, and the same rule in one sentence on the right" width="1280" height="800" loading="lazy"></p>
       <h3>Name patterns</h3>
@@ -164,6 +169,7 @@
       </ul>
 
       <h2 id="plans">Plans</h2>
+      <div class="table-wrap">
       <table>
         <thead><tr><th></th><th>Free</th><th>Pro · $29</th></tr></thead>
         <tbody>
@@ -175,8 +181,9 @@
           <tr><td>Support by e-mail</td><td>Within two business days</td><td>Within one business day, before the others</td></tr>
         </tbody>
       </table>
-      <p>Prices are per Zendesk account per month, with every agent included, and Pro starts with a 14-day free trial. If you go back to Free, your rules stay in the account. The first three groups or agents that are hidden for everyone stay hidden; the rest waits.</p>
-      <p><strong>How to change the plan.</strong> Open <strong>Settings</strong> in the app, then <strong>Plan</strong>, and click <strong>Open Admin Center</strong>. That is the list of your apps: Admin Center → Apps and integrations → Apps → Zendesk Support apps. Open this app there and choose the plan. Zendesk asks for a credit card when the trial starts. If the app still says Free afterwards, reload Zendesk and ask your agents to do the same: until then their tickets keep the limits of Free.</p>
+      </div>
+      <p>Prices are in US dollars per month, before taxes, for the whole Zendesk account, with every agent included. Pro starts with a 14-day free trial. An account can start one trial of the same app every 90 days. If you go back to Free, your rules stay in the account. The first three groups or agents that are hidden for everyone stay hidden; the rest waits.</p>
+      <p><strong>How to change the plan.</strong> Open <strong>Settings</strong> in the app, then <strong>Plan</strong>, and click <strong>Open Admin Center</strong>. That is the list of your apps: Admin Center → Apps and integrations → Apps → Zendesk Support apps. Point at this app, open its gear menu and choose <strong>Change settings</strong>. Mark the plan under <strong>Select your plan</strong>. Zendesk asks for a card when the trial starts, and if you cancel before it ends, you pay nothing. If the app still says Free afterwards, reload Zendesk and ask your agents to do the same: until then their tickets keep the limits of Free. To cancel, choose <strong>Uninstall</strong> in the same gear menu: this ends the subscription, and your rules go with the app. To keep them, mark Free instead.</p>
 
       <h2 id="check">When a group is still there</h2>
       <ol>

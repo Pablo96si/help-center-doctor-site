@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zendesk apps that run inside your account | Help Center Doctor</title>
-<meta name="description" content="Help center health, links, documents, find and replace, templates, proactive tickets, data custody and ticket printing: a family of Zendesk apps with no backend and no vendor account, priced per account, billed by Zendesk.">
+<meta name="description" content="Zendesk apps for help centers and support teams: broken links, find and replace, ticket printing and export, configuration copies, security audit, client reports and more. No server of ours, one price per account, billed by Zendesk.">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
 <link rel="canonical" href="https://helpcenterdoctor.app/apps/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Zendesk apps that run inside your account">
-<meta property="og:description" content="Help center health, links, documents, find and replace, templates, proactive tickets and data custody. No backend, no vendor account, per account pricing.">
+<meta property="og:description" content="Apps for help centers and support teams: links, documents, ticket printing and export, configuration, security, client reports and more. No server of ours, one price per account.">
 <meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
 <meta property="og:url" content="https://helpcenterdoctor.app/apps/">
 <meta name="twitter:card" content="summary">
@@ -27,7 +27,7 @@
     </button>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul>
-        <li><a href="../apps/">Apps</a></li>
+        <li><a href="../apps/" aria-current="page">Apps</a></li>
         <li><a href="../features/">Features</a></li>
         <li><a href="../pricing/">Pricing</a></li>
         <li><a href="../docs/">Docs</a></li>
@@ -45,7 +45,7 @@
     <div class="container">
       <span class="eyebrow">Apps</span>
       <h1>Zendesk apps that run inside your account</h1>
-      <p class="lead">Every app here is a client-side Zendesk app: it runs in the agent's browser with the agent's own session, has no server of ours and no vendor account, and is priced per account, not per agent. Every app is installed from the Zendesk Marketplace and billed by Zendesk, with a 14-day trial on paid plans. Each card links to its Marketplace listing, or says so when the app is not there yet.</p>
+      <p class="lead">Every app here is a client-side Zendesk app: it runs in the agent's browser with the agent's own session, has no server of ours and no vendor account, and is priced per account, not per agent. Every app is installed from the Zendesk Marketplace and billed by Zendesk, with a 14-day trial on paid plans. The cards of our ten live apps link to the Marketplace. Five <a href="#new">new apps</a> are waiting for Zendesk's approval.</p>
     </div>
   </section>
 
@@ -63,7 +63,7 @@
         </article>
         <article class="card">
           <h3><a href="../link-checker/">Help Center Link Checker</a></h3>
-          <p>The free, read-only report: broken links, dead anchors and missing images across every article and language, checked from inside Zendesk so nothing is blocked and nothing leaves the account.</p>
+          <p>The free, read-only report: broken links, dead anchors and missing images across every article and language, drafts and restricted articles included, read with your own permissions. Nothing is sent to us.</p>
           <p class="meta">Free · <a href="https://www.zendesk.com/marketplace/apps/support/1290776/help-center-link-checker/" rel="noopener">Marketplace listing</a></p>
         </article>
         <article class="card">
@@ -99,7 +99,7 @@
         </article>
         <article class="card">
           <h3><a href="../data-custodian/">Data Custodian</a></h3>
-          <p>Everything Zendesk holds, under control: search the whole account with exact counts, export tickets with comments to CSV, Excel or JSON, change or delete thousands of tickets with undo, redact personal data with checked patterns, build DSAR packs, forget a person and run retention rules after a dry run. Every action leaves evidence.</p>
+          <p>Everything Zendesk holds, under control: search everything you can see in Zendesk with exact counts, export tickets with comments to CSV, Excel or JSON, change thousands of tickets with undo or delete them, redact personal data with checked patterns, build DSAR packs, forget a person and run retention rules after a dry run. Every finished action leaves evidence.</p>
           <p class="meta">Free with 500 export rows a month · Pro $99 · Business $199 · Enterprise $349 per account per month · <a href="https://www.zendesk.com/marketplace/apps/support/1293126/data-custodian/" rel="noopener">Marketplace listing</a></p>
         </article>
         <article class="card">
@@ -109,7 +109,7 @@
         </article>
         <article class="card">
           <h3><a href="../security-audit/">Security Audit &amp; Evidence</a></h3>
-          <p>Check the account's security configuration against 40 controls (two-factor, passwords, sessions, roles, apps, webhooks, tokens, deletion schedules, e-mail authentication, help center, logging), inventory who has access and what sends data out, see what changed since the last run, and hand your auditor an evidence pack with a printable report, the snapshot and SHA-256 hashes. Read-only, nothing leaves the account. <a href="../zendesk-soc2-evidence-checklist/">The 40 controls by hand</a>.</p>
+          <p>Check the account's security configuration against 40 controls (two-factor, passwords, sessions, roles, apps, webhooks, tokens, deletion schedules, e-mail authentication, help center, logging), inventory who has access and what sends data out, see what changed since the last run, and hand your auditor an evidence pack with a printable report, the snapshot and SHA-256 hashes. Read-only, and nothing is sent to us. <a href="../zendesk-soc2-evidence-checklist/">The 40 controls by hand</a>.</p>
           <p class="meta">Free with the 12 authentication and access controls · Pro $149 · Business $249 per account per month · <a href="https://www.zendesk.com/marketplace/apps/support/1297165/security-audit--evidence/" rel="noopener">Marketplace listing</a></p>
         </article>
         <article class="card">
@@ -117,11 +117,36 @@
           <p>Dated copies of your Support configuration (triggers, automations, macros, views, fields, forms, statuses, dynamic content, SLA policies, schedules), the difference between two copies or against the live account, and a restore that simulates first, copies before writing, rewires dependencies, keeps rules inactive by default and can be undone. Health checks for broken references, unused rules and duplicates. Copies stored inside your own account.</p>
           <p class="meta">Free with snapshots and comparison · Pro $69 · Business $149 per account per month · <a href="https://www.zendesk.com/marketplace/apps/support/1298017/config-guardian/" rel="noopener">Marketplace listing</a></p>
         </article>
+      </div>
+      <div class="section-head" id="new" style="margin: 48px 0 24px;">
+        <h3 style="font-size: 1.35rem;">New, waiting for Zendesk's approval</h3>
+        <p>These five apps are ready. They are not in the Zendesk Marketplace yet and will be there as soon as Zendesk has approved them. Until then you can read their pages and, for all but Ticket Export, their guides.</p>
+      </div>
+      <div class="grid grid-2">
         <article class="card">
           <h3><a href="../assignment-control/">Assignment Control for Groups &amp; Agents</a></h3>
-          <p>A shorter assignee list: one switch hides a group or an agent for everybody, and with Pro, rules do it by role, group, brand or ticket form. A preview shows what stays in the list of any agent before you save, and the group and the agent a ticket already has always stay. It reads the settings of Zendesk's own Assignment Control, which stopped on 21 October 2026, and shows them with names. It guides agents and is not a security wall: bulk edits, the mobile apps, the API and triggers can still use any group.</p>
-          <!-- when the listing is public, the line ends with: <a href="https://www.zendesk.com/marketplace/apps/support/APP-ID/assignment-control-for-groups--agents/" rel="noopener">Marketplace listing</a> -->
-          <p class="meta">Free for three groups or agents · Pro $29 per account per month · Zendesk is reviewing it, in the Marketplace soon</p>
+          <p>A shorter assignee list: one switch hides a group or an agent for everybody, and with Pro, rules do it by role, group, brand or ticket form. A preview shows what stays in the list before you save. If Zendesk's own Assignment Control, which stopped on <a href="../zendesk-assignment-control-app-alternatives/">21 October 2026</a>, is still installed, you see its settings with names. It guides agents and is not a security wall: bulk edits, the mobile apps, the API and triggers can still use any group.</p>
+          <p class="meta">Free for up to 3 groups or agents · Pro $29 per account per month · <span class="badge badge-warning">Waiting for approval</span></p>
+        </article>
+        <article class="card">
+          <h3><a href="../ticket-export/">Ticket Export</a></h3>
+          <p>Saves the tickets of a view or of a search as a CSV, Excel or JSON file, with the columns you choose and, if you want, every comment as a row of its own. It exports users and organizations too. You see the exact number before you start, and the app tells you when something is missing in a file. It changes no tickets. <a href="../export-zendesk-tickets-with-comments/">All the ways to export tickets</a>, with Zendesk's own tools too.</p>
+          <p class="meta">Free for 1,000 exported rows a month · Pro $29 per account per month · <span class="badge badge-warning">Waiting for approval</span></p>
+        </article>
+        <article class="card">
+          <h3><a href="../client-reports/">Client Reports &amp; Ticket Reporting</a></h3>
+          <p>One PDF report for each client, with your logo and colour, made from the tickets of a month or of any dates, all in one ZIP. For managed service providers, agencies and B2B support teams that send every client a monthly report. You look at each report before you save it, and the app checks twice which organization every ticket belongs to. Reports in five languages.</p>
+          <p class="meta">Free for 2 clients a month · Pro $49 for 25 clients · Business $99 without a limit, per account per month · <span class="badge badge-warning">Waiting for approval</span></p>
+        </article>
+        <article class="card">
+          <h3><a href="../sla-breach-report/">SLA Breach Report for First Reply Time</a></h3>
+          <p>Which group had each ticket when its first reply SLA ran out, not the group that has it now. With the handoffs before the deadline, the time in each group, the days before to compare, and the SLA events that prove it. For support managers with several groups. It only reads. <a href="../zendesk-sla-breach-by-group/">How to find the group with Zendesk's own tools</a>.</p>
+          <p class="meta">Free for 100 tickets in a review · Pro $49 for 500 · Business $99 for 2,000, per account per month · <span class="badge badge-warning">Waiting for approval</span></p>
+        </article>
+        <article class="card">
+          <h3><a href="../ticket-qa-scorecards/">Ticket QA Scorecards &amp; Agent Coaching</a></h3>
+          <p>Quality reviews by hand, with a fair sample: the app draws the same number of random solved tickets for every agent and checks who really replied. You score them with your own scorecard beside the conversation, compare two reviewers, and save a report for each one-to-one. It only reads, and your reviews stay in your browser. <a href="../zendesk-qa-scorecard/">A scorecard to copy</a>, also without an app.</p>
+          <p class="meta">Free for 3 people in a review · Pro $49 for 15 · Business $99 without a limit, per account per month · <span class="badge badge-warning">Waiting for approval</span></p>
         </article>
       </div>
     </div>
@@ -134,17 +159,18 @@
         <h2>The same rules for every app</h2>
       </div>
       <div class="grid grid-3">
-        <div class="card"><h3>Nothing leaves your account</h3><p>No backend, no third-party service, no analytics. Reads and writes go through the Zendesk API from your browser with your own permissions. What the apps remember stays in your browser or in the app's own settings inside your account.</p></div>
-        <div class="card"><h3>Every write is previewed and reversible</h3><p>Changes are shown before they happen. Help center edits take a snapshot first and have undo; destructive ticket actions need a typed confirmation and are for admins only.</p></div>
-        <div class="card"><h3>One price per account</h3><p>Shown on the listing, billed by Zendesk with your subscription, 14-day trial on paid plans, cancel from the Marketplace. Any number of agents.</p></div>
+        <div class="card"><h3>Nothing is sent to us</h3><p>No server of ours, no third-party service, no analytics. Reads and writes go through the Zendesk API from your browser with your own permissions. The only other requests are for links and pictures in your own articles, messages and tickets. What the apps remember stays in your browser or in the app's own settings inside your account.</p></div>
+        <div class="card"><h3>You see a change before it happens</h3><p>Help center edits take a snapshot first and have undo. Deleting tickets or personal data needs a typed confirmation and is for admins only.</p></div>
+        <div class="card"><h3>One price per account</h3><p>Shown on the listing, billed by Zendesk with your subscription, 14-day trial on paid plans, cancel in Admin Center at any time. Any number of agents.</p></div>
       </div>
+      <p class="muted small" style="margin-top: 20px;">Our apps are independent. They are not affiliated with or endorsed by Zendesk.</p>
     </div>
   </section>
 
   <section class="cta-band">
     <div class="container">
       <h2>Questions before you install?</h2>
-      <p>One developer answers every message within two business days.</p>
+      <p>One developer answers every message within two business days. On paid plans, within one business day, and before the others.</p>
       <div class="btn-group">
         <a class="btn btn-primary btn-lg" href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>
         <a class="btn btn-secondary btn-lg" href="../demo/index.html?hcd_mock=1">Try the Help Center Doctor demo</a>

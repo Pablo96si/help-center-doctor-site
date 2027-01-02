@@ -55,7 +55,7 @@
 
   <div class="container">
     <div class="prose" style="padding: 40px 0 0;">
-      <p><img src="../assets/shots/config-guardian/compare.png" alt="The Compare screen: a snapshot from last week against the live account, with triggers created, deleted and changed, and one trigger expanded to show the condition and the action that changed, before and after." width="1280" height="800" loading="lazy"></p>
+      <p><img src="../assets/shots/config-guardian/compare.png" alt="The Compare screen: a snapshot against the live account with five changes: a group created, a macro and two triggers changed, a trigger deleted. The macro is open and shows its title before and after." width="1280" height="800" loading="lazy"></p>
 
       <h2>What it does</h2>
       <ol>
@@ -66,7 +66,7 @@
         <li><strong>Maps dependencies.</strong> What an object references and what references it, before you touch it, for example before you <a href="../zendesk-assignment-control-app-alternatives/#old-groups">empty or delete an old group</a>.</li>
         <li><strong>Keeps copies where you want them.</strong> In your browser, as JSON or ZIP files with a hash manifest, and on paid plans inside your Zendesk as records of a custom object, so any admin of the account can restore from them.</li>
       </ol>
-      <p><img src="../assets/shots/config-guardian/restore.png" alt="The Restore screen after a simulation: the list of operations grouped by type, two warnings about a missing group and a trigger that will be restored inactive, the typed confirmation box and the pre-restore copy notice." width="1280" height="800" loading="lazy"></p>
+      <p><img src="../assets/shots/config-guardian/restore.png" alt="The Restore screen after a dry run: one macro is ready to be restored. Three triggers are skipped, because each of them refers to something that no longer exists in the account: a ticket field, a group and a webhook." width="1280" height="800" loading="lazy"></p>
 
       <h2>What it does not do</h2>
       <ul>
@@ -75,10 +75,10 @@
         <li><strong>It does not replace the Zendesk audit log.</strong> Comparing two copies tells what changed, not who changed it.</li>
         <li><strong>It never sends data anywhere.</strong> No server of ours is involved; nothing leaves your Zendesk account and your browser.</li>
       </ul>
-      <p><img src="../assets/shots/config-guardian/health.png" alt="The Health screen: findings filtered to broken references, each with the object, the missing field or group it points at, the severity and a link to Admin Center." width="1280" height="800" loading="lazy"></p>
+      <p><img src="../assets/shots/config-guardian/health.png" alt="The Health screen: 197 findings, filtered to the 79 warnings, each with its rule, the object, the detail and a link to Admin Center." width="1280" height="800" loading="lazy"></p>
 
       <h2>Plans</h2>
-      <table>
+      <table class="table-plans">
         <thead><tr><th></th><th>Free</th><th>Pro · $69</th><th>Business · $149</th></tr></thead>
         <tbody>
           <tr><td>Snapshot of the whole configuration</td><td>✓</td><td>✓</td><td>✓</td></tr>
@@ -95,11 +95,11 @@
           <tr><td>Restore from another account (sandbox to production)</td><td>—</td><td>—</td><td>✓</td></tr>
           <tr><td>Restore log kept as evidence in your account</td><td>—</td><td>—</td><td>✓</td></tr>
           <tr><td>Printable change report</td><td>—</td><td>—</td><td>✓</td></tr>
-          <tr><td>Priority support (one business day)</td><td>—</td><td>—</td><td>✓</td></tr>
-          <tr><td>Free trial</td><td></td><td>14 days</td><td>14 days</td></tr>
+          <tr><td>Support by e-mail</td><td>Within two business days</td><td>Within one business day, before the others</td><td>Within one business day, before the others</td></tr>
+          <tr><td>Free trial</td><td>Not needed</td><td>14 days</td><td>14 days</td></tr>
         </tbody>
       </table>
-      <p>Prices are per month per Zendesk account, not per agent, billed through the Zendesk Marketplace and cancellable from Admin Center at any time.</p>
+      <p>Prices are in US dollars per month, before taxes, for the whole Zendesk account, not per agent. Zendesk bills them through its Marketplace. An administrator can change the plan or cancel at any time in Admin Center: <a href="../support/#plans">how to do it</a>.</p>
 
       <h2>Compared with the alternatives</h2>
       <table>
@@ -115,7 +115,7 @@
       <p>Competitor details are from public documentation in September 2026 and may change; check their pages before deciding.</p>
 
       <h2>Privacy</h2>
-      <p>The app has no server. It reads the configuration objects listed above with the signed-in admin's permissions, only when the admin takes a snapshot or opens Health. It writes only what the admin confirms after a simulation, and, when account storage is enabled, snapshot records into a custom object of your own Zendesk. It never reads or stores API keys, credentials, webhook signing keys, ticket content or end-user data, and it never transmits anything outside your Zendesk account. Uninstalling removes the app; the custom object and its records stay in your account until you delete them from Settings or from Admin Center.</p>
+      <p>The app has no server. It reads the configuration objects listed above with the signed-in admin's permissions when the admin takes a snapshot, compares one with the live account or prepares a restore. When it opens, it only checks what your Zendesk plan offers and which snapshots your account keeps. It writes only what the admin confirms after a simulation, and, when account storage is enabled, snapshot records into a custom object of your own Zendesk. It never reads or stores API keys, credentials, webhook signing keys, ticket content or end-user data, and it never transmits anything outside your Zendesk account. Uninstalling removes the app; the custom object and its records stay in your account until you delete them from Settings or from Admin Center.</p>
 
       <h2>Install</h2>
       <ol>
@@ -123,17 +123,18 @@
         <li>Restrict the app to admins (it reads and writes account configuration), then click <strong>Install</strong>.</li>
         <li>In Zendesk Support, open <strong>Config Guardian</strong> from the left navigation bar and click <strong>Take a snapshot</strong>.</li>
       </ol>
+      <p>The <a href="../docs/config-guardian/">guide</a> explains every screen, what a restore does step by step, and where the copies are kept.</p>
 
       <h2>Frequently asked questions</h2>
       <p><strong>Why does it need an admin?</strong> Triggers, automations, SLA policies, schedules and dynamic content answer to admins only, and restoring writes account configuration. An agent who opens the app sees a screen that explains this.</p>
-      <p><strong>What happens on Team or Growth plans?</strong> SLA policies and schedules answer 403 on plans that do not include them; the app marks those types "not available on your plan" and everything else works. Usage counts for rules and macros come from Zendesk on Professional and above; below that, "unused" is not computed and the app says so. Suite Team accounts have three custom objects: if all are in use, account storage is not offered and copies stay in the browser and in files.</p>
+      <p><strong>What happens on Team or Growth plans?</strong> SLA policies and schedules answer 403 on plans that do not include them; the app marks those types "not available on your plan" and everything else works. Usage counts for rules and macros come from Zendesk on Support Professional, Suite Growth and above; below that, "unused" is not computed and the app says so. Suite Team accounts have three custom objects: if all are in use, account storage is not offered and copies stay in the browser and in files.</p>
       <p><strong>Can a restore fire triggers by surprise?</strong> Updating a trigger does not run it, and the app writes triggers and automations inactive by default; you activate them from the list the app shows after the run, or you switch off safe mode when you know what you are restoring.</p>
       <p><strong>What if a rule references a group or a field that no longer exists?</strong> The simulation says so before anything is sent. If the missing object is part of the same restore, it is created first and the rule is rewired to the new id; if it is not, that operation is skipped with the reason.</p>
       <p><strong>Can I move a configuration from a sandbox to production?</strong> On Business: take a snapshot on the sandbox, download it, upload it on production and restore; objects are matched by title, and the simulation lists what could not be matched.</p>
       <p><strong>Does it help with the CCs and followers migration?</strong> Yes, on the free plan: take a snapshot before your account moves from legacy CCs to CCs and followers (Zendesk migrates the remaining accounts on 1 March 2027), then compare it with the live account to see every trigger, automation and macro the migration changed, value by value. <a href="../zendesk-legacy-ccs-migration/">The before-and-after checklist.</a></p>
       <p><strong>How big is a copy?</strong> A thousand triggers and two thousand macros make about 1.5 MB of JSON, stored compressed in a dozen records of the custom object; taking it needs about a hundred API requests, well under Zendesk's limits.</p>
       <p><strong>Also from the same developer:</strong> <a href="../security-audit/">Security Audit &amp; Evidence</a> checks the security configuration; <a href="../data-custodian/">Data Custodian</a> searches, exports, redacts and deletes tickets with evidence; <a href="../">Help Center Doctor</a> keeps the help center healthy.</p>
-      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>, answered within one business day.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. We answer within two business days. On paid plans, within one business day, and before the others.</p>
     </div>
   </div>
 </main>

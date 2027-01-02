@@ -48,9 +48,9 @@
       <p class="lead">Hide groups and agents in the assignee dropdown, so that your team assigns tickets from a short list. Switch off the groups nobody should pick, for everyone and on every ticket; three groups or agents are free. With Pro you also write rules: this role sees only its own groups, that brand has its own teams, internal groups appear only on the internal form.</p>
       <p class="lead">Zendesk switched off its own Assignment Control app on 21 October 2026. This is an independent app for the same job, not affiliated with or endorsed by Zendesk. If the old one is still installed in your account, this app shows its settings with names instead of numbers. With Pro you turn them into rules; on Free you can hide up to three of those groups or agents for everyone.</p>
       <div class="btn-group">
-        <!-- when the listing is public, put it first: <a class="btn btn-primary btn-lg" href="https://www.zendesk.com/marketplace/apps/support/APP-ID/assignment-control-for-groups--agents/" rel="noopener">Get it on the Zendesk Marketplace</a> -->
         <a class="btn btn-primary btn-lg" href="../docs/assignment-control/">Read the guide</a>
       </div>
+      <div class="callout callout-warning"><p>The app is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it.</p></div>
     </div>
   </section>
 
@@ -92,7 +92,8 @@
         <li>It works for the agents who have the app. If you give the app only to some roles or groups, the others see the complete list.</li>
       </ul>
 
-      <h2>Plans</h2>
+      <h2 id="plans">Plans</h2>
+      <div class="table-wrap">
       <table>
         <thead><tr><th></th><th>Free</th><th>Pro · $29</th></tr></thead>
         <tbody>
@@ -106,23 +107,25 @@
           <tr><td>Name patterns, groups only for macros, save check</td><td>No</td><td>✓</td></tr>
           <tr><td>History of changes, export and import</td><td>No</td><td>✓</td></tr>
           <tr><td>Support by e-mail</td><td>Within two business days</td><td>Within one business day, before the others</td></tr>
-          <tr><td>Free trial</td><td></td><td>14 days</td></tr>
+          <tr><td>Free trial</td><td>Not needed</td><td>14 days</td></tr>
         </tbody>
       </table>
-      <p>The price is per month for the whole Zendesk account, with every agent included, billed through the Zendesk Marketplace. You can write rules and try them in the preview on Free. If you go back from Pro to Free, your rules stay in the account, and the first three groups or agents that are hidden for everyone keep working.</p>
+      </div>
+      <p>Prices are in US dollars per month, before taxes, for the whole Zendesk account, with every agent included. Zendesk bills them through its Marketplace and asks for a card when the free trial starts. If you cancel before it ends, you pay nothing. An account can start one trial of the same app every 90 days. An administrator can change the plan or cancel at any time in Admin Center: <a href="../support/#plans">how to do it</a>.</p>
+      <p>You can write rules and try them in the preview on Free. If you go back from Pro to Free, your rules stay in the account, and the first three groups or agents that are hidden for everyone keep working.</p>
 
       <h2 id="old-app">If you used Zendesk's Assignment Control</h2>
       <p>The settings of the old app were lists of ID numbers: the groups and agents to hide, and the agents, groups, user tags and organizations they were hidden from. As long as the old app is installed, Assignment Control finds those numbers, shows the names behind them and tells you which ones no longer exist. With Pro, one click turns each installation into a rule. You look at it first; nothing changes for agents until you save. Afterwards you can uninstall the old app.</p>
       <p><img src="../assets/shots/assignment-control/old-app.png" alt="The settings of two installations of Zendesk's old app, shown as sentences with names, with a button to add them as rules" width="1280" height="800" loading="lazy" style="border:1px solid #d8dcde;border-radius:8px;max-width:100%;height:auto"></p>
       <p>The old app hid groups from some agents only. That needs a rule, which is part of Pro. On Free you can hide up to three of these groups or agents for everyone.</p>
+      <p>Our guide <a href="../zendesk-assignment-control-app-alternatives/">Assignment Control alternatives</a> compares the other apps for this job and shows what Zendesk can do without an app.</p>
 
       <h2>Privacy</h2>
-      <p>The app has no server. For its own screens it reads groups, agents with their e-mail address (so that you can search by it), roles, user tags and organizations, brands, ticket forms, active triggers, the number of unsolved tickets of a group or agent, and the list of installed apps, where it looks for the old one. In a ticket it reads who is signed in, the brand, the form, the assignee list and the agents named in your rules, never the messages. It writes one thing: your rules, with the name of the admin who saved them and the date; with Pro also the last 20 changes. They are kept in the settings of this app inside your own Zendesk account, where the app reads them for every agent. It does not change tickets, groups or agents. Changes you have not saved yet, the language you chose and small notes, such as a hint you closed, are kept in your browser, and you can clear them in the settings. A browser tab in which tickets are opened also keeps, until it is closed, a copy of the rules and of your plan, and which of the agents in the rules can no longer get tickets. Nothing is sent to the developer or to any third party, and the app has no analytics and no cookies. The same <a href="../privacy/">privacy policy</a> and <a href="../terms/">terms</a> as Help Center Doctor apply.</p>
+      <p>The app has no server. For its own screens it reads groups, agents with their e-mail address (so that you can search by it), roles, user tags and organizations, brands, ticket forms, active triggers, the number of unsolved tickets of a group or agent, and the list of installed apps, where it looks for the old one. In a ticket it reads who is signed in, the brand, the form, the assignee list and the agents named in your rules, never the messages. It writes one thing: your rules, with the name of the admin who saved them and the date; with Pro also the last 20 changes. They are kept in the settings of this app inside your own Zendesk account, where the app reads them for every agent. It does not change tickets, groups or agents. Changes you have not saved yet, the language you chose and small notes, such as a hint you closed, are kept in your browser, and you can clear them in the settings. A browser tab in which tickets are opened also keeps, until it is closed, a copy of the rules and of your plan, and which of the agents in the rules can no longer get tickets. Nothing is sent to the developer or to any third party, and the app has no analytics and no cookies. The <a href="../privacy/#assignment-control">privacy policy</a> has the whole list, and the same <a href="../terms/">terms</a> as for our other apps apply.</p>
 
       <h2>Install</h2>
       <ol>
-        <!-- when the listing is public, the first step is: Install the app from the <a href="https://www.zendesk.com/marketplace/apps/support/APP-ID/assignment-control-for-groups--agents/" rel="noopener">Zendesk Marketplace</a> and choose a plan. You need to be a Zendesk admin. -->
-        <li>The app is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it. Install it there and choose a plan. You need to be a Zendesk admin.</li>
+        <li>When the app is in the Zendesk Marketplace, install it there and choose a plan. You need to be a Zendesk admin.</li>
         <li>Leave the restrictions by role and by group on the installation screen switched off, so that the app is there for every agent whose list you want to change.</li>
         <li>Reload Zendesk Support once and open <strong>Assignment Control</strong> in the left navigation bar.</li>
         <li>Switch off a group and click <strong>Save</strong>. Then open a ticket that is in another group: the one you switched off is gone from the assignee list. Agents who had Zendesk open before you installed the app need to reload it once.</li>

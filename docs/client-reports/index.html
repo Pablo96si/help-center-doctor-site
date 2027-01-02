@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client Reports &amp; Ticket Reporting: guide | Help Center Doctor docs</title>
+<meta name="description" content="How to make a monthly PDF report for each client from Zendesk tickets with Client Reports: first steps, what every figure means, why a report needs a review, people who change organization, parent organizations, imported tickets, and how the plans count clients.">
+<link rel="stylesheet" href="../../assets/site.css">
+<link rel="icon" href="../../assets/logo.svg" type="image/svg+xml">
+<link rel="canonical" href="https://helpcenterdoctor.app/docs/client-reports/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Client Reports &amp; Ticket Reporting: guide | Help Center Doctor docs">
+<meta property="og:description" content="First steps, what every figure means, why a report needs a review, and how the plans of Client Reports count clients.">
+<meta property="og:image" content="https://helpcenterdoctor.app/assets/logo.png">
+<meta property="og:url" content="https://helpcenterdoctor.app/docs/client-reports/">
+<meta name="twitter:card" content="summary">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../"><img src="../../assets/logo.svg" alt="" width="32" height="32">Help Center Doctor</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="../../apps/">Apps</a></li>
+        <li><a href="../../features/">Features</a></li>
+        <li><a href="../../pricing/">Pricing</a></li>
+        <li><a href="../../docs/">Docs</a></li>
+        <li><a href="../../guides/">Guides</a></li>
+        <li><a href="../../compare/">Compare</a></li>
+        <li><a href="../../support/">Support</a></li>
+        <li><a class="btn btn-primary" href="../../demo/index.html?hcd_mock=1">Try the demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container docs-layout">
+    <nav class="docs-side" aria-label="Documentation">
+      <h2>Client Reports</h2>
+      <ul>
+        <li><a href="../../client-reports/">What the app does</a></li>
+        <li><a href="#start">First steps</a></li>
+        <li><a href="#period">Period and clients</a></li>
+        <li><a href="#design">The look of the report</a></li>
+        <li><a href="#reading">While the app reads</a></li>
+        <li><a href="#review">Why a report needs a review</a></li>
+        <li><a href="#save">Saving the reports</a></li>
+        <li><a href="#figures">What the figures mean</a></li>
+        <li><a href="#first-reply">First replies not recorded</a></li>
+        <li><a href="#ai-agents">AI agents</a></li>
+        <li><a href="#moves">Changes of organization</a></li>
+        <li><a href="#parents">Parent organizations</a></li>
+        <li><a href="#imported">Imported and merged tickets</a></li>
+        <li><a href="#check">Checking a figure</a></li>
+        <li><a href="#plans">Plans and the count</a></li>
+        <li><a href="#settings">What is kept, and where</a></li>
+        <li><a href="#limits">Limits</a></li>
+        <li><a href="#problems">When something is wrong</a></li>
+        <li><a href="#faq">Questions</a></li>
+      </ul>
+      <h2>Other guides</h2>
+      <ul>
+        <li><a href="../">Help Center Doctor</a></li>
+        <li><a href="../assignment-control/">Assignment Control</a></li>
+        <li><a href="../config-guardian/">Config Guardian</a></li>
+        <li><a href="../sla-breach-report/">SLA Breach Report</a></li>
+        <li><a href="../ticket-qa-scorecards/">Ticket QA Scorecards</a></li>
+      </ul>
+    </nav>
+    <article class="prose" style="min-width: 0;">
+      <h1>Client Reports &amp; Ticket Reporting</h1>
+      <p class="lead">One PDF report for each of your clients, made from your Zendesk tickets. This guide starts with the first ZIP and then explains what the figures mean and what to do when the app asks you to look at something. In this guide, a client is an organization in Zendesk.</p>
+      <div class="callout callout-warning"><p>The app is not in the Zendesk Marketplace yet. It will be there as soon as Zendesk has approved it.</p></div>
+
+      <h2 id="start">First steps</h2>
+      <ol>
+        <li>When the app is in the Zendesk Marketplace, install it there as an admin and choose a plan. On the installation screen you can restrict the app to the role Administrator, because only administrators can make reports from your tickets.</li>
+        <li>Reload Zendesk Support once and open <strong>Client Reports</strong> in the left navigation bar. The icon shows two sheets of paper with a small bar chart. If you do not see it there, look under <strong>More</strong>.</li>
+        <li>If you want to see the result first, click <strong>Try sample data</strong> and then <strong>Read tickets</strong>. You get the reports of 18 invented companies. Nothing in them comes from your account, and the sample counts for no plan. <strong>Use my Zendesk data</strong> takes you back.</li>
+        <li>Last month is already chosen. Choose your clients, or <strong>Every client with tickets</strong>.</li>
+        <li>Add your company name, your logo and your colour. The preview shows how the report will look.</li>
+        <li>Click <strong>Read tickets</strong>. Then look at the reports and save them as a ZIP.</li>
+      </ol>
+      <p>Next month you only choose the clients again if something has changed. The app remembers them, and everything about the look of the report, in your browser.</p>
+
+      <h2 id="period">Period and clients</h2>
+      <ul>
+        <li><strong>Period.</strong> One of the last three months, this month so far, or any dates. Both dates are included, and a period can be up to one year long. While a period is not over, its report says that it is partial and leaves out how much has changed since the period before. Make the final report when the month has ended.</li>
+        <li><strong>Time zone.</strong> It decides when a day begins and ends. The app starts with the time zone of your Zendesk profile. Choose the one of your client if the contract says so.</li>
+        <li><strong>Choose clients.</strong> Search by name, domain or ID number, and tick the clients you want. If other clients had tickets too, the app says so after the reading, and you can add their reports with a click.</li>
+        <li><strong>Every client with tickets.</strong> One report for each organization with at least one ticket in the period. Nobody has to keep a list, and a new client is not forgotten.</li>
+        <li><strong>Leave out every month.</strong> Your own company and your suppliers are often organizations in Zendesk too. Click this button next to their report once, and they get no report any more. <strong>Settings</strong> has the list, and <strong>Bring back</strong> undoes it.</li>
+      </ul>
+      <p>A client without a single ticket in the period gets the state <strong>No tickets</strong>. Its report is not in the ZIP unless you tick it. Tick it if you promised a report every month, also for a quiet one.</p>
+
+      <h2 id="design">The look of the report</h2>
+      <p><strong>Design</strong> has your company name, your logo (a PNG, JPG or WebP file), your colour and the language. <strong>Content</strong> has the rest:</p>
+      <ul>
+        <li><strong>Compare with</strong> the period before, with the five periods before, or with nothing. A whole month is compared with the month before, and a quarter with the quarter before. Other dates are compared with the same number of days before. The report always names the dates.</li>
+        <li><strong>Break down by</strong> ticket type or by one of your own drop-down ticket fields. When there are more than seven values, the report shows the six most frequent ones and adds up the others.</li>
+        <li><strong>Measure times in</strong> calendar hours, or in the business hours of your Zendesk schedule.</li>
+        <li><strong>Sections:</strong> time to solve, tickets by priority, first reply targets, customer satisfaction and the ticket list can be switched on and off.</li>
+      </ul>
+      <p>These choices are the same for all clients. Only the language and the note can be different for each one: open the report of the client to change them. Every administrator has their own choices, because they are kept in the browser.</p>
+
+      <h2 id="reading">While the app reads</h2>
+      <p>The app reads all the tickets that were created in the period, also those of clients you did not choose, because it checks for itself which organization each ticket belongs to. Then it reads the tickets of the earlier periods that you compare with. How long that takes depends on the number of tickets in your whole account:</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Tickets a month in your account</th><th scope="col">Compared with the month before</th><th scope="col">Compared with the five months before</th></tr></thead>
+        <tbody>
+          <tr><td>1,000</td><td>About half a minute</td><td>About a minute</td></tr>
+          <tr><td>3,000</td><td>About a minute</td><td>About two and a half minutes</td></tr>
+          <tr><td>12,000</td><td>About four minutes</td><td>About ten minutes</td></tr>
+          <tr><td>30,000</td><td>About ten minutes</td><td>About half an hour</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>It takes longer when other apps use the connection to your Zendesk at the same moment.</p>
+      <ul>
+        <li>You can work in Zendesk meanwhile, also on tickets. Do not close or reload the browser tab.</li>
+        <li>Zendesk lets an app make 100 requests a minute. With many tickets the app has to wait now and then. It tells you so and goes on by itself.</li>
+        <li>If the connection is lost, the app keeps trying for about three minutes before it gives up.</li>
+        <li><strong>Cancel</strong> stops the reading. Nothing is lost except the time.</li>
+        <li>Afterwards you can change the clients, the sections, the language and your logo without reading again. Only other dates, another time zone, another comparison or another field under <strong>Break down by</strong> need a new reading.</li>
+      </ul>
+
+      <h2 id="review">Why a report needs a review</h2>
+      <p>A wrong figure must not reach your client. So the app reads the tickets of every report twice, compares the total with Zendesk's own count, and gives each report a state:</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">State</th><th scope="col">What it means</th><th scope="col">Can you save it?</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Ready</strong></td><td>Everything matches.</td><td>Yes</td></tr>
+          <tr><td><strong>Needs review</strong></td><td>Something does not match. The reason is next to the report, with the numbers of the tickets.</td><td>After you click <strong>Mark as reviewed</strong>. Then the state is <strong>Reviewed</strong></td></tr>
+          <tr><td><strong>Blocked</strong></td><td>Tickets are missing that a correct total needs.</td><td>No. Read again first</td></tr>
+          <tr><td><strong>No tickets</strong></td><td>No tickets of this client were created in the period.</td><td>Yes, if you tick it</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>These are the reasons for a review, and what helps:</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Reason</th><th scope="col">What happened</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr><td>Two different organizations for a ticket</td><td>Somebody changed the organization of the ticket a moment ago, and Zendesk's search does not know it yet. The ticket is in no report.</td><td>Wait a few minutes and read again</td></tr>
+          <tr><td>Tickets could not be opened, or came back incomplete</td><td>The search found them, but Zendesk did not give them to the app, or something was missing in them. They may have been deleted in between.</td><td>Read again. If the reason stays, open the tickets and decide</td></tr>
+          <tr><td>The reply times could not be read</td><td>The tickets are counted, but they are not in the median times.</td><td>Read again, or accept it</td></tr>
+          <tr><td>The total does not match Zendesk's count</td><td>Tickets were created or deleted while the app was reading, or the search left some out.</td><td>Read again</td></tr>
+          <tr><td>Tickets of other organizations could not be checked</td><td>One of them could belong to this client by now.</td><td>Read again</td></tr>
+          <tr><td>Something in an earlier period does not match</td><td>Only the comparison can be off. The figures of the chosen period are not affected. When too much is missing, the report does not compare.</td><td>Read again, or accept it</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>The first report that needs a review opens by itself, and after <strong>Mark as reviewed</strong> the next one does. When you mark a report as reviewed, you accept it as it is. Tickets that could not be confirmed stay out of the figures, and the report tells your client how many there are. When several reports have the same reason, you can accept it for all of them at once.</p>
+      <p>A report is <strong>blocked</strong> when Zendesk did not answer for some of its tickets, when more than a few of them are missing, or when Zendesk is moving many of them to another organization at this moment. Wait a few minutes and click <strong>Read again</strong>. The other reports are not affected, and you can save them.</p>
+      <p>One line at the top of the screen adds up all the tickets of the period: those in these reports, in other organizations, without an organization, handled only by an AI agent, and not confirmed. So you can see where every ticket went.</p>
+
+      <h2 id="save">Saving the reports</h2>
+      <p>The ZIP is called, for example, <code>Client reports - 2026-12.zip</code>. It has two folders:</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Folder</th><th scope="col">File</th><th scope="col">What it is for</th></tr></thead>
+        <tbody>
+          <tr><td>Client reports</td><td>One PDF for each client, for example <code>Harbour Equipment - 2026-12.pdf</code></td><td>To send to that client. Nothing of another client is in it. If two clients have the same name, the name of each file ends with the ID number.</td></tr>
+          <tr><td rowspan="4" style="border-bottom: 0;">Internal - do not send</td><td><code>overview.pdf</code></td><td>All clients on one list: tickets, change, first reply, share solved.</td></tr>
+          <tr><td><code>control-summary.csv</code></td><td>The same figures and some more, for your own spreadsheet.</td></tr>
+          <tr><td><code>exceptions.csv</code></td><td>Every ticket that was left out or could not be measured, with the reason, and the tickets without an organization.</td></tr>
+          <tr><td><code>reconciliation.csv</code></td><td>The sum of the period: Zendesk's own count, the tickets in your reports, and those that are in none, with the reason.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="callout callout-warning"><p><strong>Do not send the whole ZIP to a client.</strong> The second folder has the figures of all your clients. Send each client only its own PDF.</p></div>
+      <p>If you need a single report, open it and click <strong>Save this PDF</strong>.</p>
+      <p>Under <strong>Next action for this client</strong> you can write a note that the client will read, for example when you will send an update on the open cases. The app keeps it until you close the browser tab, so save the report before you leave.</p>
+
+      <h2 id="figures">What the figures mean</h2>
+      <p>A report is about the tickets that were <strong>created in the period</strong> and that belong to this organization in Zendesk. It shows each ticket as it was at the moment the app read it. The date and time are at the top of the first page.</p>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">In the report</th><th scope="col">What it counts</th></tr></thead>
+        <tbody>
+          <tr><td>New tickets</td><td>All tickets created in the period. Deleted tickets and suspended tickets are not in it.</td></tr>
+          <tr><td>Solved or closed</td><td>How many of these tickets are solved or closed now. A ticket created on 31 December and solved on 2 January counts, if you read on 3 January. Tickets from earlier months that were solved in this period are not here.</td></tr>
+          <tr><td>Median first reply</td><td>The time from the creation of the ticket to the first public answer of an agent, as Zendesk measures it. Half of the tickets were faster and half were slower. Unlike an average, one ticket that waited for weeks does not spoil it.</td></tr>
+          <tr><td>Median time to solve</td><td>The time from the creation to the last time the ticket was solved, for the tickets that are solved or closed.</td></tr>
+          <tr><td>Where the requests stand</td><td>Pending waits for the client, open is with your team, on hold waits for a third party, new is not assigned yet. Your own ticket statuses count under the Zendesk status they belong to.</td></tr>
+          <tr><td>Chart</td><td>New tickets of each day, week or month of the period. A report with fewer than ten tickets, or of less than a week, has none. If you compare with the five periods before, the chart shows those five and this one instead, each with its median first reply.</td></tr>
+          <tr><td>First reply target</td><td>The share of first replies within the hours that you typed for each priority. Tickets without a priority use the hours of Normal. Tickets without a recorded reply are not counted, and the report says how many there are.</td></tr>
+          <tr><td>Customer satisfaction</td><td>The share of good ratings among the tickets that have a good or a bad rating. If no ticket has one, this part is not in the report.</td></tr>
+          <tr><td>Ticket list</td><td>Number, date, priority, status and first reply of each ticket. No subjects and no names.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Times are in calendar hours unless you choose business hours. Then Zendesk's schedule of the ticket decides which hours count.</p>
+      <p>A short text at the end of each report, "How this was measured", says the same to your client in a few sentences.</p>
+
+      <h2 id="first-reply">First replies that are not recorded</h2>
+      <p>For some tickets Zendesk records no first reply, although the client got an answer. In the ticket list they say <strong>Not recorded</strong>, and they are not in the median. The usual reasons:</p>
+      <ul>
+        <li>The ticket was imported from another system, even if the import had an answer in it.</li>
+        <li>It was a phone call, and the agent solved it without writing a public comment.</li>
+        <li>Before anybody had answered, it was merged into another ticket with an internal note.</li>
+        <li>An agent created the ticket, and nobody wrote a public comment after that.</li>
+      </ul>
+      <p>An internal note is not a reply. An unsolved ticket without an answer says <strong>No reply yet</strong>.</p>
+
+      <h2 id="ai-agents">Conversations with an AI agent</h2>
+      <p>Conversations that only an AI agent or a default messaging response handled are a kind of ticket of their own in Zendesk. They are not in the figures, as in Zendesk's own reports. When there were any, the report says how many, under "How this was measured". As soon as a person takes over, the conversation is a normal ticket and counts.</p>
+
+      <h2 id="moves">When people or tickets change organization</h2>
+      <p>The report follows the organization that a ticket has in Zendesk at the moment of reading. So the report of an earlier month can change when you make it again:</p>
+      <ul>
+        <li><strong>A person moves to another organization.</strong> Zendesk takes along the tickets of that person that are not closed yet, also the solved ones. Closed tickets stay with the old organization.</li>
+        <li><strong>An agent changes the organization of one ticket.</strong> It counts for the new one from then on.</li>
+        <li><strong>Two organizations are merged.</strong> All tickets go to the organization that remains, also the closed ones, and the other organization disappears. While Zendesk is still moving them, the app asks you to wait a few minutes and to read again.</li>
+        <li><strong>An organization is deleted.</strong> Its closed tickets keep the number of an organization that no longer exists. They are in no report, and the app shows them among the other organizations as "Deleted organization".</li>
+        <li><strong>An organization gets a new name.</strong> The next report has the new name, as soon as you have reloaded Zendesk. Your choice of clients stays, because the app remembers numbers and not names.</li>
+      </ul>
+      <p>Keep the PDFs that you send. They show what was true on that day.</p>
+
+      <h2 id="parents">Parent and child organizations</h2>
+      <p>In Zendesk an organization can have a parent. The tickets stay with the organization of the person who asked, so the report of the parent has only its own tickets and none of its children's. Choose the children as well: each one gets its own report. On Free and Pro each of them counts as a client.</p>
+
+      <h2 id="imported">Imported and merged tickets</h2>
+      <ul>
+        <li><strong>Imported tickets</strong> count in the period of the creation date that the import gave them. Their time to solve is there if the import said when they were solved. Their first reply is <a href="#first-reply">not recorded</a>.</li>
+        <li><strong>A ticket that was merged into another</strong> is closed, and it still counts as one ticket. If your team merges a lot, the number of new tickets is higher than the number of different problems.</li>
+        <li><strong>Archived tickets</strong> are included. Zendesk <a href="../../zendesk-ticket-archiving/">archives most tickets</a> 120 days after they were closed. They no longer appear in views, but the app reads them.</li>
+      </ul>
+
+      <h2 id="check">Checking a figure in Zendesk</h2>
+      <p>A search in Zendesk Support gives the same number of tickets as the report. Open a report and click <strong>Check this number in Zendesk</strong>: the app shows the exact text for the search, with a button to copy it. When a total does not match, the text is already there, under the reason. You can also type it yourself for any client and any dates. It looks like this:</p>
+      <pre class="wrap"><code>type:ticket organization:123 created&gt;=2026-12-01T08:00:00Z created&lt;2027-01-01T08:00:00Z</code></pre>
+      <p>The number after <code>organization:</code> is the ID number of the client. The app shows it under the name when you open the report. The times are in UTC. In this example they are the beginning and the end of December in Los Angeles. If an AI agent answered some of the conversations, the text ends with <code>-support_type:ai_agent</code>, because the report leaves those out. Do not compare with a view, because views leave out archived tickets.</p>
+
+      <h2 id="plans">Plans and the count of the month</h2>
+      <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col"><span class="sr-only">What</span></th><th scope="col">Free</th><th scope="col">Pro · $49</th><th scope="col">Business · $99</th></tr></thead>
+        <tbody>
+          <tr><td>Clients whose reports you can save in a calendar month</td><td>2</td><td>25</td><td>No limit</td></tr>
+          <tr><td>Every section and setting, five languages, ZIP and files for your team</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Reading, and looking at the reports of all your clients</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          <tr><td>Support by e-mail</td><td>Within two business days</td><td>Within one business day, before the others</td><td>Within one business day, before the others</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Prices are in US dollars per month, before taxes, for the whole Zendesk account, with every administrator included. Pro and Business start with a 14-day free trial. Zendesk asks for a card when it starts, and if you cancel before it ends, you pay nothing. An account can start one trial of the same app every 90 days. Free has no time limit.</p>
+      <ul>
+        <li><strong>What counts.</strong> A client counts when you save its report, in a ZIP or as a single PDF. It counts once in a calendar month: you can save it again as often as you like until the month ends, also for other dates.</li>
+        <li><strong>What does not count.</strong> Reading the tickets, looking at the reports on the screen, and everything you do with the sample.</li>
+        <li><strong>When you choose more clients than the plan has left,</strong> the app shows you which ones it can save now, and you can change that choice. Nothing is saved before you say so.</li>
+        <li><strong>One count for the account.</strong> On Free and Pro, the list of the clients saved this month is in the settings of the app inside your Zendesk account. It is the same for every administrator and in every browser. On Business nothing is counted.</li>
+        <li><strong>A new month</strong> starts at zero, and you can choose other clients. The month of the count is the month in which you save, not the month of the report.</li>
+      </ul>
+      <p><strong>How to change the plan.</strong> Open <strong>Plans</strong> in the app and click <strong>Choose Pro in Zendesk</strong> or <strong>Choose Business in Zendesk</strong>. Admin Center opens in a new tab. Under <strong>Select your plan</strong>, mark the plan and press <strong>Proceed to payment</strong>. If you see the list of your apps first, point at this app, open its gear menu and choose <strong>Change settings</strong>. When you come back, the app looks for the new plan by itself. If it still shows the old one, reload Zendesk. To go back to a smaller plan, use the button under your plan: it opens the same place. To cancel, choose <strong>Uninstall</strong> in the gear menu: this ends the subscription.</p>
+      <p><strong>When you go back to a smaller plan,</strong> its number of clients counts from the next time you load Zendesk. Clients that you already saved this month on Free or Pro still count, and you can save those again until the month ends. Your settings stay, and the PDFs you saved are yours.</p>
+
+      <h2 id="settings">What the app keeps, and where</h2>
+      <ul>
+        <li><strong>In your browser:</strong> your company name, logo, colour and options, the time zone, the ID numbers of the clients you chose or left out, with their report language, and your notes until you close the tab. On Free and Pro also a copy of the list of clients saved this month. There is also a small note, so that the app does not keep asking you for a review.</li>
+        <li><strong>In Zendesk, on Free and Pro:</strong> one setting of the app itself, with the month and the ID numbers of the clients whose reports were saved in it. No names and no figures. On Business the app writes nothing.</li>
+        <li><strong>Nowhere:</strong> tickets. They are in the memory of the tab while you look at the reports, and they are gone when you reload or close it.</li>
+      </ul>
+      <p><strong>Settings › Clear local data</strong> removes what is in the browser. The list in Zendesk stays, because it belongs to the plan of the account. The <a href="../../privacy/#client-reports">privacy policy</a> has all the details.</p>
+
+      <h2 id="limits">Limits</h2>
+      <ul>
+        <li>The app sends no e-mails and has no schedule. An administrator opens it, saves the reports and sends them.</li>
+        <li>Only administrators can make reports. An agent may not see every ticket, and then the totals would be wrong. Agents can open the sample.</li>
+        <li>A period can have up to one year. Very large accounts need time, because Zendesk decides how fast an app can read.</li>
+        <li>The list of clients shows the first 5,000 organizations. If your account has more, type the start of a name and the app asks Zendesk for the others.</li>
+        <li>It does not read your SLA policies. The targets for the first reply are the hours that you type in, and the report does not certify that a service level agreement was met.</li>
+        <li>Customer satisfaction is the good or bad rating in the ticket. Answers to Zendesk's newer surveys are not included.</li>
+        <li>The report does not compare the share of solved tickets or the time to solve with earlier periods. Older tickets had more time to be solved, so the comparison would not be fair.</li>
+        <li>Names in Japanese, Chinese, Korean, Arabic or Hebrew are shown as they are. In the PDF they are drawn as a picture, so people can read them but not select or search them.</li>
+      </ul>
+
+      <h2 id="problems">When something is wrong</h2>
+      <ul>
+        <li><strong>The app is not in the left bar.</strong> Reload Zendesk Support, and look under <strong>More</strong>. Then check the restrictions by role and group of the app in Admin Center.</li>
+        <li><strong>"Ask an administrator to create these reports."</strong> You are signed in as an agent. Only administrators can read the tickets with this app.</li>
+        <li><strong>A client is missing.</strong> With "Every client with tickets" the app lists the clients that had tickets in the period. Look in Settings whether the client is left out every month. Then look at the tickets without an organization: perhaps the person who wrote is not in the organization yet. Correct it in Zendesk and read again.</li>
+        <li><strong>The number is lower than you expected.</strong> Check the dates and the time zone. Then compare with the <a href="#check">search text</a>. Tickets of a <a href="#parents">child organization</a>, or of a person who <a href="#moves">moved</a>, are in another report.</li>
+        <li><strong>A report says "Needs review" again and again.</strong> Open the tickets that it names. If you do not see what is wrong, write to us. The numbers of the tickets are enough, we need nothing of their content.</li>
+        <li><strong>"Something went wrong."</strong> The app made a mistake and had to stop. Your tickets were not changed. Click <strong>Reload the app</strong> and read the tickets again. If it happens once more, write to us and say what you clicked last.</li>
+        <li><strong>The app still shows the old plan.</strong> Reload Zendesk. If that does not help, write to us.</li>
+      </ul>
+
+      <h2 id="faq">Questions</h2>
+      <p><strong>Does the app change anything in Zendesk?</strong> It changes no tickets and no organizations. On Free and Pro it writes one thing: in its own settings, the ID numbers of the clients whose reports were saved this month, to count what the plan includes.</p>
+      <p><strong>Can a client see something of another client?</strong> Not in its PDF. The app checks every ticket of a report once more right before it makes the file. Only the folder "Internal - do not send" has the figures of several clients.</p>
+      <p><strong>Can two administrators use it?</strong> Yes. Each one has their own choices and logo in their browser, and the count of the month is the same for both.</p>
+      <p><strong>Can I change a report after I saved it?</strong> Change the note or the options and save it again. The client still counts once.</p>
+      <p><strong>Why are the figures in Zendesk Explore different?</strong> It can be the time zone, or the report in Explore counts something else, for example the tickets that were solved in the month. Check with the <a href="#check">search text</a> first.</p>
+      <p><strong>Can I use it for one-off reports?</strong> Yes. Choose any dates and one client, and save a single PDF.</p>
+      <p><strong>What happens when I uninstall the app?</strong> Zendesk removes the app with its settings. Your PDFs stay where you saved them. What is in your browser stays too, unless you click <strong>Clear local data</strong> first.</p>
+      <p><strong>Support:</strong> <a href="mailto:support@helpcenterdoctor.app">support@helpcenterdoctor.app</a>. We answer within two business days. On Pro and Business, within one business day, and before the others.</p>
+    </article>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2027 Help Center Doctor · <a href="../../guides/">Guides</a> · <a href="../../privacy/">Privacy</a> · <a href="../../terms/">Terms</a> · <a href="../../support/">Support</a> · <a href="../../changelog/">Changelog</a></div>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
